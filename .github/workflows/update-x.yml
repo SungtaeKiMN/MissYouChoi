@@ -20,8 +20,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install twikit
-        run: pip install --quiet twikit
+      - name: Install Playwright & Chromium
+        run: |
+          pip install --quiet playwright
+          playwright install --with-deps chromium
 
       - name: Fetch and accumulate X posts
         env:
