@@ -7,7 +7,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from playwright.async_api import async_playwright
+from patchright.async_api import async_playwright
 
 DATA_FILE = Path("posts-data.json")
 KST = timezone(timedelta(hours=9))
@@ -227,20 +227,13 @@ async def main():
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+            channel="chrome",
+            headless=False,
+            args=["--no-sandbox"],
         )
         context = await browser.new_context(
             viewport={"width": 1280, "height": 900},
             locale="ko-KR",
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/131.0.0.0 Safari/537.36"
-            ),
-        )
-        await context.add_init_script(
-            "Object.defineProperty(navigator, 'webdriver', { get: () => undefined });"
         )
         await context.add_cookies([
             {
