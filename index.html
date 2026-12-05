@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Since 2026.09.28</title>
+  <title>Choikatz한테 디스코드 답장이 오지 않은 시간</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,35 +18,42 @@
       align-items: center;
       justify-content: center;
       padding: 48px 20px;
+      position: relative;
     }
 
     /* 1. 감성 드래프트 배경 슬라이드쇼 */
     .bg-container {
       position: fixed;
       inset: 0;
-      z-index: -3;
+      z-index: 0;
       overflow: hidden;
       background: #09090b;
+      pointer-events: none;
     }
 
     /* 기본 대기 상태 (오른쪽에서 대기, 블러+투명) */
     .bg-slide {
       position: absolute;
       inset: -6%;
-      background-size: cover;
-      background-position: center;
       opacity: 0;
       transform: translate3d(5%, 0, 0) scale(1.06);
-      filter: blur(8px) saturate(0.92);
+      filter: blur(8px) saturate(0.95);
       transition: none;
       will-change: transform, opacity, filter;
+    }
+
+    .bg-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* 현재 보여지는 상태 (부드럽게 선명해지며 왼쪽으로 슥 흐르듯 이동) */
     .bg-slide.active {
       opacity: 1;
       transform: translate3d(-2%, 0, 0) scale(1.06);
-      filter: blur(0px) saturate(0.96);
+      filter: blur(0px) saturate(1);
       transition:
         opacity 2.4s cubic-bezier(0.22, 1, 0.36, 1),
         filter 2.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -57,35 +64,38 @@
     .bg-slide.leaving {
       opacity: 0;
       transform: translate3d(-7%, 0, 0) scale(1.08);
-      filter: blur(7px) saturate(0.85);
+      filter: blur(7px) saturate(0.88);
       transition:
         opacity 2.4s cubic-bezier(0.4, 0, 0.2, 1),
         filter 2.4s cubic-bezier(0.4, 0, 0.2, 1),
         transform 2.6s ease-out;
     }
 
-    /* 감성 비네트 오버레이 */
+    /* 감성 비네트 오버레이 (사진이 잘 비치도록 명도 밸런스 조정) */
     .bg-overlay {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: 1;
+      pointer-events: none;
       background:
-        radial-gradient(circle at 50% 42%, rgba(10, 10, 14, 0.32) 0%, rgba(8, 8, 12, 0.84) 100%),
-        linear-gradient(to bottom, rgba(8, 8, 12, 0.35) 0%, rgba(8, 8, 12, 0.15) 50%, rgba(8, 8, 12, 0.65) 100%);
+        radial-gradient(circle at 50% 42%, rgba(10, 10, 14, 0.24) 0%, rgba(8, 8, 12, 0.72) 100%),
+        linear-gradient(to bottom, rgba(8, 8, 12, 0.28) 0%, rgba(8, 8, 12, 0.12) 50%, rgba(8, 8, 12, 0.56) 100%);
     }
 
     /* 미세한 필름 그레인 질감 */
     .film-grain {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 2;
       pointer-events: none;
-      opacity: 0.045;
+      opacity: 0.04;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* 2. 메인 레이아웃 */
     main {
+      position: relative;
+      z-index: 10;
       width: 100%;
       max-width: 780px;
       display: flex;
@@ -95,12 +105,24 @@
       text-align: center;
     }
 
+    .main-title {
+      font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      word-break: keep-all;
+      margin-bottom: 10px;
+    }
+
     .since-label {
-      font-size: 0.85rem;
-      letter-spacing: 0.26em;
-      color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 18px;
+      font-size: 0.84rem;
+      letter-spacing: 0.24em;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 22px;
       font-weight: 400;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
     }
 
     /* 대형 타이머 */
@@ -125,14 +147,14 @@
       font-weight: 600;
       line-height: 1.02;
       letter-spacing: -0.03em;
-      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.55);
     }
 
     .time-unit {
       margin-top: 10px;
       font-size: 0.76rem;
       letter-spacing: 0.18em;
-      color: rgba(255, 255, 255, 0.52);
+      color: rgba(255, 255, 255, 0.58);
     }
 
     /* 지정 시간 이후 글 카운트 배지 */
@@ -143,12 +165,12 @@
       gap: 10px;
       padding: 10px 20px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(16, 16, 22, 0.42);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .status-dot {
@@ -179,10 +201,10 @@
       text-decoration: none;
       color: inherit;
       text-align: left;
-      background: rgba(16, 16, 20, 0.52);
+      background: rgba(16, 16, 20, 0.54);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
       padding: 22px 24px;
       transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
@@ -190,8 +212,8 @@
 
     .x-card:hover {
       transform: translateY(-2px);
-      background: rgba(22, 22, 28, 0.66);
-      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(22, 22, 28, 0.68);
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .x-meta-top {
@@ -200,19 +222,19 @@
       align-items: center;
       margin-bottom: 14px;
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.58);
+      color: rgba(255, 255, 255, 0.6);
     }
 
     .x-handle {
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       letter-spacing: 0.02em;
     }
 
     .x-text {
       font-size: 0.98rem;
       line-height: 1.65;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -230,7 +252,7 @@
     .x-footer {
       margin-top: 14px;
       font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.48);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -244,6 +266,7 @@
 
   <main>
     <section aria-label="경과 시간 및 누적 글 수">
+      <h1 class="main-title">Choikatz한테 디스코드 답장이 오지 않은 시간</h1>
       <div class="since-label">SINCE 2026.09.28 13:52 KST</div>
 
       <div class="timer-grid">
@@ -267,13 +290,13 @@
 
       <div class="post-counter-pill">
         <span class="status-dot"></span>
-        <span>그날 이후 올라온 글 <strong class="post-count-num" id="postCount">-</strong>개</span>
+        <span>그날 이후 X에 올라온 글 <strong class="post-count-num" id="postCount">-</strong>개</span>
       </div>
     </section>
 
     <a class="x-card" id="xCard" href="#" target="_blank" rel="noopener noreferrer">
       <div class="x-meta-top">
-        <span class="x-handle" id="xHandle">@TARGET_HANDLE</span>
+        <span class="x-handle" id="xHandle">@VRC_Ch0iKatz</span>
         <span id="xDate">불러오는 중...</span>
       </div>
       <p class="x-text" id="xText">최신 글을 가져오고 있습니다.</p>
@@ -288,14 +311,14 @@
   <script>
     // ================= 설정 영역 =================
     const START_TIME = new Date('2026-09-28T13:52:00+09:00').getTime();
-    const DEFAULT_X_HANDLE = '@TARGET_HANDLE'; // posts-data.json에 handle이 없을 때 표시할 기본값
+    const DEFAULT_X_HANDLE = '@VRC_Ch0iKatz';
 
-    // 배경 사진 경로 (images 폴더에 넣은 실제 파일명으로 맞춰주세요)
+    // ★ images 폴더에 넣은 실제 파일명과 확장자(대소문자 포함)로 꼭 맞춰주세요!
     const PHOTOS = [
-      './images/1.jpg',
-      './images/2.jpg',
-      './images/3.jpg',
-      './images/4.jpg',
+      './images/1.png',
+      './images/2.png',
+      './images/3.png',
+      './images/4.png',
     ];
     const SLIDE_INTERVAL_MS = 7200; // 7.2초마다 다음 사진으로 부드럽게 전환
     // ============================================
@@ -316,45 +339,70 @@
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    // 2. 감성 드래프트 + 블러 크로스페이드 슬라이드쇼
+    // 2. 감성 드래프트 + 블러 크로스페이드 슬라이드쇼 (로드 성공한 사진만 자동 순환)
     const bgContainer = document.getElementById('bgContainer');
-    const slides = PHOTOS.map((src) => {
-      const el = document.createElement('div');
-      el.className = 'bg-slide';
-      el.style.backgroundImage = `url('${src}')`;
-      bgContainer.appendChild(el);
-      return el;
-    });
 
-    let currentIndex = -1;
-    function activateSlide(nextIdx) {
-      const prevSlide = currentIndex >= 0 ? slides[currentIndex] : null;
-      const nextSlide = slides[nextIdx];
-
-      if (prevSlide && prevSlide !== nextSlide) {
-        prevSlide.classList.remove('active');
-        prevSlide.classList.add('leaving');
-        setTimeout(() => {
-          prevSlide.classList.remove('leaving');
-        }, 2600);
-      }
-
-      if (nextSlide) {
-        nextSlide.classList.remove('leaving');
-        void nextSlide.offsetWidth; // 초기 위치(+5%) 강제 리플로우 후 부드럽게 진입
-        nextSlide.classList.add('active');
-      }
-      currentIndex = nextIdx;
+    function preloadImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => {
+          console.warn('배경 사진을 불러오지 못했습니다 (경로/파일명 확인):', src);
+          resolve(null);
+        };
+        img.src = src;
+      });
     }
 
-    if (slides.length > 0) {
-      requestAnimationFrame(() => activateSlide(0));
+    async function initSlideshow() {
+      const results = await Promise.all(PHOTOS.map(preloadImage));
+      const validPhotos = results.filter(Boolean);
+      if (validPhotos.length === 0) return;
+
+      const slides = validPhotos.map((src) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'bg-slide';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        wrap.appendChild(img);
+        bgContainer.appendChild(wrap);
+        return wrap;
+      });
+
+      let currentIndex = -1;
+      function activateSlide(nextIdx) {
+        const prevSlide = currentIndex >= 0 ? slides[currentIndex] : null;
+        const nextSlide = slides[nextIdx];
+
+        if (prevSlide && prevSlide !== nextSlide) {
+          prevSlide.classList.remove('active');
+          prevSlide.classList.add('leaving');
+          setTimeout(() => {
+            prevSlide.classList.remove('leaving');
+          }, 2600);
+        }
+
+        if (nextSlide) {
+          nextSlide.classList.remove('leaving');
+          void nextSlide.offsetWidth;
+          nextSlide.classList.add('active');
+        }
+        currentIndex = nextIdx;
+      }
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => activateSlide(0));
+      });
+
       if (slides.length > 1) {
         setInterval(() => {
           activateSlide((currentIndex + 1) % slides.length);
         }, SLIDE_INTERVAL_MS);
       }
     }
+
+    initSlideshow();
 
     // 3. X 최신 글 1개 + 누적 카운트 렌더링
     document.getElementById('xHandle').textContent = DEFAULT_X_HANDLE;
@@ -387,7 +435,7 @@
       const latestPost = data.latestPost;
 
       if (!latestPost) {
-        textEl.textContent = '아직 수집된 최신 글이 없습니다. GitHub Actions를 실행해 주세요.';
+        textEl.textContent = '아직 수집된 최신 글이 없습니다.';
         dateEl.textContent = '';
         imgEl.style.display = 'none';
         return;
@@ -420,7 +468,6 @@
     }
 
     loadXFeed();
-    // 페이지를 계속 켜두는 경우 10분마다 최신 데이터 갱신
     setInterval(loadXFeed, 10 * 60 * 1000);
   </script>
 </body>
