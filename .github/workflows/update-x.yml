@@ -2,8 +2,8 @@ name: Update X Feed
 
 on:
   schedule:
-    - cron: '0 * * * *' # 매시간 정각마다 자동 체크
-  workflow_dispatch:    # GitHub Actions 탭에서 수동 즉시 실행 가능
+    - cron: '0 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,15 +15,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          node-version: '20'
+          python-version: '3.11'
+
+      - name: Install twikit
+        run: pip install --quiet twikit
 
       - name: Fetch and accumulate X posts
         env:
           X_HANDLE: 'VRC_Ch0iKatz'
-        run: node scripts/update-x.mjs
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+          X_CT0: ${{ secrets.X_CT0 }}
+        run: python scripts/update_x.py
 
       - name: Commit updated posts-data.json
         run: |
