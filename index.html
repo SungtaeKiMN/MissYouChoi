@@ -489,6 +489,46 @@
       0% { height: 3px; }
       100% { height: 12px; }
     }
+
+    /* 6. 입장 오버레이 (클릭 시 BGM 즉시 재생용) */
+    .enter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: rgba(8, 8, 12, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      cursor: pointer;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .enter-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .enter-title {
+      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.04em;
+      word-break: keep-all;
+    }
+
+    .enter-sub {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.52);
+      letter-spacing: 0.16em;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body>
@@ -497,15 +537,23 @@
   <div class="film-grain"></div>
   <div class="glitch-flash" aria-hidden="true"></div>
 
-  <!-- 숨겨진 유튜브 BGM 플레이어 & 토글 버튼 -->
+  <!-- 숨겨진 유튜브 BGM 플레이어 -->
   <div id="ytPlayerWrap" style="position:fixed; left:-10px; bottom:-10px; width:1px; height:1px; opacity:0.001; pointer-events:none; overflow:hidden;" aria-hidden="true">
     <div id="ytPlayer"></div>
   </div>
-  <button type="button" class="bgm-btn playing" id="bgmBtn" aria-label="배경음악 켜기 또는 끄기">
+
+  <!-- 입장 오버레이 -->
+  <div class="enter-overlay" id="enterOverlay">
+    <p class="enter-title">Choikatz한테 디스코드 답장이 오지 않은 시간</p>
+    <p class="enter-sub">CLICK TO ENTER</p>
+  </div>
+
+  <!-- BGM 토글 버튼 -->
+  <button type="button" class="bgm-btn" id="bgmBtn" aria-label="배경음악 켜기 또는 끄기">
     <span class="bgm-bars" aria-hidden="true">
       <span></span><span></span><span></span>
     </span>
-    <span id="bgmLabel">BGM ON</span>
+    <span id="bgmLabel">BGM OFF</span>
   </button>
 
   <main>
@@ -574,7 +622,6 @@
     const START_TIME = new Date('2026-09-28T13:52:00+09:00').getTime();
     const DEFAULT_X_HANDLE = '@VRC_Ch0iKatz';
 
-    // ★ 여기에 유튜브 링크를 붙여넣어 주세요!
     const YOUTUBE_URL = 'https://youtu.be/CukdH9oMvFM?si=YIH9a4W7SQ_2JRcu';
     const TARGET_VOLUME = 35; // BGM 최대 음량 (0 ~ 100)
 
@@ -604,8 +651,8 @@
       '그냥 똑같이 아파봤으면',
       '왜 나만 이러고 있어야 해',
     ];
-    const GLITCH_MIN_MS = 6000;     // 글리치 최소 간격 (6초)
-    const GLITCH_MAX_MS = 10000;    // 글리치 최대 간격 (10초)
+    const GLITCH_MIN_MS = 6000;      // 글리치 최소 간격 (6초)
+    const GLITCH_MAX_MS = 10000;     // 글리치 최대 간격 (10초)
     const GLITCH_DURATION_MS = 1000; // 붉게 유지되는 시간 (1초)
 
     // 가짜 디스코드 '입력 중...' 낚시 주기 (30초~60초 랜덤)
@@ -862,7 +909,8 @@
     loadXFeed();
     setInterval(loadXFeed, 10 * 60 * 1000);
 
-    // 6. 유튜브 링크 기반 BGM 제어 (기본 ON, 클릭 시 OFF)
+    // 6. 유튜브 링크 기반 BGM 제어 (입장 클릭 시 즉시 재생 + 버튼으로 ON/OFF)
+    const enterOverlay = document.getElementById('enterOverlay');
     const bgmBtn = document.getElementById('bgmBtn');
     const bgmLabel = document.getElementById('bgmLabel');
 
@@ -876,8 +924,8 @@
     const YT_VIDEO_ID = extractYoutubeId(YOUTUBE_URL);
     let ytPlayer = null;
     let ytReady = false;
-    let wantPlaying = Boolean(YT_VIDEO_ID);
-    let actuallyPlaying = false;
+    let wantPlaying = false;
+    let currentVolume = 0;
     let fadeTimer = null;
 
     function updateBgmUI(playing, customText) {
@@ -885,75 +933,71 @@
       bgmLabel.textContent = customText || (playing ? 'BGM ON' : 'BGM OFF');
     }
 
-    function fadeVolume(target, onDone) {
+    function fadeVolume(from, target, onDone) {
       if (!ytPlayer || !ytReady) return;
       if (fadeTimer) clearInterval(fadeTimer);
-      let current = ytPlayer.getVolume();
-      if (current === target) {
+
+      currentVolume = from;
+      ytPlayer.setVolume(currentVolume);
+
+      if (currentVolume === target) {
         if (onDone) onDone();
         return;
       }
-      const step = target > current ? 4 : -5;
+
+      const step = target > currentVolume ? 4 : -5;
       fadeTimer = setInterval(() => {
-        current += step;
-        const done = step > 0 ? current >= target : current <= target;
+        currentVolume += step;
+        const done = step > 0 ? currentVolume >= target : currentVolume <= target;
         if (done) {
-          ytPlayer.setVolume(Math.max(0, Math.min(100, target)));
+          currentVolume = Math.max(0, Math.min(100, target));
+          ytPlayer.setVolume(currentVolume);
           clearInterval(fadeTimer);
           fadeTimer = null;
           if (onDone) onDone();
         } else {
-          ytPlayer.setVolume(Math.max(0, Math.min(100, current)));
+          currentVolume = Math.max(0, Math.min(100, currentVolume));
+          ytPlayer.setVolume(currentVolume);
         }
       }, 45);
     }
 
-    function detachUnlockListeners() {
-      document.removeEventListener('pointerdown', unlockOnInteract);
-      document.removeEventListener('keydown', unlockOnInteract);
-    }
-
-    function startYoutubeBgm() {
+    function startYoutubeBgm(restartFromZero) {
       if (!YT_VIDEO_ID) {
         wantPlaying = false;
         updateBgmUI(false, '링크 확인');
         return;
       }
-      wantPlaying = true;
-      updateBgmUI(true);
 
-      if (!ytReady || !ytPlayer) return;
+      wantPlaying = true;
+      if (!ytReady || !ytPlayer) {
+        updateBgmUI(false, 'LOADING...');
+        return;
+      }
 
       ytPlayer.unMute();
+      if (restartFromZero) {
+        ytPlayer.seekTo(0, true);
+      }
       ytPlayer.setVolume(0);
       ytPlayer.playVideo();
+
+      if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+        updateBgmUI(true);
+        fadeVolume(0, TARGET_VOLUME);
+      }
     }
 
     function stopYoutubeBgm() {
       wantPlaying = false;
-      actuallyPlaying = false;
-      detachUnlockListeners();
       updateBgmUI(false);
-
       if (!ytReady || !ytPlayer) return;
-      fadeVolume(0, () => {
+      fadeVolume(currentVolume, 0, () => {
         ytPlayer.pauseVideo();
       });
     }
 
-    function unlockOnInteract(e) {
-      if (e.type === 'pointerdown' && bgmBtn.contains(e.target)) return;
-      if (!wantPlaying || actuallyPlaying) {
-        detachUnlockListeners();
-        return;
-      }
-      if (ytReady && ytPlayer) {
-        startYoutubeBgm();
-      }
-    }
-
     if (YT_VIDEO_ID) {
-      updateBgmUI(true);
       const ytScript = document.createElement('script');
       ytScript.src = 'https://www.youtube.com/iframe_api';
       document.head.appendChild(ytScript);
@@ -961,6 +1005,7 @@
       window.onYouTubeIframeAPIReady = () => {
         const playerVars = {
           autoplay: 1,
+          mute: 1,
           controls: 0,
           loop: 1,
           playlist: YT_VIDEO_ID,
@@ -980,18 +1025,13 @@
             onReady: () => {
               ytReady = true;
               if (wantPlaying) {
-                startYoutubeBgm();
+                startYoutubeBgm(true);
               }
             },
             onStateChange: (e) => {
-              if (e.data === YT.PlayerState.PLAYING) {
-                if (!wantPlaying) {
-                  ytPlayer.pauseVideo();
-                  return;
-                }
-                actuallyPlaying = true;
-                detachUnlockListeners();
-                fadeVolume(TARGET_VOLUME);
+              if (e.data === YT.PlayerState.PLAYING && wantPlaying) {
+                updateBgmUI(true);
+                fadeVolume(currentVolume, TARGET_VOLUME);
               } else if (e.data === YT.PlayerState.ENDED && wantPlaying) {
                 ytPlayer.playVideo();
               }
@@ -999,26 +1039,28 @@
             onError: (e) => {
               console.warn('유튜브 BGM 재생 오류 코드:', e.data);
               wantPlaying = false;
-              actuallyPlaying = false;
-              detachUnlockListeners();
               updateBgmUI(false, 'BGM 불가');
             },
           },
         });
       };
-
-      document.addEventListener('pointerdown', unlockOnInteract);
-      document.addEventListener('keydown', unlockOnInteract);
     } else {
       updateBgmUI(false, '링크 없음');
     }
 
+    // 입장 화면 클릭 시 오버레이를 닫으며 0초부터 BGM 시작
+    enterOverlay.addEventListener('click', () => {
+      enterOverlay.classList.add('hidden');
+      startYoutubeBgm(true);
+    }, { once: true });
+
+    // 우측 상단 버튼으로 ON/OFF 제어
     bgmBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (wantPlaying) {
         stopYoutubeBgm();
       } else {
-        startYoutubeBgm();
+        startYoutubeBgm(false);
       }
     });
   </script>
