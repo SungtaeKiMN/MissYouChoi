@@ -109,19 +109,19 @@
     }
 
     body.is-glitching .glitch-flash {
-      opacity: 1;
-      animation: flashFlicker 0.22s steps(3, end);
+      opacity: 0.75;
+      animation: flashFlicker 0.35s steps(3, end) infinite;
     }
 
     body.is-glitching main {
-      animation: screenJolt 0.22s steps(2, end);
+      animation: screenJolt 0.25s steps(2, end);
     }
 
     @keyframes flashFlicker {
-      0% { opacity: 0.95; }
-      40% { opacity: 0.35; }
-      75% { opacity: 0.9; }
-      100% { opacity: 0; }
+      0% { opacity: 0.85; }
+      45% { opacity: 0.35; }
+      80% { opacity: 0.75; }
+      100% { opacity: 0.5; }
     }
 
     @keyframes screenJolt {
@@ -156,7 +156,7 @@
       margin-bottom: 10px;
     }
 
-    /* 글리치 속마음 부제 */
+    /* 글리치 속마음 부제 (깔끔한 붉은 단일 라인) */
     .mood-wrap {
       min-height: 36px;
       display: flex;
@@ -187,33 +187,11 @@
       animation: textJitter 0.25s steps(2, end) infinite;
     }
 
-    .mood-line.glitching::before,
-    .mood-line.glitching::after {
-      content: attr(data-text);
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .mood-line.glitching::before {
-      color: #ff1e42;
-      transform: translate(-3px, -1px);
-      clip-path: inset(0 0 48% 0);
-      opacity: 0.9;
-    }
-
-    .mood-line.glitching::after {
-      color: #00f0ff;
-      transform: translate(3px, 1px);
-      clip-path: inset(52% 0 0 0);
-      opacity: 0.75;
-    }
-
     @keyframes textJitter {
-      0% { transform: translate(0, 0) skewX(0deg); }
-      33% { transform: translate(-2px, 1px) skewX(-6deg); }
-      66% { transform: translate(2px, -1px) skewX(5deg); }
-      100% { transform: translate(0, 0) skewX(0deg); }
+      0%, 65%, 100% { transform: translate(0, 0) skewX(0deg); }
+      72% { transform: translate(-2px, 1px) skewX(-5deg); }
+      84% { transform: translate(2px, -1px) skewX(4deg); }
+      92% { transform: translate(-1px, 0) skewX(-2deg); }
     }
 
     .since-label {
@@ -447,6 +425,70 @@
       color: #ffffff;
       font-weight: 600;
     }
+
+    /* 5. 우측 상단 BGM 토글 버튼 */
+    .bgm-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 35;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(16, 16, 22, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.84);
+      font-family: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .bgm-btn:hover {
+      background: rgba(26, 26, 34, 0.74);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .bgm-btn.playing {
+      border-color: rgba(255, 107, 129, 0.45);
+      color: #ffffff;
+    }
+
+    .bgm-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 12px;
+      width: 14px;
+    }
+
+    .bgm-bars span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      transition: height 0.2s ease, background 0.2s ease;
+    }
+
+    .bgm-btn.playing .bgm-bars span {
+      background: #ff6b81;
+      animation: bgmWave 0.9s ease-in-out infinite alternate;
+    }
+
+    .bgm-btn.playing .bgm-bars span:nth-child(1) { animation-delay: 0s; }
+    .bgm-btn.playing .bgm-bars span:nth-child(2) { animation-delay: 0.25s; }
+    .bgm-btn.playing .bgm-bars span:nth-child(3) { animation-delay: 0.45s; }
+
+    @keyframes bgmWave {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -454,6 +496,17 @@
   <div class="bg-overlay"></div>
   <div class="film-grain"></div>
   <div class="glitch-flash" aria-hidden="true"></div>
+
+  <!-- 숨겨진 유튜브 BGM 플레이어 & 토글 버튼 -->
+  <div id="ytPlayerWrap" style="position:fixed; left:-10px; bottom:-10px; width:1px; height:1px; opacity:0.001; pointer-events:none; overflow:hidden;" aria-hidden="true">
+    <div id="ytPlayer"></div>
+  </div>
+  <button type="button" class="bgm-btn" id="bgmBtn" aria-label="배경음악 켜기 또는 끄기">
+    <span class="bgm-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="bgmLabel">BGM OFF</span>
+  </button>
 
   <main>
     <section aria-label="경과 시간 및 누적 글 수">
@@ -521,7 +574,10 @@
     const START_TIME = new Date('2026-09-28T13:52:00+09:00').getTime();
     const DEFAULT_X_HANDLE = '@VRC_Ch0iKatz';
 
-    // ★ 기존에 맞춰두신 images 폴더 실제 파일명으로 교체해 주세요!
+    // ★ 여기에 유튜브 링크를 붙여넣어 주세요!
+    const YOUTUBE_URL = 'https://youtu.be/CukdH9oMvFM?si=YIH9a4W7SQ_2JRcu';
+    const TARGET_VOLUME = 35; // BGM 최대 음량 (0 ~ 100)
+
     const PHOTOS = [
       './images/1.png',
       './images/2.png',
@@ -548,9 +604,9 @@
       '그냥 똑같이 아파봤으면',
       '왜 나만 이러고 있어야 해',
     ];
-    const GLITCH_MIN_MS = 6000;   // 글리치 최소 간격 (6초)
-    const GLITCH_MAX_MS = 10000;  // 글리치 최대 간격 (10초)
-    const GLITCH_DURATION_MS = 1000; // 붉게 지지직 떨리는 시간 (0.26초, 더 짧게 원하면 200)
+    const GLITCH_MIN_MS = 6000;     // 글리치 최소 간격 (6초)
+    const GLITCH_MAX_MS = 10000;    // 글리치 최대 간격 (10초)
+    const GLITCH_DURATION_MS = 1000; // 붉게 유지되는 시간 (1초)
 
     // 가짜 디스코드 '입력 중...' 낚시 주기 (30초~60초 랜덤)
     const TYPING_MIN_MS = 30000;
@@ -626,7 +682,6 @@
         if (pointer >= order.length) {
           const prevLast = currentSlideIdx;
           order = shuffle(slides.map((_, i) => i));
-          // 한 바퀴 끝나고 다시 섞었을 때 직전 사진이 연속으로 나오지 않게 조정
           if (order.length > 1 && order[0] === prevLast) {
             [order[0], order[1]] = [order[1], order[0]];
           }
@@ -690,7 +745,6 @@
         }
         lastGlitchIdx = gIdx;
 
-        // 붉은 글리치 발동
         setMoodText(GLITCH_LINES[gIdx]);
         moodLineEl.classList.add('glitching');
         document.body.classList.add('is-glitching');
@@ -699,7 +753,6 @@
           moodLineEl.classList.remove('glitching');
           document.body.classList.remove('is-glitching');
 
-          // 2번에 한 번씩 평소 아련한 문구도 자연스럽게 교체
           glitchCount += 1;
           if (glitchCount % 2 === 0) {
             softIdx = (softIdx + 1) % SOFT_LINES.length;
@@ -719,18 +772,15 @@
     function scheduleFakeTyping() {
       const delay = TYPING_MIN_MS + Math.random() * (TYPING_MAX_MS - TYPING_MIN_MS);
       setTimeout(() => {
-        // 1단계: 입력 중... 표시 (3초)
         typingBar.classList.remove('letdown');
         typingText.innerHTML = '<strong>Choikatz</strong>님이 입력 중...';
         typingBar.classList.add('visible');
 
         setTimeout(() => {
-          // 2단계: 뚝 끊기며 절망 멘트로 전환
           typingBar.classList.add('letdown');
           typingText.textContent = '…거짓말. 올 리가 없지.';
 
           setTimeout(() => {
-            // 3단계: 조용히 퇴장 후 다음 랜덤 타이머 예약
             typingBar.classList.remove('visible');
             setTimeout(() => {
               typingBar.classList.remove('letdown');
@@ -811,6 +861,150 @@
 
     loadXFeed();
     setInterval(loadXFeed, 10 * 60 * 1000);
+
+    // 6. 유튜브 링크 기반 BGM 제어
+    const bgmBtn = document.getElementById('bgmBtn');
+    const bgmLabel = document.getElementById('bgmLabel');
+
+    function extractYoutubeId(url) {
+      if (!url) return '';
+      const m = url.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+      if (m) return m[1];
+      return /^[A-Za-z0-9_-]{11}$/.test(url.trim()) ? url.trim() : '';
+    }
+
+    const YT_VIDEO_ID = extractYoutubeId(YOUTUBE_URL);
+    let ytPlayer = null;
+    let ytReady = false;
+    let isPlaying = false;
+    let pendingPlay = false;
+    let userInteracted = false;
+    let fadeTimer = null;
+
+    function updateBgmUI(playing, customText) {
+      isPlaying = playing;
+      bgmBtn.classList.toggle('playing', playing);
+      bgmLabel.textContent = customText || (playing ? 'BGM ON' : 'BGM OFF');
+    }
+
+    function fadeVolume(target, onDone) {
+      if (!ytPlayer || !ytReady) return;
+      if (fadeTimer) clearInterval(fadeTimer);
+      let current = ytPlayer.getVolume();
+      const step = target > current ? 4 : -5;
+      fadeTimer = setInterval(() => {
+        current += step;
+        const done = step > 0 ? current >= target : current <= target;
+        if (done) {
+          ytPlayer.setVolume(Math.max(0, Math.min(100, target)));
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          if (onDone) onDone();
+        } else {
+          ytPlayer.setVolume(Math.max(0, Math.min(100, current)));
+        }
+      }, 45);
+    }
+
+    function startYoutubeBgm() {
+      if (!YT_VIDEO_ID) {
+        updateBgmUI(false, '링크 확인');
+        return;
+      }
+      if (!ytReady || !ytPlayer) {
+        pendingPlay = true;
+        updateBgmUI(true, 'LOADING...');
+        return;
+      }
+      ytPlayer.unMute();
+      ytPlayer.setVolume(0);
+      ytPlayer.playVideo();
+      updateBgmUI(true);
+      fadeVolume(TARGET_VOLUME);
+    }
+
+    function stopYoutubeBgm() {
+      pendingPlay = false;
+      updateBgmUI(false);
+      if (!ytReady || !ytPlayer) return;
+      fadeVolume(0, () => {
+        ytPlayer.pauseVideo();
+      });
+    }
+
+    if (YT_VIDEO_ID) {
+      const ytScript = document.createElement('script');
+      ytScript.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(ytScript);
+
+      window.onYouTubeIframeAPIReady = () => {
+        const playerVars = {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          playsinline: 1,
+          rel: 0,
+        };
+        if (window.location.protocol.startsWith('http')) {
+          playerVars.origin = window.location.origin;
+        }
+
+        ytPlayer = new YT.Player('ytPlayer', {
+          height: '1',
+          width: '1',
+          videoId: YT_VIDEO_ID,
+          playerVars,
+          events: {
+            onReady: () => {
+              ytReady = true;
+              if (pendingPlay) {
+                pendingPlay = false;
+                startYoutubeBgm();
+              }
+            },
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.ENDED) {
+                ytPlayer.playVideo();
+              }
+            },
+            onError: (e) => {
+              console.warn('유튜브 BGM 재생 오류 코드:', e.data);
+              updateBgmUI(false, 'BGM 불가');
+            },
+          },
+        });
+      };
+    } else {
+      updateBgmUI(false, '링크 없음');
+    }
+
+    function detachUnlockListeners() {
+      document.removeEventListener('pointerdown', unlockOnce);
+      document.removeEventListener('keydown', unlockOnce);
+    }
+
+    function unlockOnce(e) {
+      if (e.type === 'pointerdown' && bgmBtn.contains(e.target)) return;
+      if (userInteracted) return;
+      userInteracted = true;
+      detachUnlockListeners();
+      startYoutubeBgm();
+    }
+
+    bgmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userInteracted = true;
+      detachUnlockListeners();
+      if (!isPlaying) {
+        startYoutubeBgm();
+      } else {
+        stopYoutubeBgm();
+      }
+    });
+
+    document.addEventListener('pointerdown', unlockOnce);
+    document.addEventListener('keydown', unlockOnce);
   </script>
 </body>
 </html>
