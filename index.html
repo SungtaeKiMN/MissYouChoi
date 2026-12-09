@@ -501,11 +501,11 @@
   <div id="ytPlayerWrap" style="position:fixed; left:-10px; bottom:-10px; width:1px; height:1px; opacity:0.001; pointer-events:none; overflow:hidden;" aria-hidden="true">
     <div id="ytPlayer"></div>
   </div>
-  <button type="button" class="bgm-btn" id="bgmBtn" aria-label="배경음악 켜기 또는 끄기">
+  <button type="button" class="bgm-btn playing" id="bgmBtn" aria-label="배경음악 켜기 또는 끄기">
     <span class="bgm-bars" aria-hidden="true">
       <span></span><span></span><span></span>
     </span>
-    <span id="bgmLabel">BGM OFF</span>
+    <span id="bgmLabel">BGM ON</span>
   </button>
 
   <main>
@@ -862,7 +862,7 @@
     loadXFeed();
     setInterval(loadXFeed, 10 * 60 * 1000);
 
-    // 6. 유튜브 링크 기반 BGM 제어
+    // 6. 유튜브 링크 기반 BGM 제어 (기본 ON, 클릭 시 OFF)
     const bgmBtn = document.getElementById('bgmBtn');
     const bgmLabel = document.getElementById('bgmLabel');
 
@@ -876,13 +876,11 @@
     const YT_VIDEO_ID = extractYoutubeId(YOUTUBE_URL);
     let ytPlayer = null;
     let ytReady = false;
-    let isPlaying = false;
-    let pendingPlay = false;
-    let userInteracted = false;
+    let wantPlaying = Boolean(YT_VIDEO_ID);
+    let actuallyPlaying = false;
     let fadeTimer = null;
 
     function updateBgmUI(playing, customText) {
-      isPlaying = playing;
       bgmBtn.classList.toggle('playing', playing);
       bgmLabel.textContent = customText || (playing ? 'BGM ON' : 'BGM OFF');
     }
@@ -891,6 +889,10 @@
       if (!ytPlayer || !ytReady) return;
       if (fadeTimer) clearInterval(fadeTimer);
       let current = ytPlayer.getVolume();
+      if (current === target) {
+        if (onDone) onDone();
+        return;
+      }
       const step = target > current ? 4 : -5;
       fadeTimer = setInterval(() => {
         current += step;
@@ -906,40 +908,59 @@
       }, 45);
     }
 
+    function detachUnlockListeners() {
+      document.removeEventListener('pointerdown', unlockOnInteract);
+      document.removeEventListener('keydown', unlockOnInteract);
+    }
+
     function startYoutubeBgm() {
       if (!YT_VIDEO_ID) {
+        wantPlaying = false;
         updateBgmUI(false, '링크 확인');
         return;
       }
-      if (!ytReady || !ytPlayer) {
-        pendingPlay = true;
-        updateBgmUI(true, 'LOADING...');
-        return;
-      }
+      wantPlaying = true;
+      updateBgmUI(true);
+
+      if (!ytReady || !ytPlayer) return;
+
       ytPlayer.unMute();
       ytPlayer.setVolume(0);
       ytPlayer.playVideo();
-      updateBgmUI(true);
-      fadeVolume(TARGET_VOLUME);
     }
 
     function stopYoutubeBgm() {
-      pendingPlay = false;
+      wantPlaying = false;
+      actuallyPlaying = false;
+      detachUnlockListeners();
       updateBgmUI(false);
+
       if (!ytReady || !ytPlayer) return;
       fadeVolume(0, () => {
         ytPlayer.pauseVideo();
       });
     }
 
+    function unlockOnInteract(e) {
+      if (e.type === 'pointerdown' && bgmBtn.contains(e.target)) return;
+      if (!wantPlaying || actuallyPlaying) {
+        detachUnlockListeners();
+        return;
+      }
+      if (ytReady && ytPlayer) {
+        startYoutubeBgm();
+      }
+    }
+
     if (YT_VIDEO_ID) {
+      updateBgmUI(true);
       const ytScript = document.createElement('script');
       ytScript.src = 'https://www.youtube.com/iframe_api';
       document.head.appendChild(ytScript);
 
       window.onYouTubeIframeAPIReady = () => {
         const playerVars = {
-          autoplay: 0,
+          autoplay: 1,
           controls: 0,
           loop: 1,
           playlist: YT_VIDEO_ID,
@@ -958,53 +979,48 @@
           events: {
             onReady: () => {
               ytReady = true;
-              if (pendingPlay) {
-                pendingPlay = false;
+              if (wantPlaying) {
                 startYoutubeBgm();
               }
             },
             onStateChange: (e) => {
-              if (e.data === YT.PlayerState.ENDED) {
+              if (e.data === YT.PlayerState.PLAYING) {
+                if (!wantPlaying) {
+                  ytPlayer.pauseVideo();
+                  return;
+                }
+                actuallyPlaying = true;
+                detachUnlockListeners();
+                fadeVolume(TARGET_VOLUME);
+              } else if (e.data === YT.PlayerState.ENDED && wantPlaying) {
                 ytPlayer.playVideo();
               }
             },
             onError: (e) => {
               console.warn('유튜브 BGM 재생 오류 코드:', e.data);
+              wantPlaying = false;
+              actuallyPlaying = false;
+              detachUnlockListeners();
               updateBgmUI(false, 'BGM 불가');
             },
           },
         });
       };
+
+      document.addEventListener('pointerdown', unlockOnInteract);
+      document.addEventListener('keydown', unlockOnInteract);
     } else {
       updateBgmUI(false, '링크 없음');
     }
 
-    function detachUnlockListeners() {
-      document.removeEventListener('pointerdown', unlockOnce);
-      document.removeEventListener('keydown', unlockOnce);
-    }
-
-    function unlockOnce(e) {
-      if (e.type === 'pointerdown' && bgmBtn.contains(e.target)) return;
-      if (userInteracted) return;
-      userInteracted = true;
-      detachUnlockListeners();
-      startYoutubeBgm();
-    }
-
     bgmBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      userInteracted = true;
-      detachUnlockListeners();
-      if (!isPlaying) {
-        startYoutubeBgm();
-      } else {
+      if (wantPlaying) {
         stopYoutubeBgm();
+      } else {
+        startYoutubeBgm();
       }
     });
-
-    document.addEventListener('pointerdown', unlockOnce);
-    document.addEventListener('keydown', unlockOnce);
   </script>
 </body>
 </html>
