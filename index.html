@@ -17,7 +17,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 48px 20px;
+      padding: 48px 20px 96px;
       position: relative;
     }
 
@@ -31,7 +31,6 @@
       pointer-events: none;
     }
 
-    /* 기본 대기 상태 (오른쪽에서 대기, 블러+투명) */
     .bg-slide {
       position: absolute;
       inset: -6%;
@@ -49,7 +48,6 @@
       display: block;
     }
 
-    /* 현재 보여지는 상태 (부드럽게 선명해지며 왼쪽으로 슥 흐르듯 이동) */
     .bg-slide.active {
       opacity: 1;
       transform: translate3d(-2%, 0, 0) scale(1.06);
@@ -60,7 +58,6 @@
         transform 9.5s linear;
     }
 
-    /* 다음 사진으로 넘어가며 퇴장하는 상태 (더 왼쪽으로 흘러가며 희미해짐) */
     .bg-slide.leaving {
       opacity: 0;
       transform: translate3d(-7%, 0, 0) scale(1.08);
@@ -71,7 +68,7 @@
         transform 2.6s ease-out;
     }
 
-    /* 감성 비네트 오버레이 (사진이 잘 비치도록 명도 밸런스 조정) */
+    /* 감성 비네트 오버레이 */
     .bg-overlay {
       position: fixed;
       inset: 0;
@@ -92,6 +89,49 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
+    /* 글리치 순간 붉은 노이즈 플래시 레이어 */
+    .glitch-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 32, 68, 0.1) 0px,
+          rgba(255, 32, 68, 0.1) 2px,
+          transparent 2px,
+          transparent 5px
+        ),
+        radial-gradient(circle at center, rgba(255, 20, 60, 0.08) 0%, rgba(160, 0, 28, 0.42) 100%);
+      mix-blend-mode: screen;
+    }
+
+    body.is-glitching .glitch-flash {
+      opacity: 1;
+      animation: flashFlicker 0.22s steps(3, end);
+    }
+
+    body.is-glitching main {
+      animation: screenJolt 0.22s steps(2, end);
+    }
+
+    @keyframes flashFlicker {
+      0% { opacity: 0.95; }
+      40% { opacity: 0.35; }
+      75% { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes screenJolt {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(3px, -1px); }
+      75% { transform: translate(-1px, 0); }
+      100% { transform: translate(0, 0); }
+    }
+
     /* 2. 메인 레이아웃 */
     main {
       position: relative;
@@ -101,7 +141,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 44px;
+      gap: 40px;
       text-align: center;
     }
 
@@ -116,10 +156,70 @@
       margin-bottom: 10px;
     }
 
+    /* 글리치 속마음 부제 */
+    .mood-wrap {
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .mood-line {
+      position: relative;
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.72);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      word-break: keep-all;
+      transition: color 0.08s ease;
+    }
+
+    .mood-line.glitching {
+      color: #ff4d6d;
+      font-weight: 600;
+      text-shadow:
+        -2.5px 0 rgba(255, 24, 68, 0.95),
+        2.5px 0 rgba(0, 238, 255, 0.85),
+        0 0 18px rgba(255, 30, 66, 0.75);
+      animation: textJitter 0.16s steps(2, end) infinite;
+    }
+
+    .mood-line.glitching::before,
+    .mood-line.glitching::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .mood-line.glitching::before {
+      color: #ff1e42;
+      transform: translate(-3px, -1px);
+      clip-path: inset(0 0 48% 0);
+      opacity: 0.9;
+    }
+
+    .mood-line.glitching::after {
+      color: #00f0ff;
+      transform: translate(3px, 1px);
+      clip-path: inset(52% 0 0 0);
+      opacity: 0.75;
+    }
+
+    @keyframes textJitter {
+      0% { transform: translate(0, 0) skewX(0deg); }
+      33% { transform: translate(-2px, 1px) skewX(-6deg); }
+      66% { transform: translate(2px, -1px) skewX(5deg); }
+      100% { transform: translate(0, 0) skewX(0deg); }
+    }
+
     .since-label {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       letter-spacing: 0.24em;
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.56);
       margin-bottom: 22px;
       font-weight: 400;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
@@ -193,6 +293,22 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* 디코 vs X 뼈 때리는 대비 문구 */
+    .bitter-compare {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: rgba(255, 198, 208, 0.82);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+      word-break: keep-all;
+    }
+
+    .bitter-compare strong {
+      color: #ff6b81;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
     /* 3. X 최신 글 1개 카드 */
     .x-card {
       width: 100%;
@@ -257,16 +373,96 @@
       justify-content: space-between;
       align-items: center;
     }
+
+    /* 4. 하단 디스코드 가짜 입력 중... 바 */
+    .discord-typing-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 16px);
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(30, 31, 34, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      font-size: 0.86rem;
+      color: #dbdee1;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .discord-typing-bar.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .discord-typing-bar.letdown {
+      border-color: rgba(255, 77, 109, 0.35);
+      color: rgba(255, 165, 180, 0.9);
+      background: rgba(20, 14, 18, 0.94);
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 12px;
+    }
+
+    .discord-typing-bar.letdown .typing-dots {
+      display: none;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f2f3f5;
+      animation: discordBounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes discordBounce {
+      0%, 60%, 100% {
+        transform: translateY(0) scale(0.85);
+        opacity: 0.45;
+      }
+      30% {
+        transform: translateY(-3px) scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    .typing-text strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <div class="bg-container" id="bgContainer"></div>
   <div class="bg-overlay"></div>
   <div class="film-grain"></div>
+  <div class="glitch-flash" aria-hidden="true"></div>
 
   <main>
     <section aria-label="경과 시간 및 누적 글 수">
       <h1 class="main-title">Choikatz한테 디스코드 답장이 오지 않은 시간</h1>
+
+      <div class="mood-wrap">
+        <p class="mood-line" id="moodLine" data-text="아직도 기다리고 있어">아직도 기다리고 있어</p>
+      </div>
+
       <div class="since-label">SINCE 2026.09.28 13:52 KST</div>
 
       <div class="timer-grid">
@@ -292,6 +488,10 @@
         <span class="status-dot"></span>
         <span>그날 이후 X에 올라온 글 <strong class="post-count-num" id="postCount">-</strong>개</span>
       </div>
+
+      <p class="bitter-compare">
+        내 디코는 <strong id="bitterDays">0</strong>일째 안 보면서, X에는 벌써 <strong id="bitterCount">-</strong>번이나 글을 썼네
+      </p>
     </section>
 
     <a class="x-card" id="xCard" href="#" target="_blank" rel="noopener noreferrer">
@@ -308,12 +508,20 @@
     </a>
   </main>
 
+  <!-- 하단 가짜 디스코드 입력 중... 낚시 바 -->
+  <div class="discord-typing-bar" id="discordTypingBar" role="status" aria-live="polite">
+    <span class="typing-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="typing-text" id="discordTypingText"></span>
+  </div>
+
   <script>
     // ================= 설정 영역 =================
     const START_TIME = new Date('2026-09-28T13:52:00+09:00').getTime();
     const DEFAULT_X_HANDLE = '@VRC_Ch0iKatz';
 
-    // ★ images 폴더에 넣은 실제 파일명과 확장자(대소문자 포함)로 꼭 맞춰주세요!
+    // ★ 기존에 맞춰두신 images 폴더 실제 파일명으로 교체해 주세요!
     const PHOTOS = [
       './images/1.png',
       './images/2.png',
@@ -325,18 +533,44 @@
       './images/8.png',
       './images/9.png',
     ];
-    const SLIDE_INTERVAL_MS = 7200; // 7.2초마다 다음 사진으로 부드럽게 전환
+    const SLIDE_INTERVAL_MS = 7200; // 사진 전환 주기 (7.2초)
+
+    // 글리치 속마음 문구 목록
+    const SOFT_LINES = [
+      '아직도 기다리고 있어',
+      '그냥 잘 지내길 바랐는데',
+      '언젠간 답장이 오지 않을까',
+      '그때는 정말 진심인 줄 알았는데',
+    ];
+    const GLITCH_LINES = [
+      'X 할 시간은 있고 답장할 시간은 없지',
+      '다 거짓말이었잖아',
+      '그냥 똑같이 아파봤으면',
+      '왜 나만 이러고 있어야 해',
+    ];
+    const GLITCH_MIN_MS = 6000;   // 글리치 최소 간격 (6초)
+    const GLITCH_MAX_MS = 10000;  // 글리치 최대 간격 (10초)
+    const GLITCH_DURATION_MS = 260; // 붉게 지지직 떨리는 시간 (0.26초, 더 짧게 원하면 200)
+
+    // 가짜 디스코드 '입력 중...' 낚시 주기 (30초~60초 랜덤)
+    const TYPING_MIN_MS = 30000;
+    const TYPING_MAX_MS = 60000;
+    const TYPING_HOLD_MS = 3000;    // '입력 중...' 유지 시간 (3초)
+    const LETDOWN_HOLD_MS = 3400;   // '…거짓말. 올 리가 없지.' 유지 시간 (3.4초)
     // ============================================
 
-    // 1. 경과 시간 타이머
+    // 1. 경과 시간 타이머 + 디코 대비 일수 연동
     const elDays = document.getElementById('days');
     const elHours = document.getElementById('hours');
     const elMinutes = document.getElementById('minutes');
     const elSeconds = document.getElementById('seconds');
+    const elBitterDays = document.getElementById('bitterDays');
 
     function updateTimer() {
       const diff = Math.max(0, Date.now() - START_TIME);
-      elDays.textContent = Math.floor(diff / 86400000);
+      const days = Math.floor(diff / 86400000);
+      elDays.textContent = days;
+      elBitterDays.textContent = days.toLocaleString('ko-KR');
       elHours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
       elMinutes.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
       elSeconds.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
@@ -344,15 +578,24 @@
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    // 2. 감성 드래프트 + 블러 크로스페이드 슬라이드쇼 (로드 성공한 사진만 자동 순환)
+    // 2. 랜덤 순서 감성 드래프트 슬라이드쇼
     const bgContainer = document.getElementById('bgContainer');
+
+    function shuffle(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
 
     function preloadImage(src) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => resolve(src);
         img.onerror = () => {
-          console.warn('배경 사진을 불러오지 못했습니다 (경로/파일명 확인):', src);
+          console.warn('배경 사진을 불러오지 못했습니다:', src);
           resolve(null);
         };
         img.src = src;
@@ -375,9 +618,25 @@
         return wrap;
       });
 
-      let currentIndex = -1;
+      let order = shuffle(slides.map((_, i) => i));
+      let pointer = 0;
+      let currentSlideIdx = -1;
+
+      function nextRandomIndex() {
+        if (pointer >= order.length) {
+          const prevLast = currentSlideIdx;
+          order = shuffle(slides.map((_, i) => i));
+          // 한 바퀴 끝나고 다시 섞었을 때 직전 사진이 연속으로 나오지 않게 조정
+          if (order.length > 1 && order[0] === prevLast) {
+            [order[0], order[1]] = [order[1], order[0]];
+          }
+          pointer = 0;
+        }
+        return order[pointer++];
+      }
+
       function activateSlide(nextIdx) {
-        const prevSlide = currentIndex >= 0 ? slides[currentIndex] : null;
+        const prevSlide = currentSlideIdx >= 0 ? slides[currentSlideIdx] : null;
         const nextSlide = slides[nextIdx];
 
         if (prevSlide && prevSlide !== nextSlide) {
@@ -393,23 +652,98 @@
           void nextSlide.offsetWidth;
           nextSlide.classList.add('active');
         }
-        currentIndex = nextIdx;
+        currentSlideIdx = nextIdx;
       }
 
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => activateSlide(0));
+        requestAnimationFrame(() => activateSlide(nextRandomIndex()));
       });
 
       if (slides.length > 1) {
         setInterval(() => {
-          activateSlide((currentIndex + 1) % slides.length);
+          activateSlide(nextRandomIndex());
         }, SLIDE_INTERVAL_MS);
       }
     }
 
     initSlideshow();
 
-    // 3. X 최신 글 1개 + 누적 카운트 렌더링
+    // 3. 글리치 속마음 돌변 (6~10초마다 붉은 지지직 + 증오 문구 번쩍)
+    const moodLineEl = document.getElementById('moodLine');
+    let softIdx = 0;
+    let lastGlitchIdx = -1;
+    let glitchCount = 0;
+
+    function setMoodText(text) {
+      moodLineEl.textContent = text;
+      moodLineEl.setAttribute('data-text', text);
+    }
+
+    setMoodText(SOFT_LINES[0]);
+
+    function scheduleNextGlitch() {
+      const delay = GLITCH_MIN_MS + Math.random() * (GLITCH_MAX_MS - GLITCH_MIN_MS);
+      setTimeout(() => {
+        let gIdx = Math.floor(Math.random() * GLITCH_LINES.length);
+        if (GLITCH_LINES.length > 1 && gIdx === lastGlitchIdx) {
+          gIdx = (gIdx + 1) % GLITCH_LINES.length;
+        }
+        lastGlitchIdx = gIdx;
+
+        // 붉은 글리치 발동
+        setMoodText(GLITCH_LINES[gIdx]);
+        moodLineEl.classList.add('glitching');
+        document.body.classList.add('is-glitching');
+
+        setTimeout(() => {
+          moodLineEl.classList.remove('glitching');
+          document.body.classList.remove('is-glitching');
+
+          // 2번에 한 번씩 평소 아련한 문구도 자연스럽게 교체
+          glitchCount += 1;
+          if (glitchCount % 2 === 0) {
+            softIdx = (softIdx + 1) % SOFT_LINES.length;
+          }
+          setMoodText(SOFT_LINES[softIdx]);
+          scheduleNextGlitch();
+        }, GLITCH_DURATION_MS);
+      }, delay);
+    }
+
+    scheduleNextGlitch();
+
+    // 4. 가짜 디스코드 'Choikatz님이 입력 중...' 낚시 (30~60초마다 랜덤)
+    const typingBar = document.getElementById('discordTypingBar');
+    const typingText = document.getElementById('discordTypingText');
+
+    function scheduleFakeTyping() {
+      const delay = TYPING_MIN_MS + Math.random() * (TYPING_MAX_MS - TYPING_MIN_MS);
+      setTimeout(() => {
+        // 1단계: 입력 중... 표시 (3초)
+        typingBar.classList.remove('letdown');
+        typingText.innerHTML = '<strong>Choikatz</strong>님이 입력 중...';
+        typingBar.classList.add('visible');
+
+        setTimeout(() => {
+          // 2단계: 뚝 끊기며 절망 멘트로 전환
+          typingBar.classList.add('letdown');
+          typingText.textContent = '…거짓말. 올 리가 없지.';
+
+          setTimeout(() => {
+            // 3단계: 조용히 퇴장 후 다음 랜덤 타이머 예약
+            typingBar.classList.remove('visible');
+            setTimeout(() => {
+              typingBar.classList.remove('letdown');
+              scheduleFakeTyping();
+            }, 400);
+          }, LETDOWN_HOLD_MS);
+        }, TYPING_HOLD_MS);
+      }, delay);
+    }
+
+    scheduleFakeTyping();
+
+    // 5. X 최신 글 1개 + 누적 카운트 + 대비 문구 연동
     document.getElementById('xHandle').textContent = DEFAULT_X_HANDLE;
 
     function formatKoreanDate(isoString) {
@@ -426,12 +760,15 @@
     }
 
     function renderXData(data) {
+      const formattedCount =
+        typeof data.totalCount === 'number' ? data.totalCount.toLocaleString('ko-KR') : '-';
+
       if (data.handle) {
         document.getElementById('xHandle').textContent = data.handle;
       }
 
-      document.getElementById('postCount').textContent =
-        typeof data.totalCount === 'number' ? data.totalCount.toLocaleString('ko-KR') : '-';
+      document.getElementById('postCount').textContent = formattedCount;
+      document.getElementById('bitterCount').textContent = formattedCount;
 
       const card = document.getElementById('xCard');
       const textEl = document.getElementById('xText');
