@@ -14,6 +14,7 @@ OUTPUT_PATH = Path(__file__).resolve().parent.parent / "posts-data.json"
 HANDLE = os.environ.get("X_HANDLE", "VRC_Ch0iKatz").lstrip("@")
 AUTH_TOKEN = os.environ.get("X_AUTH_TOKEN", "").strip()
 CT0 = os.environ.get("X_CT0", "").strip()
+FORCE_FULL = "--full" in sys.argv
 
 
 EXTRACT_JS = r"""
@@ -27,13 +28,11 @@ EXTRACT_JS = r"""
     const isPinned = /고정|Pinned/i.test(socialText);
     const isRepost = /재게시|리트윗|Reposted|Retweeted/i.test(socialText);
 
-    // 인용 트윗 내부 링크 제외하고 상태 링크 탐색
     const allStatusLinks = Array.from(article.querySelectorAll('a[href*="/status/"]'))
       .filter((a) => !a.closest('div[role="link"]'));
     if (allStatusLinks.length === 0) continue;
 
-    // 1순위: time 태그 포함 링크, 2순위: 순수 /status/ID 링크, 3순위: 첫 status 링크
-    let mainLink =
+    const mainLink =
       allStatusLinks.find((a) => a.querySelector('time')) ||
       allStatusLinks.find((a) => /(?:https?:\/\/(?:x|twitter)\.com)?\/[^/]+\/status\/\d+$/.test(a.getAttribute('href') || '')) ||
       allStatusLinks[0];
@@ -48,7 +47,6 @@ EXTRACT_JS = r"""
     const timeEl = mainLink.querySelector('time[datetime]') || article.querySelector('time[datetime]');
     const dateStr = timeEl ? (timeEl.getAttribute('datetime') || '') : '';
 
-    // 본문 텍스트 (tweetText 우선, 없으면 lang 속성 블록)
     const textEls = Array.from(article.querySelectorAll('[data-testid="tweetText"]'))
       .filter((el) => !el.closest('div[role="link"]'));
     let text = textEls.length > 0 ? textEls[0].innerText.trim() : '';
@@ -58,7 +56,6 @@ EXTRACT_JS = r"""
       if (langEls.length > 0) text = langEls[0].innerText.trim();
     }
 
-    // 첨부 이미지 1장
     const imgEls = Array.from(
       article.querySelectorAll('[data-testid="tweetPhoto"] img, img[src*="pbs.twimg.com/media/"]')
     ).filter((img) => !img.closest('div[role="link"]'));
@@ -96,24 +93,35 @@ def resolve_datetime(item: dict) -> datetime:
     return snowflake_to_datetime(item["id"])
 
 
-async def wait_for_tweets(page, max_wait_sec: int = 24) -> bool:
-    for step in range(max_wait_sec // 2):
-        count = await page.locator('article a[href*="/status/"]').count()
-        if count > 0:
+def load_cached_ids() -> set[str]:
+    if FORCE_FULL or not OUTPUT_PATH.exists():
+        return set()
+    try:
+        data = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        if str(data.get("handle", "")).lstrip("@").lower() != HANDLE.lower():
+            return set()
+        raw_ids = data.get("postIds", [])
+        return {str(tid) for tid in raw_ids if str(tid).isdigit()}
+    except Exception:
+        return set()
+
+
+async def wait_for_tweets(page, max_wait_sec: int = 18) -> bool:
+    for step in range(int(max_wait_sec / 0.3)):
+        if await page.locator('article a[href*="/status/"]').count() > 0:
             return True
 
-        for label in ("다시 시도", "Retry"):
-            btn = page.locator(f'button:has-text("{label}")')
-            if await btn.count() > 0:
-                try:
-                    await btn.first.click(timeout=2000)
-                except Exception:
-                    pass
+        if step % 7 == 6:
+            for label in ("다시 시도", "Retry"):
+                btn = page.locator(f'button:has-text("{label}")')
+                if await btn.count() > 0:
+                    try:
+                        await btn.first.click(timeout=1000)
+                    except Exception:
+                        pass
+            await page.evaluate("window.scrollBy(0, 450)")
 
-        if step in (2, 5, 8):
-            await page.evaluate("window.scrollBy(0, 400)")
-
-        await page.wait_for_timeout(2000)
+        await page.wait_for_timeout(300)
 
     return False
 
@@ -123,6 +131,8 @@ async def scrape_tweets():
         print("오류: X_AUTH_TOKEN 또는 X_CT0 환경 변수가 비어 있습니다.")
         sys.exit(1)
 
+    known_ids = load_cached_ids()
+    use_incremental = len(known_ids) > 0
     collected = {}
 
     async with async_playwright() as p:
@@ -135,6 +145,16 @@ async def scrape_tweets():
             no_viewport=True,
             locale="ko-KR",
         )
+
+        # 이미지·영상·폰트 네트워크 다운로드 차단 (DOM의 이미지 URL 추출은 그대로 동작)
+        async def block_heavy_resources(route):
+            if route.request.resource_type in ("image", "media", "font"):
+                await route.abort()
+            else:
+                await route.continue_()
+
+        await context.route("**/*", block_heavy_resources)
+
         await context.add_cookies(
             [
                 {
@@ -154,54 +174,30 @@ async def scrape_tweets():
                     "secure": True,
                     "sameSite": "Lax",
                 },
-                {
-                    "name": "auth_token",
-                    "value": AUTH_TOKEN,
-                    "domain": ".twitter.com",
-                    "path": "/",
-                    "secure": True,
-                    "httpOnly": True,
-                    "sameSite": "None",
-                },
-                {
-                    "name": "ct0",
-                    "value": CT0,
-                    "domain": ".twitter.com",
-                    "path": "/",
-                    "secure": True,
-                    "sameSite": "Lax",
-                },
             ]
         )
 
         page = await context.new_page()
         profile_url = f"https://x.com/{HANDLE}"
-        await page.goto(profile_url, wait_until="domcontentloaded", timeout=30000)
+        await page.goto(profile_url, wait_until="domcontentloaded", timeout=25000)
 
-        found = await wait_for_tweets(page, max_wait_sec=24)
-        if not found:
-            article_cnt = await page.locator("article").count()
-            sample_html = ""
-            if article_cnt > 0:
-                sample_html = await page.locator("article").first.evaluate(
-                    "el => el.outerHTML.slice(0, 600)"
-                )
+        if not await wait_for_tweets(page, max_wait_sec=18):
             print("트윗 링크를 찾지 못했습니다.")
-            print(f"- article 개수: {article_cnt}")
-            print(f"- 첫 article 구조: {sample_html}")
             await browser.close()
             sys.exit(1)
 
-        await page.wait_for_timeout(1500)
+        await page.wait_for_timeout(400)
 
         stagnant_rounds = 0
-        reached_before_start = False
+        reached_stop_point = False
 
         for _ in range(30):
             items = await page.evaluate(EXTRACT_JS)
             prev_len = len(collected)
 
             older_non_pinned = 0
+            known_non_pinned_hits = 0
+
             for item in items:
                 if item["isRepost"] or item["author"].lower() != HANDLE.lower():
                     continue
@@ -213,22 +209,31 @@ async def scrape_tweets():
                 if tid not in collected:
                     collected[tid] = item
 
-                if not item["isPinned"] and dt < START_TIME:
-                    older_non_pinned += 1
+                if not item["isPinned"]:
+                    if dt < START_TIME:
+                        older_non_pinned += 1
+                    if use_incremental and tid in known_ids:
+                        known_non_pinned_hits += 1
 
+            # 증분 모드: 이미 저장된 일반 트윗 2개 이상 만나면 즉시 종료
+            if use_incremental and known_non_pinned_hits >= 2:
+                reached_stop_point = True
+                break
+
+            # 전체 모드: 기준 시각 이전 일반 트윗 2개 이상 만나면 종료
             if older_non_pinned >= 2:
-                reached_before_start = True
+                reached_stop_point = True
                 break
 
             if len(collected) == prev_len:
                 stagnant_rounds += 1
-                if stagnant_rounds >= 3:
+                if stagnant_rounds >= 2:
                     break
             else:
                 stagnant_rounds = 0
 
-            await page.evaluate("window.scrollBy(0, 1400)")
-            await page.wait_for_timeout(1800)
+            await page.evaluate("window.scrollBy(0, 2200)")
+            await page.wait_for_timeout(750)
 
         await browser.close()
 
@@ -242,13 +247,21 @@ async def scrape_tweets():
         reverse=True,
     )
 
-    since_posts = [p for p in all_posts if resolve_datetime(p) >= START_TIME]
+    new_since_ids = {
+        p["id"] for p in all_posts if resolve_datetime(p) >= START_TIME
+    }
+    merged_ids = sorted(
+        (known_ids | new_since_ids) if use_incremental else new_since_ids,
+        key=int,
+        reverse=True,
+    )
     latest = all_posts[0]
 
     payload = {
         "handle": f"@{HANDLE}",
         "updatedAt": datetime.now(KST).isoformat(),
-        "totalCount": len(since_posts),
+        "totalCount": len(merged_ids),
+        "postIds": merged_ids,
         "latestPost": {
             "id": latest["id"],
             "text": latest["text"],
@@ -263,8 +276,9 @@ async def scrape_tweets():
         encoding="utf-8",
     )
 
-    note = "" if reached_before_start else " (기준 시각 이전까지 완전히 도달하지 못함)"
-    print(f"업데이트 완료 - 수집 {len(all_posts)}건 / 누적 카운트 {len(since_posts)}개{note}")
+    mode_label = "빠른 증분" if use_incremental else "전체 캐시 생성"
+    note = "" if reached_stop_point else " (기준점 미도달)"
+    print(f"업데이트 완료 [{mode_label}] - 확인 {len(all_posts)}건 / 누적 카운트 {len(merged_ids)}개{note}")
 
 
 if __name__ == "__main__":
