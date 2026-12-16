@@ -1,229 +1,85 @@
 import asyncio
-import html
 import json
 import os
-import re
 import sys
 from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
 from pathlib import Path
 from patchright.async_api import async_playwright
 
-DATA_FILE = Path("posts-data.json")
 KST = timezone(timedelta(hours=9))
 START_TIME = datetime(2026, 9, 28, 13, 52, 0, tzinfo=KST)
+OUTPUT_PATH = Path(__file__).resolve().parent.parent / "posts-data.json"
 
-X_HANDLE = os.environ.get("X_HANDLE", "").lstrip("@").strip()
-X_AUTH_TOKEN = os.environ.get("X_AUTH_TOKEN", "").strip()
-X_CT0 = os.environ.get("X_CT0", "").strip()
-INCLUDE_RETWEETS = False  # 리트윗(재게시)도 글 수에 포함하려면 True로 변경
-MAX_SCROLLS = 15          # 과거 글 탐색을 위한 최대 스크롤 횟수
-
-
-def parse_tweet_result(tweet_result, is_pinned=False):
-    if not isinstance(tweet_result, dict):
-        return None
-    if tweet_result.get("__typename") == "TweetWithVisibilityResults":
-        tweet_result = tweet_result.get("tweet") or {}
-
-    legacy = tweet_result.get("legacy")
-    if not isinstance(legacy, dict):
-        return None
-
-    tid = str(tweet_result.get("rest_id") or legacy.get("id_str") or "").strip()
-    created_raw = legacy.get("created_at")
-    if not tid or not created_raw:
-        return None
-
-    dt = parsedate_to_datetime(created_raw)
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-
-    user_res = (
-        tweet_result.get("core", {})
-        .get("user_results", {})
-        .get("result", {})
-    )
-    author = (
-        user_res.get("core", {}).get("screen_name")
-        or user_res.get("legacy", {}).get("screen_name")
-        or ""
-    )
-
-    note_text = (
-        tweet_result.get("note_tweet", {})
-        .get("note_tweet_results", {})
-        .get("result", {})
-        .get("text")
-    )
-    raw_text = (note_text or legacy.get("full_text") or "").strip()
-
-    is_rt = (
-        bool(legacy.get("retweeted_status_result"))
-        or raw_text.startswith("RT @")
-        or (author and author.lower() != X_HANDLE.lower())
-    )
-    if is_rt and not INCLUDE_RETWEETS:
-        return None
-
-    media_list = (
-        legacy.get("extended_entities", {}).get("media")
-        or legacy.get("entities", {}).get("media")
-        or []
-    )
-    image_url = ""
-    short_urls = []
-    for m in media_list:
-        if not image_url and m.get("media_url_https"):
-            image_url = m["media_url_https"]
-        if m.get("url"):
-            short_urls.append(m["url"])
-
-    text = html.unescape(raw_text)
-    for su in short_urls:
-        text = text.replace(su, "").strip()
-
-    return {
-        "id": tid,
-        "text": text,
-        "url": f"https://x.com/{X_HANDLE}/status/{tid}",
-        "date": dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "dt": dt,
-        "image": image_url,
-        "is_pinned": is_pinned,
-    }
+HANDLE = os.environ.get("X_HANDLE", "VRC_Ch0iKatz").lstrip("@")
+AUTH_TOKEN = os.environ.get("X_AUTH_TOKEN", "").strip()
+CT0 = os.environ.get("X_CT0", "").strip()
 
 
-def extract_tweets_from_graphql(payload):
-    user_result = payload.get("data", {}).get("user", {}).get("result", {})
-    timeline = (
-        user_result.get("timeline_v2", {}).get("timeline")
-        or user_result.get("timeline", {}).get("timeline")
-        or {}
-    )
-    instructions = timeline.get("instructions") or []
+EXTRACT_JS = """
+() => {
+  const articles = document.querySelectorAll('article[data-testid="tweet"]');
+  const results = [];
 
-    results = []
-    for inst in instructions:
-        inst_type = inst.get("type")
-        entries = []
-        if inst_type == "TimelinePinEntry" and inst.get("entry"):
-            entries.append((inst["entry"], True))
-        elif inst_type == "TimelineAddEntries":
-            for entry in inst.get("entries") or []:
-                entries.append((entry, False))
+  for (const article of articles) {
+    // 고정 트윗 / 리포스트(재게시) 여부 판별
+    const socialEl = article.querySelector('[data-testid="socialContext"]');
+    const socialText = socialEl ? socialEl.innerText.trim() : '';
+    const isPinned = /고정|Pinned/i.test(socialText);
+    const isRepost = /재게시|리트윗|Reposted|Retweeted/i.test(socialText);
 
-        for entry, is_pinned in entries:
-            content = entry.get("content") or {}
-            item_content = content.get("itemContent")
-            if isinstance(item_content, dict):
-                tw_res = item_content.get("tweet_results", {}).get("result")
-                parsed = parse_tweet_result(tw_res, is_pinned=is_pinned)
-                if parsed:
-                    results.append(parsed)
-            for item in content.get("items") or []:
-                tw_res = (
-                    item.get("item", {})
-                    .get("itemContent", {})
-                    .get("tweet_results", {})
-                    .get("result")
-                )
-                parsed = parse_tweet_result(tw_res, is_pinned=is_pinned)
-                if parsed:
-                    results.append(parsed)
+    // 트윗 고유 링크와 작성 시각 추출 (첫 번째 status 링크가 본문 트윗)
+    const timeLinks = Array.from(article.querySelectorAll('a[href*="/status/"]'))
+      .filter((a) => a.querySelector('time[datetime]'));
+    if (timeLinks.length === 0) continue;
 
-    return results
+    const mainLink = timeLinks[0];
+    const href = mainLink.getAttribute('href') || '';
+    const timeEl = mainLink.querySelector('time[datetime]');
+    const dateStr = timeEl ? timeEl.getAttribute('datetime') : '';
 
+    const match = href.match(/^\\/([^/]+)\\/status\\/(\\d+)/);
+    if (!match || !dateStr) continue;
 
-async def extract_tweets_from_dom(page):
-    raw_items = await page.evaluate("""
-        () => {
-            const articles = Array.from(document.querySelectorAll('article[data-testid="tweet"]'));
-            return articles.map(article => {
-                const socialCtx = article.querySelector('[data-testid="socialContext"]')?.innerText || '';
-                const timeEl = article.querySelector('a[href*="/status/"] time');
-                const linkEl = timeEl ? timeEl.closest('a[href*="/status/"]') : null;
-                const href = linkEl ? linkEl.getAttribute('href') : '';
-                const dtStr = timeEl ? timeEl.getAttribute('datetime') : '';
-                const textEl = article.querySelector('[data-testid="tweetText"]');
-                const text = textEl ? textEl.innerText.trim() : '';
-                const imgEl = article.querySelector('[data-testid="tweetPhoto"] img');
-                const image = imgEl ? imgEl.getAttribute('src') : '';
-                return { socialCtx, href, dtStr, text, image };
-            });
-        }
-    """)
+    const author = match[1];
+    const tweetId = match[2];
 
-    results = []
-    for item in raw_items:
-        href = item.get("href") or ""
-        dt_str = item.get("dtStr") or ""
-        m = re.match(r"^/([^/]+)/status/(\d+)", href)
-        if not m or not dt_str:
-            continue
+    // 본문 텍스트 (인용 트윗 내부 텍스트 제외)
+    const textEls = Array.from(article.querySelectorAll('[data-testid="tweetText"]'))
+      .filter((el) => !el.closest('div[role="link"]'));
+    const text = textEls.length > 0 ? textEls[0].innerText.trim() : '';
 
-        author, tid = m.group(1), m.group(2)
-        social_ctx = item.get("socialCtx") or ""
-        is_rt = (
-            author.lower() != X_HANDLE.lower()
-            or "재게시" in social_ctx
-            or "reposted" in social_ctx.lower()
-            or "retweeted" in social_ctx.lower()
-        )
-        if is_rt and not INCLUDE_RETWEETS:
-            continue
+    // 첨부 이미지 1장 (인용 트윗 내부 이미지 제외)
+    const imgEls = Array.from(article.querySelectorAll('[data-testid="tweetPhoto"] img'))
+      .filter((img) => !img.closest('div[role="link"]'));
+    const image = imgEls.length > 0 ? imgEls[0].getAttribute('src') : null;
 
-        is_pinned = ("고정" in social_ctx) or ("pinned" in social_ctx.lower())
-        dt = datetime.fromisoformat(dt_str.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
+    results.push({
+      id: tweetId,
+      author,
+      url: `https://x.com/${author}/status/${tweetId}`,
+      date: dateStr,
+      text,
+      image,
+      isPinned,
+      isRepost,
+    });
+  }
 
-        results.append({
-            "id": tid,
-            "text": item.get("text") or "",
-            "url": f"https://x.com/{X_HANDLE}/status/{tid}",
-            "date": dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
-            "dt": dt,
-            "image": item.get("image") or "",
-            "is_pinned": is_pinned,
-        })
-    return results
+  return results;
+}
+"""
 
 
-async def try_dismiss_profile_gate(page):
-    selectors = [
-        '[data-testid="empty_state_button_text"]',
-        'button:has-text("Yes, view profile")',
-        'button:has-text("예, 프로필을 봅니다")',
-    ]
-    for sel in selectors:
-        try:
-            btn = page.locator(sel).first
-            if await btn.is_visible(timeout=500):
-                print(f"프로필 경고창 버튼 클릭: {sel}")
-                await btn.click()
-                await page.wait_for_timeout(3000)
-                return True
-        except Exception:
-            pass
-    return False
+def parse_iso(date_str: str) -> datetime:
+    return datetime.fromisoformat(date_str.replace("Z", "+00:00"))
 
 
-async def main():
-    if not X_HANDLE or X_HANDLE == "여기에_계정아이디_입력":
-        print("X_HANDLE 값이 설정되지 않았습니다.", file=sys.stderr)
-        sys.exit(1)
-    if not X_AUTH_TOKEN or not X_CT0:
-        print("X_AUTH_TOKEN 또는 X_CT0 Secret이 설정되지 않았습니다.", file=sys.stderr)
+async def scrape_tweets():
+    if not AUTH_TOKEN or not CT0:
+        print("오류: X_AUTH_TOKEN 또는 X_CT0 환경 변수가 비어 있습니다.")
         sys.exit(1)
 
-    state = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    initial_seen = set(state.get("seenIds") or [])
-    seen_set = set(initial_seen)
-
-    collected_by_id = {}
-    graphql_logs = []
-    response_tasks = []
+    collected = {}  # tweet_id -> dict
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(
@@ -235,172 +91,113 @@ async def main():
             viewport={"width": 1280, "height": 900},
             locale="ko-KR",
         )
-        await context.add_cookies([
-            {
-                "name": "auth_token",
-                "value": X_AUTH_TOKEN,
-                "domain": ".x.com",
-                "path": "/",
-                "httpOnly": True,
-                "secure": True,
-                "sameSite": "None",
-            },
-            {
-                "name": "ct0",
-                "value": X_CT0,
-                "domain": ".x.com",
-                "path": "/",
-                "httpOnly": False,
-                "secure": True,
-                "sameSite": "Lax",
-            },
-        ])
+        await context.add_cookies(
+            [
+                {
+                    "name": "auth_token",
+                    "value": AUTH_TOKEN,
+                    "domain": ".x.com",
+                    "path": "/",
+                    "secure": True,
+                    "httpOnly": True,
+                    "sameSite": "None",
+                },
+                {
+                    "name": "ct0",
+                    "value": CT0,
+                    "domain": ".x.com",
+                    "path": "/",
+                    "secure": True,
+                    "sameSite": "Lax",
+                },
+            ]
+        )
 
         page = await context.new_page()
+        profile_url = f"https://x.com/{HANDLE}"
+        await page.goto(profile_url, wait_until="domcontentloaded", timeout=30000)
 
-        async def handle_response(res):
-            try:
-                data = await res.json()
-                for tw in extract_tweets_from_graphql(data):
-                    collected_by_id[tw["id"]] = tw
-            except Exception as e:
-                print(f"응답 파싱 경고: {e}")
+        try:
+            await page.wait_for_selector('article[data-testid="tweet"]', timeout=20000)
+        except Exception:
+            print("트윗 요소가 시간 내에 나타나지 않았습니다.")
+            await browser.close()
+            sys.exit(1)
 
-        def on_response(res):
-            if "/graphql/" in res.url:
-                op_name = res.url.split("/graphql/")[-1].split("?")[0]
-                if any(k in op_name for k in ("UserTweets", "UserByScreenName")):
-                    graphql_logs.append(f"{op_name} -> HTTP {res.status}")
-                if "UserTweets" in op_name and "UserTweetsAndReplies" not in op_name and res.status == 200:
-                    response_tasks.append(asyncio.create_task(handle_response(res)))
+        await page.wait_for_timeout(1500)
 
-        page.on("response", on_response)
+        stagnant_rounds = 0
+        reached_before_start = False
 
-        await page.goto(f"https://x.com/{X_HANDLE}", wait_until="domcontentloaded", timeout=60000)
+        for _ in range(30):
+            items = await page.evaluate(EXTRACT_JS)
+            prev_len = len(collected)
 
-        # 최대 20초 동안 트윗 로딩 또는 민감 콘텐츠 경고 버튼 대기
-        for _ in range(10):
-            await page.wait_for_timeout(2000)
-            if response_tasks:
-                await asyncio.gather(*response_tasks, return_exceptions=True)
-                response_tasks.clear()
+            older_non_pinned = 0
+            for item in items:
+                # 다른 사람 글의 리포스트는 제외 (본인 작성 글만 집계)
+                if item["isRepost"] or item["author"].lower() != HANDLE.lower():
+                    continue
 
-            if await try_dismiss_profile_gate(page):
-                continue
+                tid = item["id"]
+                if tid not in collected:
+                    collected[tid] = item
 
-            article_count = await page.locator('article[data-testid="tweet"]').count()
-            if collected_by_id or article_count > 0:
+                dt = parse_iso(item["date"])
+                if not item["isPinned"] and dt < START_TIME:
+                    older_non_pinned += 1
+
+            # 기준 시각(2026-09-28 13:52) 이전 글이 2건 이상 나오면 스크롤 종료
+            if older_non_pinned >= 2:
+                reached_before_start = True
                 break
 
-        # DOM 백업 추출 (GraphQL이 안 잡혔어도 화면에 트윗이 떴으면 바로 수집)
-        for tw in await extract_tweets_from_dom(page):
-            collected_by_id.setdefault(tw["id"], tw)
-
-        no_growth_count = 0
-        for _ in range(MAX_SCROLLS):
-            if not collected_by_id:
-                break
-
-            non_pinned = [t for t in collected_by_id.values() if not t["is_pinned"]]
-            if non_pinned:
-                oldest_dt = min(t["dt"] for t in non_pinned)
-                if oldest_dt < START_TIME:
-                    break
-                if initial_seen and any(t["id"] in initial_seen for t in non_pinned):
-                    break
-
-            prev_count = len(collected_by_id)
-            await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            await page.wait_for_timeout(2500)
-
-            if response_tasks:
-                await asyncio.gather(*response_tasks, return_exceptions=True)
-                response_tasks.clear()
-
-            for tw in await extract_tweets_from_dom(page):
-                collected_by_id.setdefault(tw["id"], tw)
-
-            if len(collected_by_id) == prev_count:
-                no_growth_count += 1
-                if no_growth_count >= 2:
+            if len(collected) == prev_len:
+                stagnant_rounds += 1
+                if stagnant_rounds >= 3:
                     break
             else:
-                no_growth_count = 0
+                stagnant_rounds = 0
 
-        current_url = page.url
-        page_title = await page.title()
-        body_snippet = ""
-        if not collected_by_id:
-            try:
-                raw_body = await page.evaluate("() => document.body?.innerText || ''")
-                body_snippet = " ".join(raw_body.split())[:350]
-            except Exception:
-                pass
+            await page.evaluate("window.scrollBy(0, 1400)")
+            await page.wait_for_timeout(1800)
+
         await browser.close()
 
-    collected = list(collected_by_id.values())
     if not collected:
-        print(f"트윗을 수집하지 못했습니다.", file=sys.stderr)
-        print(f"- 현재 URL: {current_url}", file=sys.stderr)
-        print(f"- 페이지 제목: {page_title}", file=sys.stderr)
-        print(f"- 감지된 GraphQL: {graphql_logs}", file=sys.stderr)
-        print(f"- 화면 텍스트: {body_snippet}", file=sys.stderr)
+        print("본인 작성 트윗을 찾지 못했습니다.")
         sys.exit(1)
 
-    for tw in collected:
-        if tw["dt"] >= START_TIME:
-            seen_set.add(tw["id"])
-
-    collected.sort(key=lambda x: x["dt"], reverse=True)
-    newest = collected[0]
-
-    prev_latest = state.get("latestPost")
-    prev_dt = (
-        datetime.fromisoformat(prev_latest["date"].replace("Z", "+00:00"))
-        if prev_latest and prev_latest.get("date")
-        else datetime.min.replace(tzinfo=timezone.utc)
+    all_posts = sorted(
+        collected.values(),
+        key=lambda x: parse_iso(x["date"]),
+        reverse=True,
     )
 
-    if newest["dt"] >= prev_dt:
-        latest_post = {
-            "id": newest["id"],
-            "text": newest["text"],
-            "url": newest["url"],
-            "date": newest["date"],
-            "image": newest["image"],
-        }
-    else:
-        latest_post = prev_latest
+    since_posts = [p for p in all_posts if parse_iso(p["date"]) >= START_TIME]
+    latest = all_posts[0]
 
-    base_count = int(state.get("baseCount") or 0)
-    new_seen = sorted(seen_set)
-    prev_seen = sorted(set(state.get("seenIds") or []))
-
-    changed = (
-        state.get("handle") != f"@{X_HANDLE}"
-        or int(state.get("totalCount") or 0) != base_count + len(seen_set)
-        or prev_seen != new_seen
-        or state.get("latestPost") != latest_post
-    )
-    if not changed:
-        print(f"변경 사항 없음 (누적 카운트 {base_count + len(seen_set)}개 유지)")
-        return
-
-    next_state = {
-        "handle": f"@{X_HANDLE}",
-        "baseCount": base_count,
-        "totalCount": base_count + len(seen_set),
-        "seenIds": new_seen,
-        "latestPost": latest_post,
-        "updatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    payload = {
+        "handle": f"@{HANDLE}",
+        "updatedAt": datetime.now(KST).isoformat(),
+        "totalCount": len(since_posts),
+        "latestPost": {
+            "id": latest["id"],
+            "text": latest["text"],
+            "date": latest["date"],
+            "url": latest["url"],
+            "image": latest["image"],
+        },
     }
 
-    DATA_FILE.write_text(
-        json.dumps(next_state, ensure_ascii=False, indent=2) + "\n",
+    OUTPUT_PATH.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"업데이트 완료 - 수집 {len(collected)}건 / 누적 카운트 {next_state['totalCount']}개")
+
+    note = "" if reached_before_start else " (기준 시각 이전까지 완전히 도달하지 못함)"
+    print(f"업데이트 완료 - 수집 {len(all_posts)}건 / 누적 카운트 {len(since_posts)}개{note}")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(scrape_tweets())
