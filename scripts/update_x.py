@@ -15,19 +15,17 @@ AUTH_TOKEN = os.environ.get("X_AUTH_TOKEN", "").strip()
 CT0 = os.environ.get("X_CT0", "").strip()
 
 
-EXTRACT_JS = """
+EXTRACT_JS = r"""
 () => {
-  const articles = document.querySelectorAll('article[data-testid="tweet"]');
+  const articles = document.querySelectorAll('article[data-testid="tweet"], article');
   const results = [];
 
   for (const article of articles) {
-    // 고정 트윗 / 리포스트(재게시) 여부 판별
     const socialEl = article.querySelector('[data-testid="socialContext"]');
     const socialText = socialEl ? socialEl.innerText.trim() : '';
     const isPinned = /고정|Pinned/i.test(socialText);
     const isRepost = /재게시|리트윗|Reposted|Retweeted/i.test(socialText);
 
-    // 트윗 고유 링크와 작성 시각 추출 (첫 번째 status 링크가 본문 트윗)
     const timeLinks = Array.from(article.querySelectorAll('a[href*="/status/"]'))
       .filter((a) => a.querySelector('time[datetime]'));
     if (timeLinks.length === 0) continue;
@@ -37,18 +35,16 @@ EXTRACT_JS = """
     const timeEl = mainLink.querySelector('time[datetime]');
     const dateStr = timeEl ? timeEl.getAttribute('datetime') : '';
 
-    const match = href.match(/^\\/([^/]+)\\/status\\/(\\d+)/);
+    const match = href.match(/^\/([^/]+)\/status\/(\d+)/);
     if (!match || !dateStr) continue;
 
     const author = match[1];
     const tweetId = match[2];
 
-    // 본문 텍스트 (인용 트윗 내부 텍스트 제외)
     const textEls = Array.from(article.querySelectorAll('[data-testid="tweetText"]'))
       .filter((el) => !el.closest('div[role="link"]'));
     const text = textEls.length > 0 ? textEls[0].innerText.trim() : '';
 
-    // 첨부 이미지 1장 (인용 트윗 내부 이미지 제외)
     const imgEls = Array.from(article.querySelectorAll('[data-testid="tweetPhoto"] img'))
       .filter((img) => !img.closest('div[role="link"]'));
     const image = imgEls.length > 0 ? imgEls[0].getAttribute('src') : null;
@@ -74,21 +70,45 @@ def parse_iso(date_str: str) -> datetime:
     return datetime.fromisoformat(date_str.replace("Z", "+00:00"))
 
 
+async def wait_for_tweets(page, max_wait_sec: int = 30) -> bool:
+    for step in range(max_wait_sec // 2):
+        count = await page.locator("article time[datetime]").count()
+        if count > 0:
+            return True
+
+        # '다시 시도' / 'Retry' 버튼이 떴으면 자동 클릭
+        for label in ("다시 시도", "Retry"):
+            btn = page.locator(f'button:has-text("{label}")')
+            if await btn.count() > 0:
+                try:
+                    await btn.first.click(timeout=2000)
+                except Exception:
+                    pass
+
+        # 프로필 상단이 길어 아래 트윗 로딩이 지연되는 경우 살짝 스크롤
+        if step in (2, 5, 8):
+            await page.evaluate("window.scrollBy(0, 400)")
+
+        await page.wait_for_timeout(2000)
+
+    return False
+
+
 async def scrape_tweets():
     if not AUTH_TOKEN or not CT0:
         print("오류: X_AUTH_TOKEN 또는 X_CT0 환경 변수가 비어 있습니다.")
         sys.exit(1)
 
-    collected = {}  # tweet_id -> dict
+    collected = {}
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(
             channel="chrome",
             headless=False,
-            args=["--no-sandbox"],
+            args=["--no-sandbox", "--start-maximized"],
         )
         context = await browser.new_context(
-            viewport={"width": 1280, "height": 900},
+            no_viewport=True,
             locale="ko-KR",
         )
         await context.add_cookies(
@@ -110,6 +130,23 @@ async def scrape_tweets():
                     "secure": True,
                     "sameSite": "Lax",
                 },
+                {
+                    "name": "auth_token",
+                    "value": AUTH_TOKEN,
+                    "domain": ".twitter.com",
+                    "path": "/",
+                    "secure": True,
+                    "httpOnly": True,
+                    "sameSite": "None",
+                },
+                {
+                    "name": "ct0",
+                    "value": CT0,
+                    "domain": ".twitter.com",
+                    "path": "/",
+                    "secure": True,
+                    "sameSite": "Lax",
+                },
             ]
         )
 
@@ -117,10 +154,16 @@ async def scrape_tweets():
         profile_url = f"https://x.com/{HANDLE}"
         await page.goto(profile_url, wait_until="domcontentloaded", timeout=30000)
 
-        try:
-            await page.wait_for_selector('article[data-testid="tweet"]', timeout=20000)
-        except Exception:
+        found = await wait_for_tweets(page, max_wait_sec=30)
+        if not found:
+            title = await page.title()
+            body_text = await page.evaluate("() => (document.body.innerText || '').replace(/\\s+/g, ' ').slice(0, 400)")
+            article_cnt = await page.locator("article").count()
             print("트윗 요소가 시간 내에 나타나지 않았습니다.")
+            print(f"- 현재 URL: {page.url}")
+            print(f"- 페이지 제목: {title}")
+            print(f"- article 개수: {article_cnt}")
+            print(f"- 화면 텍스트: {body_text}")
             await browser.close()
             sys.exit(1)
 
@@ -135,7 +178,6 @@ async def scrape_tweets():
 
             older_non_pinned = 0
             for item in items:
-                # 다른 사람 글의 리포스트는 제외 (본인 작성 글만 집계)
                 if item["isRepost"] or item["author"].lower() != HANDLE.lower():
                     continue
 
@@ -147,7 +189,6 @@ async def scrape_tweets():
                 if not item["isPinned"] and dt < START_TIME:
                     older_non_pinned += 1
 
-            # 기준 시각(2026-09-28 13:52) 이전 글이 2건 이상 나오면 스크롤 종료
             if older_non_pinned >= 2:
                 reached_before_start = True
                 break
