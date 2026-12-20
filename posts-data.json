@@ -1,8 +1,9 @@
 {
   "handle": "@VRC_Ch0iKatz",
-  "updatedAt": "2026-12-19T08:19:27.220818+09:00",
-  "totalCount": 44,
+  "updatedAt": "2026-12-20T14:20:17.911981+09:00",
+  "totalCount": 45,
   "postIds": [
+    "2134288302417264946",
     "2133035209696370995",
     "2131219052823736700",
     "2130879483972599904",
@@ -49,10 +50,10 @@
     "2105127281807221025"
   ],
   "latestPost": {
-    "id": "2133035209696370995",
-    "text": "좋은하루🫡",
-    "date": "2026-12-16T03:03:18.526000+00:00",
-    "url": "https://x.com/VRC_Ch0iKatz/status/2133035209696370995",
-    "image": "https://pbs.twimg.com/media/HZoQJmubYAAv9I6?format=jpg&name=large"
+    "id": "2134288302417264946",
+    "text": "잘자",
+    "date": "2026-12-19T14:02:39+00:00",
+    "url": "https://x.com/VRC_Ch0iKatz/status/2134288302417264946",
+    "image": null
   }
 }
