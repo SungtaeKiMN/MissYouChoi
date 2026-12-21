@@ -830,6 +830,56 @@
       padding: 14px 8px;
     }
 
+    .gb-list.is-expanded {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 179, 193, 0.35) transparent;
+    }
+
+    .gb-list.is-expanded::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .gb-list.is-expanded::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .gb-list.is-expanded::-webkit-scrollbar-thumb {
+      background: rgba(255, 179, 193, 0.32);
+      border-radius: 999px;
+    }
+
+    .gb-expand-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .gb-expand-btn:hover {
+      background: rgba(255, 107, 129, 0.14);
+      border-color: rgba(255, 107, 129, 0.42);
+      color: #ffffff;
+    }
+
+    .gb-expand-btn[hidden] {
+      display: none;
+    }
+
     /* 5. 하단 디스코드 가짜 입력 중... 바 (리액션 독 위로 배치) */
     .discord-typing-bar {
       position: fixed;
@@ -2100,6 +2150,7 @@
         <div class="gb-list" id="gbList">
           <p class="gb-empty">아직 남겨진 흔적이 없습니다.</p>
         </div>
+        <button type="button" class="gb-expand-btn" id="gbExpandBtn" aria-expanded="false" hidden>이전 흔적 모두 보기 ▾</button>
       </section>
 
       <!-- 4) 커스텀 1:1 배구 (피카츄 배구 물리 복각) -->
@@ -3368,8 +3419,9 @@
 
     initPoll();
 
-    // 10. 한 줄 성지순례 방명록 (20자 이내 · 최신 5개)
+    // 10. 한 줄 성지순례 방명록 (20자 이내 · 기본 최신 5개 + 전체 펼치기)
     const LOCAL_GB_KEY = 'missyou_guestbook_local_v1';
+    const GB_PREVIEW_LIMIT = 5;
     const gbForm = document.getElementById('gbForm');
     const gbNickInput = document.getElementById('gbNick');
     const gbTextInput = document.getElementById('gbText');
@@ -3377,10 +3429,12 @@
     const gbSubmitBtn = document.getElementById('gbSubmitBtn');
     const gbStatusEl = document.getElementById('gbStatus');
     const gbListEl = document.getElementById('gbList');
+    const gbExpandBtn = document.getElementById('gbExpandBtn');
     const gbModeBadgeEl = document.getElementById('gbModeBadge');
 
     let gbMap = {};
     let gbLastSubmitAt = 0;
+    let gbExpanded = false;
 
     function formatRelativeTime(ts) {
       const num = Number(ts);
@@ -3393,20 +3447,54 @@
       return `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
-    function setGbDefaultStatus() {
-      gbStatusEl.innerHTML = '최근 5개 표시 · <span id="gbCount">' + gbTextInput.value.length + '</span>/20자';
-    }
-
-    function renderGuestbook() {
-      const items = Object.entries(gbMap)
+    function getGbValidEntries() {
+      return Object.entries(gbMap)
         .filter(([, v]) => v && typeof v === 'object' && v.text)
         .sort(([ka, a], [kb, b]) => {
           const diff = Number(b.createdAt || 0) - Number(a.createdAt || 0);
           return diff !== 0 ? diff : kb.localeCompare(ka);
-        })
-        .slice(0, 5);
+        });
+    }
 
+    function setGbDefaultStatus(totalCount) {
+      const total = typeof totalCount === 'number' ? totalCount : getGbValidEntries().length;
+      const prefix = gbExpanded
+        ? `전체 ${total}개 표시 중`
+        : total > GB_PREVIEW_LIMIT
+          ? `최근 ${GB_PREVIEW_LIMIT}개 표시 (전체 ${total}개)`
+          : `최근 ${GB_PREVIEW_LIMIT}개 표시`;
+      gbStatusEl.innerHTML = `${prefix} · <span id="gbCount">${gbTextInput.value.length}</span>/20자`;
+    }
+
+    function renderGuestbook() {
+      const allItems = getGbValidEntries();
+      const totalCount = allItems.length;
+      const hiddenCount = Math.max(0, totalCount - GB_PREVIEW_LIMIT);
+      if (hiddenCount === 0) gbExpanded = false;
+
+      const items = gbExpanded ? allItems : allItems.slice(0, GB_PREVIEW_LIMIT);
+      const prevScrollTop = gbExpanded ? gbListEl.scrollTop : 0;
+
+      gbListEl.classList.toggle('is-expanded', gbExpanded && totalCount > GB_PREVIEW_LIMIT);
       gbListEl.innerHTML = '';
+
+      if (gbExpandBtn) {
+        if (hiddenCount > 0) {
+          gbExpandBtn.hidden = false;
+          gbExpandBtn.setAttribute('aria-expanded', String(gbExpanded));
+          gbExpandBtn.textContent = gbExpanded
+            ? `최근 ${GB_PREVIEW_LIMIT}개만 보기 (접기) ▴`
+            : `이전 흔적 모두 보기 (+${hiddenCount}개) ▾`;
+        } else {
+          gbExpandBtn.hidden = true;
+          gbExpandBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (gbStatusEl && gbStatusEl.querySelector('#gbCount')) {
+        setGbDefaultStatus(totalCount);
+      }
+
       if (items.length === 0) {
         const empty = document.createElement('p');
         empty.className = 'gb-empty';
@@ -3435,6 +3523,19 @@
         row.appendChild(timeSpan);
         gbListEl.appendChild(row);
       }
+
+      if (gbExpanded) {
+        gbListEl.scrollTop = prevScrollTop;
+      }
+    }
+
+    if (gbExpandBtn) {
+      gbExpandBtn.addEventListener('click', () => {
+        gbExpanded = !gbExpanded;
+        if (!gbExpanded) gbListEl.scrollTop = 0;
+        renderGuestbook();
+        setGbDefaultStatus();
+      });
     }
 
     gbTextInput.addEventListener('input', () => {
@@ -3471,10 +3572,10 @@
       if (!HAS_FIREBASE) {
         const id = `local_${now}`;
         gbMap[id] = { nick, text, createdAt: now };
-        // 로컬 저장은 최근 20개만 유지
+        // 로컬 저장은 최근 100개까지 유지
         const pruned = Object.entries(gbMap)
           .sort(([, a], [, b]) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
-          .slice(0, 20);
+          .slice(0, 100);
         gbMap = Object.fromEntries(pruned);
         writeStorage(LOCAL_GB_KEY, gbMap);
         gbLastSubmitAt = now;
@@ -3517,7 +3618,7 @@
         return;
       }
 
-      const es = new EventSource(`${DB_URL}/guestbook.json?orderBy=%22$key%22&limitToLast=5`);
+      const es = new EventSource(`${DB_URL}/guestbook.json`);
       const handle = (isPatch) => (ev) => {
         try {
           const payload = JSON.parse(ev.data);
