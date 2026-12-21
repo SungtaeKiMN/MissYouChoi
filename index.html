@@ -3541,6 +3541,7 @@
       const DEFAULT_P2_IMG = '';
       const DEFAULT_BALL_IMG = './images/vb/ball.png';
       const GREEN_BUDDY_IMG = './images/vb/green_buddy.png';
+      const HACHI_MINE_IMG = './images/vb/hachiware_mine.png';
 
       const VB_ROSTER = [
         {
@@ -3548,9 +3549,9 @@
           name: '민미',
           img: './images/vb/minmi.png',
           accent: '#5eead4',
-          statTag: '키↓ · 이속↑',
-          radiusScale: 0.9,
-          speedMul: 1.07,
+          statTag: '키 0.8배 · 이속 1.15배',
+          radiusScale: 0.8,
+          speedMul: 1.15,
           jumpMul: 1.0,
           gravityMul: 1.0,
           skillType: 'passive',
@@ -3577,9 +3578,9 @@
           name: '초이카츠',
           img: './images/vb/choikatz.png',
           accent: '#ff4d6d',
-          statTag: '키↑ · 이속 살짝↓',
-          radiusScale: 1.1,
-          speedMul: 0.96,
+          statTag: '키 1.15배 · 이속 0.9배',
+          radiusScale: 1.15,
+          speedMul: 0.9,
           jumpMul: 1.0,
           gravityMul: 1.0,
           skillType: 'gauge',
@@ -3592,7 +3593,7 @@
           name: '엡실롱',
           img: './images/vb/epsilon.png',
           accent: '#ec4899',
-          statTag: '키 보통 · 이속 살짝↑',
+          statTag: '키 보통 · 이속 1.05배',
           radiusScale: 1.0,
           speedMul: 1.05,
           jumpMul: 1.0,
@@ -3601,47 +3602,47 @@
           autoInterval: 12,
           autoInit: 4.5,
           skillName: '매혹',
-          skillDesc: '12초마다 자동 매혹 발사 → 3초간 상대 좌우 조작키 반전',
+          skillDesc: '12초마다 자동 매혹 발사 → 2초간 상대 좌우 조작키 반전',
         },
         {
           id: 'roru',
           name: '로루',
           img: './images/vb/roru.png',
           accent: '#38bdf8',
-          statTag: '키↓ · 이속↓ · 점프/낙하↑↑',
-          radiusScale: 0.9,
-          speedMul: 0.92,
+          statTag: '키 0.85배 · 이속 1.1배 · 점프↑↑',
+          radiusScale: 0.85,
+          speedMul: 1.1,
           jumpMul: 1.18,
           gravityMul: 1.42,
           skillType: 'gauge',
           gaugeMax: 15,
           skillName: '초록친구 소환',
-          skillDesc: '15초 게이지 충전 → 초록친구 합류! 7.5초간 2인 폭 리시브 + 초록친구 고속 스매시',
+          skillDesc: '15초 게이지 충전 → 초록친구 합류! 7.5초간 2인 폭 리시브 + 1.4배 고속 스매시',
         },
         {
           id: 'ujekun',
           name: '우제쿤',
           img: './images/vb/ujekun.png',
           accent: '#f472b6',
-          statTag: '키↓ · 이속 보통',
-          radiusScale: 0.92,
-          speedMul: 1.0,
+          statTag: '키 0.85배 · 이속 1.1배',
+          radiusScale: 0.85,
+          speedMul: 1.1,
           jumpMul: 1.0,
           gravityMul: 1.0,
           skillType: 'auto',
           autoInterval: 7,
           autoInit: 3.0,
-          skillName: '귀여움 발사',
-          skillDesc: '7초마다 귀여움 발사! (실제 기능은 없음ㅋㅋ)',
+          skillName: '하치와레 지뢰',
+          skillDesc: '7초마다 상대 코트 랜덤 위치에 하치와레 지뢰 설치 (밟으면 강제 자동 점프!)',
         },
         {
           id: 'jirit',
           name: '찌릿쟝',
           img: './images/vb/jirit.png?v=2',
           accent: '#fde047',
-          statTag: '키↓ · 이속↓',
-          radiusScale: 0.92,
-          speedMul: 0.94,
+          statTag: '키 0.85배 · 이속 1.1배',
+          radiusScale: 0.85,
+          speedMul: 1.1,
           jumpMul: 1.0,
           gravityMul: 1.0,
           skillType: 'auto',
@@ -3655,15 +3656,15 @@
           name: '파라독스',
           img: './images/vb/paradox.png?v=2',
           accent: '#93c5fd',
-          statTag: '키↓ · 이속 보통',
-          radiusScale: 0.92,
-          speedMul: 1.0,
+          statTag: '키 0.85배 · 이속 1.1배',
+          radiusScale: 0.85,
+          speedMul: 1.1,
           jumpMul: 1.0,
           gravityMul: 1.0,
           skillType: 'gauge',
           gaugeMax: 12,
           skillName: '에구이눔아',
-          skillDesc: '12초 게이지 충전 → "에구이눔아 너도 늙어봐" 상대 2초간 점프 불가',
+          skillDesc: '12초 게이지 충전 → "에구이눔아 너도 늙어봐" 상대 2.5초간 점프 불가',
         },
       ];
 
@@ -3685,7 +3686,7 @@
       const P_JUMP_VY = -650;
       const P_SPEED = 295;
       const BALL_GRAVITY = 850;
-      const MAX_BALL_SPEED = 1060;
+      const MAX_BALL_SPEED = 1220;
 
       const STORAGE_KEY = 'missyou_vb_custom_v1';
 
@@ -3916,6 +3917,7 @@
       const rosterImgs = {};
       const skinImages = { p1: null, p2: null, ball: null };
       let greenBuddyImg = null;
+      let hachiMineImg = null;
 
       function preloadStaticSprite(src, onLoad) {
         if (!src) return;
@@ -3933,6 +3935,9 @@
 
       preloadStaticSprite(GREEN_BUDDY_IMG, (img) => {
         greenBuddyImg = img;
+      });
+      preloadStaticSprite(HACHI_MINE_IMG, (img) => {
+        hachiMineImg = img;
       });
 
       function getChar(side) {
@@ -4170,6 +4175,7 @@
       let lightnings = [];
       let visionVeils = [];
       let cuteOrbs = [];
+      let hachiMines = [];
 
       // ================= 온라인 2P (선착순 2명 자동 매칭 + WebRTC/RTDB) =================
       const ONLINE_SEAT_TTL_MS = 16000;
@@ -4846,6 +4852,7 @@
           lt: lightnings.map((x) => ({ x: Math.round(x.x), t: Math.round(x.t * 100) / 100, w: x.warnDur, s: x.strikeDur })),
           vv: visionVeils.map((x) => ({ s: x.targetSide, l: Math.round(x.life * 10) / 10, m: x.maxLife, d: Math.round(x.seed) })),
           co: cuteOrbs.slice(0, 14).map((x) => ({ x: Math.round(x.x), y: Math.round(x.y), l: Math.round(x.life * 10) / 10, m: x.maxLife, y2: x.sym, c: x.color, z: Math.round(x.size) })),
+          hm: hachiMines.map((x) => ({ s: x.targetSide, x: Math.round(x.x), l: Math.round(x.life * 10) / 10, m: x.maxLife, t: Math.round(x.spawnT * 100) / 100 })),
           ev: evs,
         };
       }
@@ -4944,6 +4951,7 @@
         lightnings = (snap.lt || []).map((x) => ({ x: x.x, t: x.t, warnDur: x.w, strikeDur: x.s }));
         visionVeils = (snap.vv || []).map((x) => ({ targetSide: x.s, life: x.l, maxLife: x.m, seed: x.d }));
         cuteOrbs = (snap.co || []).map((x) => ({ x: x.x, y: x.y, life: x.l, maxLife: x.m, sym: x.y2, color: x.c, size: x.z }));
+        hachiMines = (snap.hm || []).map((x) => ({ targetSide: x.s, x: x.x, life: x.l, maxLife: x.m || 14, spawnT: x.t || 0.3 }));
 
         if (Array.isArray(snap.ev)) {
           for (const ev of snap.ev) {
@@ -5293,6 +5301,7 @@
         lightnings = [];
         visionVeils = [];
         cuteOrbs = [];
+        hachiMines = [];
         pointPauseTimer = 0;
         hitstopTimer = 0;
         updateGaugeUI();
@@ -5458,7 +5467,7 @@
           sfxBuddy();
         } else if (ch.id === 'paradox') {
           const opp = getOpponent(p);
-          opp.noJumpTimer = 2.0;
+          opp.noJumpTimer = 2.5;
           spawnParticles(opp.x, opp.y + opp.r * 0.4, '#93c5fd', 12, 35, 130, 35);
           spawnRing(opp.x, opp.y, '#93c5fd', 44);
           spawnCallout(opp.x, opp.y - opp.r - 22, '에구이눔아 너도 늙어봐', '#bfdbfe', 10.5);
@@ -5485,25 +5494,25 @@
           spawnCallout(p.x, p.y - p.r - 20, '매혹 발사 ♥', '#f472b6');
           sfxCharm();
         } else if (ch.id === 'ujekun') {
-          const syms = ['♥', '★', '✦', '♡', '✿'];
-          const cols = ['#f9a8d4', '#fbcfe8', '#93c5fd', '#fde68a', '#ffffff'];
-          for (let i = 0; i < 16; i++) {
-            const ang = (dir > 0 ? -0.45 : Math.PI - 0.45) + (Math.random() - 0.5) * 1.1;
-            const sp = 140 + Math.random() * 210;
-            cuteOrbs.push({
-              x: p.x + dir * 12,
-              y: p.y - 10 + (Math.random() - 0.5) * 20,
-              vx: Math.cos(ang) * sp,
-              vy: Math.sin(ang) * sp - 40,
-              life: 1.0 + Math.random() * 0.6,
-              maxLife: 1.6,
-              sym: syms[i % syms.length],
-              color: cols[i % cols.length],
-              size: 11 + Math.random() * 8,
-            });
+          const minX = opp.side === 'p1' ? 38 : NET_X + 38;
+          const maxX = opp.side === 'p1' ? NET_X - 38 : W - 38;
+          let mx = minX + Math.random() * (maxX - minX);
+          const sideMines = hachiMines.filter((m) => m.targetSide === opp.side);
+          // 기존 지뢰와 너무 겹치지 않도록 4회 샘플링
+          for (let tries = 0; tries < 4; tries++) {
+            const cand = minX + Math.random() * (maxX - minX);
+            if (sideMines.every((m) => Math.abs(m.x - cand) > 52)) {
+              mx = cand;
+              break;
+            }
           }
-          const lines = ['귀여움 발사 ♥', '반짝반짝 ✨', '심쿵주의 ♡', '기능없음ㅋㅋ'];
-          spawnCallout(p.x, p.y - p.r - 22, lines[Math.floor(Math.random() * lines.length)], '#f9a8d4');
+          if (sideMines.length >= 3) {
+            const oldestIdx = hachiMines.findIndex((m) => m.targetSide === opp.side);
+            if (oldestIdx >= 0) hachiMines.splice(oldestIdx, 1);
+          }
+          hachiMines.push({ targetSide: opp.side, x: mx, life: 14, maxLife: 14, spawnT: 0 });
+          spawnParticles(mx, GROUND_Y - 12, '#93c5fd', 10, 30, 110, 45);
+          spawnCallout(mx, GROUND_Y - 38, '하치와레 지뢰! 🐾', '#fbcfe8', 11);
           sfxCute();
         } else if (ch.id === 'jirit') {
           const minX = opp.side === 'p1' ? 36 : NET_X + 36;
@@ -5876,7 +5885,7 @@
           ? (input.right ? 1 : 0) - (input.left ? 1 : 0)
           : (input.left ? 1 : 0) - (input.right ? 1 : 0);
         const vertical = (input.down ? 1 : 0) - (input.up ? 1 : 0);
-        const boost = isBuddy ? 1.2 : 1.0;
+        const boost = isBuddy ? 1.4 : 1.0;
 
         let label = isBuddy ? '초록 고속 스매시!' : 'SMASH!';
         let color = isBuddy ? '#34d399' : '#ff4d6d';
@@ -6156,7 +6165,7 @@
           const reached = (cw.side === 'p1' && cw.x >= target.x - target.r - 10) ||
             (cw.side === 'p2' && cw.x <= target.x + target.r + 10);
           if (reached) {
-            target.charmTimer = 3.0;
+            target.charmTimer = 2.0;
             spawnParticles(target.x, target.y - 10, '#f472b6', 14, 45, 160, 45);
             spawnRing(target.x, target.y, '#ec4899', 46);
             spawnCallout(target.x, target.y - target.r - 22, '매혹! ◀▶반전', '#f472b6');
@@ -6200,6 +6209,40 @@
           co.life -= dt;
           return co.life > 0;
         });
+
+        // 우제쿤 하치와레 지뢰: 밟으면 자동 강제 점프!
+        const nextMines = [];
+        for (const m of hachiMines) {
+          m.life -= dt;
+          m.spawnT += dt;
+          if (m.life <= 0) continue;
+
+          const target = m.targetSide === 'p1' ? p1 : p2;
+          if (
+            m.spawnT >= 0.2 &&
+            target.onGround &&
+            target.deadTimer <= 0 &&
+            target.stunTimer <= 0 &&
+            Math.abs(target.x - m.x) < target.r + 14
+          ) {
+            const motoJumpMul = target.motoTimer > 0 ? 1.12 : 1;
+            target.vy = P_JUMP_VY * target.jumpMul * motoJumpMul * 1.03;
+            target.onGround = false;
+            target.diveTimer = 0;
+            target.squashX = 0.78;
+            target.squashY = 1.28;
+            spawnParticles(m.x, GROUND_Y - 8, '#93c5fd', 14, 45, 180, 65);
+            spawnParticles(m.x, GROUND_Y - 8, '#fbcfe8', 8, 35, 140, 50);
+            emitNetEvent({ t: 'pt', x: Math.round(m.x), y: GROUND_Y - 8, c: '#93c5fd', n: 12 });
+            spawnRing(m.x, GROUND_Y - 6, '#93c5fd', 42);
+            spawnCallout(target.x, target.y - target.r - 18, '하치와레 뿅! 🐾', '#93c5fd', 12);
+            sfxJump();
+            sfxCute();
+            continue;
+          }
+          nextMines.push(m);
+        }
+        hachiMines = nextMines;
       }
 
       function onBallHitFloor() {
@@ -6751,6 +6794,37 @@
           ctx.textBaseline = 'middle';
           ctx.fillStyle = co.color;
           ctx.fillText(co.sym, co.x, co.y);
+          ctx.restore();
+        }
+
+        // 우제쿤 하치와레 지뢰 (바닥 설치)
+        for (const m of hachiMines) {
+          const alpha = clamp(m.life / 1.5, 0.35, 1);
+          const pop = clamp(m.spawnT / 0.18, 0.25, 1);
+          const bob = Math.sin(elapsed * 8 + m.x * 0.05) * 1.6;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          // 바닥 점프 트랩 링
+          ctx.strokeStyle = 'rgba(147, 197, 253, 0.72)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(m.x, GROUND_Y + 3, 15 * pop, 4.5 * pop, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.translate(m.x, GROUND_Y - 14 * pop + bob);
+          ctx.scale(pop, pop);
+          if (hachiMineImg) {
+            ctx.drawImage(hachiMineImg, -16, -18, 32, 34);
+          } else {
+            ctx.fillStyle = '#e0f2fe';
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
           ctx.restore();
         }
       }
