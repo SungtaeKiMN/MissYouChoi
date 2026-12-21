@@ -8,6 +8,11 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #f5f5f7;
@@ -15,9 +20,10 @@
       min-height: 100vh;
       overflow-x: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 48px 20px 96px;
+      justify-content: flex-start;
+      padding: 64px 20px 176px;
       position: relative;
     }
 
@@ -76,7 +82,7 @@
       pointer-events: none;
       background:
         radial-gradient(circle at 50% 42%, rgba(10, 10, 14, 0.24) 0%, rgba(8, 8, 12, 0.72) 100%),
-        linear-gradient(to bottom, rgba(8, 8, 12, 0.28) 0%, rgba(8, 8, 12, 0.12) 50%, rgba(8, 8, 12, 0.56) 100%);
+        linear-gradient(to bottom, rgba(8, 8, 12, 0.28) 0%, rgba(8, 8, 12, 0.14) 50%, rgba(8, 8, 12, 0.62) 100%);
     }
 
     /* 미세한 필름 그레인 질감 */
@@ -141,8 +147,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 40px;
+      gap: 36px;
       text-align: center;
+    }
+
+    .hero-section {
+      width: 100%;
+      margin-top: 12px;
     }
 
     .main-title {
@@ -290,7 +301,7 @@
     /* 3. X 최신 글 1개 카드 */
     .x-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 540px;
       display: block;
       text-decoration: none;
       color: inherit;
@@ -352,11 +363,478 @@
       align-items: center;
     }
 
-    /* 4. 하단 디스코드 가짜 입력 중... 바 */
+    /* 아래 인터랙션 영역 안내 링크 */
+    .scroll-hint {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.48);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: -12px;
+      transition: color 0.2s ease;
+    }
+
+    .scroll-hint:hover {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 4. 게임성/커뮤니티 카드 공통 */
+    .play-stack {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .glass-panel {
+      width: 100%;
+      background: rgba(16, 16, 22, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 22px 24px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: rgba(255, 175, 189, 0.75);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .panel-title {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-badge {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.68);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .panel-badge.live {
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .panel-badge.local {
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.3);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    /* 4-A. 오늘의 답장 확률 & 운세 가챠 */
+    .gacha-draw-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 14px 8px 6px;
+    }
+
+    .gacha-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .gacha-draw-btn {
+      width: 100%;
+      max-width: 280px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 107, 129, 0.55);
+      background: linear-gradient(135deg, rgba(255, 59, 92, 0.3), rgba(140, 29, 64, 0.42));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 8px 24px rgba(255, 59, 92, 0.2);
+    }
+
+    .gacha-draw-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(255, 59, 92, 0.45), rgba(160, 32, 72, 0.55));
+      box-shadow: 0 10px 28px rgba(255, 59, 92, 0.32);
+    }
+
+    .gacha-draw-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gacha-result {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gacha-result.visible {
+      display: flex;
+    }
+
+    @keyframes fadePop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gacha-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gacha-grade {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f4f4f5;
+    }
+
+    .gacha-grade.tier-C { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); border: 1px solid rgba(148, 163, 184, 0.25); }
+    .gacha-grade.tier-B { color: #93c5fd; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.3); }
+    .gacha-grade.tier-A { color: #d8b4fe; background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.35); }
+    .gacha-grade.tier-SR { color: #fda4af; background: rgba(244, 63, 94, 0.2); border: 1px solid rgba(251, 113, 133, 0.4); }
+    .gacha-grade.tier-SSR { color: #fde68a; background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(252, 211, 77, 0.5); }
+    .gacha-grade.tier-HIDDEN { color: #6ee7b7; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); }
+
+    .gacha-prob {
+      font-size: clamp(2.1rem, 7vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .gacha-fortune {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+      word-break: keep-all;
+    }
+
+    .gacha-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .gacha-meta-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 10px;
+      text-align: center;
+    }
+
+    .gacha-meta-label {
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.48);
+      margin-bottom: 4px;
+    }
+
+    .gacha-meta-val {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .gacha-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.52);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ghost-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* 4-B. 실시간 투표 */
+    .poll-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poll-option {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.92);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+    }
+
+    .poll-option:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 107, 129, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .poll-option:disabled {
+      cursor: default;
+    }
+
+    .poll-option.selected {
+      border-color: rgba(255, 107, 129, 0.65);
+    }
+
+    .poll-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .poll-option.selected .poll-bar {
+      background: linear-gradient(90deg, rgba(255, 59, 92, 0.34), rgba(255, 107, 129, 0.16));
+    }
+
+    .poll-label-wrap,
+    .poll-stat {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .poll-my-tag {
+      font-size: 0.66rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 59, 92, 0.32);
+      border: 1px solid rgba(255, 107, 129, 0.55);
+      color: #ffd1d9;
+      font-weight: 600;
+    }
+
+    .poll-stat {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.72);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .poll-stat strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .poll-hint {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.48);
+      text-align: right;
+    }
+
+    /* 4-C. 한 줄 성지순례 방명록 */
+    .gb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gb-inputs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .gb-input {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .gb-input::placeholder {
+      color: rgba(255, 255, 255, 0.36);
+    }
+
+    .gb-input:focus {
+      border-color: rgba(255, 107, 129, 0.55);
+      background: rgba(0, 0, 0, 0.42);
+    }
+
+    .gb-nick {
+      width: 96px;
+      flex-shrink: 0;
+    }
+
+    .gb-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gb-submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .gb-submit-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .gb-submit-btn:hover:not(:disabled) {
+      background: rgba(255, 59, 92, 0.45);
+      border-color: rgba(255, 107, 129, 0.6);
+    }
+
+    .gb-submit-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .gb-status {
+      color: rgba(255, 180, 195, 0.9);
+      min-height: 16px;
+    }
+
+    .gb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gb-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      animation: fadePop 0.35s ease;
+    }
+
+    .gb-item-main {
+      font-size: 0.87rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+      word-break: break-word;
+    }
+
+    .gb-item-nick {
+      font-weight: 600;
+      color: #ffb3c1;
+      margin-right: 7px;
+      font-size: 0.8rem;
+    }
+
+    .gb-item-time {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gb-empty {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.44);
+      text-align: center;
+      padding: 14px 8px;
+    }
+
+    /* 5. 하단 디스코드 가짜 입력 중... 바 (리액션 독 위로 배치) */
     .discord-typing-bar {
       position: fixed;
       left: 50%;
-      bottom: 22px;
+      bottom: 112px;
       transform: translate(-50%, 16px);
       z-index: 30;
       display: inline-flex;
@@ -426,7 +904,125 @@
       font-weight: 600;
     }
 
-    /* 5. 우측 상단 BGM 토글 버튼 */
+    /* 6. 화면 하단 글로벌 리액션 연타 독 */
+    .reaction-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 32;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px 10px;
+      border-radius: 22px;
+      background: rgba(14, 14, 19, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      max-width: calc(100vw - 24px);
+    }
+
+    .reaction-ticker {
+      font-size: 0.72rem;
+      color: rgba(255, 204, 213, 0.82);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reaction-mode-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .reaction-mode-dot.live {
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+    }
+
+    .reaction-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reaction-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.92);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .reaction-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 107, 129, 0.45);
+    }
+
+    .reaction-btn.bump {
+      transform: scale(0.91);
+      border-color: rgba(255, 107, 129, 0.72);
+      background: rgba(255, 59, 92, 0.24);
+    }
+
+    .reaction-count {
+      font-weight: 700;
+      color: #ffd1d9;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+    }
+
+    .floating-emoji {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 60;
+      pointer-events: none;
+      user-select: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      will-change: transform, opacity;
+      animation: floatBurst 1.05s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes floatBurst {
+      0% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(0.75) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translate3d(calc(-50% + var(--dx) * 0.35), calc(-50% - 48px), 0) scale(1.22) rotate(calc(var(--rot) * 0.4));
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(-50% + var(--dx)), calc(-50% - 148px), 0) scale(0.95) rotate(var(--rot));
+      }
+    }
+
+    /* 7. 우측 상단 BGM 토글 버튼 */
     .bgm-btn {
       position: fixed;
       top: 20px;
@@ -490,7 +1086,7 @@
       100% { height: 12px; }
     }
 
-    /* 6. 입장 오버레이 (클릭 시 BGM 즉시 재생용) */
+    /* 8. 입장 오버레이 (클릭 시 BGM 즉시 재생용 - 필요 없으면 HTML 블록 삭제 가능) */
     .enter-overlay {
       position: fixed;
       inset: 0;
@@ -529,6 +1125,21 @@
       letter-spacing: 0.16em;
       animation: pulse 2.2s ease-in-out infinite;
     }
+
+    @media (max-width: 560px) {
+      body { padding: 60px 14px 176px; }
+      .glass-panel { padding: 18px 16px; }
+      .gacha-meta-grid { grid-template-columns: 1fr; text-align: left; }
+      .gacha-meta-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
+      .gacha-meta-label { margin-bottom: 0; flex-shrink: 0; }
+      .gb-inputs { flex-direction: column; }
+      .gb-nick { width: 100%; }
+      .reaction-dock { padding: 8px 10px 9px; border-radius: 18px; }
+      .reaction-buttons { gap: 5px; }
+      .reaction-btn { padding: 7px 9px; font-size: 0.74rem; gap: 4px; }
+      .reaction-count { font-size: 0.73rem; }
+      .discord-typing-bar { bottom: 108px; font-size: 0.82rem; }
+    }
   </style>
 </head>
 <body>
@@ -557,7 +1168,7 @@
   </button>
 
   <main>
-    <section aria-label="경과 시간 및 누적 글 수">
+    <section class="hero-section" aria-label="경과 시간 및 누적 글 수">
       <h1 class="main-title">Choikatz한테 디스코드 답장이 오지 않은 시간</h1>
 
       <div class="mood-wrap">
@@ -607,6 +1218,95 @@
         <span>원문 보기 ↗</span>
       </div>
     </a>
+
+    <a class="scroll-hint" href="#playStack">↓ 오늘의 운세 · 실시간 투표 · 성지순례 방명록</a>
+
+    <!-- 게임성 & 커뮤니티 섹션 -->
+    <div class="play-stack" id="playStack">
+      <!-- 1) 오늘의 답장 확률 가챠 + 운세 -->
+      <section class="glass-panel" aria-label="오늘의 답장 확률 가챠">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">DAILY FORTUNE GACHA</p>
+            <h2 class="panel-title">오늘의 답장 확률 &amp; 운세</h2>
+          </div>
+          <span class="panel-badge" id="gachaDate">-</span>
+        </div>
+
+        <div class="gacha-draw-area" id="gachaDrawArea">
+          <p class="gacha-desc">사람마다 하루에 딱 한 번만 뽑을 수 있는 오늘의 답장 확률과 운세입니다.</p>
+          <button type="button" class="gacha-draw-btn" id="gachaDrawBtn">🎲 오늘의 답장 확률 뽑기</button>
+        </div>
+
+        <div class="gacha-result" id="gachaResult">
+          <div class="gacha-hero">
+            <span class="gacha-grade" id="gachaGrade">-</span>
+            <div class="gacha-prob" id="gachaProb">-</div>
+            <p class="gacha-fortune" id="gachaFortune">-</p>
+          </div>
+
+          <div class="gacha-meta-grid">
+            <div class="gacha-meta-item">
+              <div class="gacha-meta-label">행운 시간대</div>
+              <div class="gacha-meta-val" id="gachaLuckyTime">-</div>
+            </div>
+            <div class="gacha-meta-item">
+              <div class="gacha-meta-label">오늘의 추천</div>
+              <div class="gacha-meta-val" id="gachaAction">-</div>
+            </div>
+            <div class="gacha-meta-item">
+              <div class="gacha-meta-label">오늘의 금기</div>
+              <div class="gacha-meta-val" id="gachaTaboo">-</div>
+            </div>
+          </div>
+
+          <div class="gacha-footer">
+            <span id="gachaResetCountdown">다음 뽑기까지 -</span>
+            <button type="button" class="ghost-btn" id="gachaCopyBtn">📋 결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2) 답장 여부 실시간 투표 (예측 배팅) -->
+      <section class="glass-panel" aria-label="답장 여부 실시간 투표">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">LIVE PREDICTION POLL</p>
+            <h2 class="panel-title">과연 답장이 올까?</h2>
+          </div>
+          <span class="panel-badge" id="pollModeBadge">로컬 모드</span>
+        </div>
+
+        <div class="poll-list" id="pollList"></div>
+        <p class="poll-hint" id="pollHint">투표하면 현재 민심(%)이 공개됩니다.</p>
+      </section>
+
+      <!-- 3) 한 줄 성지순례 방명록 -->
+      <section class="glass-panel" aria-label="한 줄 성지순례 방명록">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">GUESTBOOK</p>
+            <h2 class="panel-title">한 줄 성지순례</h2>
+          </div>
+          <span class="panel-badge" id="gbModeBadge">로컬 모드</span>
+        </div>
+
+        <form class="gb-form" id="gbForm">
+          <div class="gb-inputs">
+            <input type="text" class="gb-input gb-nick" id="gbNick" maxlength="8" placeholder="익명" autocomplete="off" />
+            <input type="text" class="gb-input gb-text" id="gbText" maxlength="20" placeholder="위로, 드립, 근황 한 줄 (20자)" autocomplete="off" />
+          </div>
+          <div class="gb-submit-row">
+            <span class="gb-status" id="gbStatus">최근 5개 표시 · <span id="gbCount">0</span>/20자</span>
+            <button type="submit" class="gb-submit-btn" id="gbSubmitBtn">남기기</button>
+          </div>
+        </form>
+
+        <div class="gb-list" id="gbList">
+          <p class="gb-empty">아직 남겨진 흔적이 없습니다.</p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- 하단 가짜 디스코드 입력 중... 낚시 바 -->
@@ -617,10 +1317,37 @@
     <span class="typing-text" id="discordTypingText"></span>
   </div>
 
+  <!-- 하단 고정 글로벌 리액션 연타 독 -->
+  <div class="reaction-dock" id="reactionDock" aria-label="글로벌 리액션 연타 버튼">
+    <div class="reaction-ticker">
+      <span class="reaction-mode-dot" id="reactionModeDot"></span>
+      <span id="reactionTicker">오늘 첫 리액션을 눌러보세요</span>
+    </div>
+    <div class="reaction-buttons">
+      <button type="button" class="reaction-btn" data-reaction="pray" data-emoji="🙏">
+        <span>🙏 답장 기원</span>
+        <span class="reaction-count" id="cnt-pray">0</span>
+      </button>
+      <button type="button" class="reaction-btn" data-reaction="sigh" data-emoji="🚬">
+        <span>🚬 대신 한숨</span>
+        <span class="reaction-count" id="cnt-sigh">0</span>
+      </button>
+      <button type="button" class="reaction-btn" data-reaction="coffee" data-emoji="☕">
+        <span>☕ 힘내라</span>
+        <span class="reaction-count" id="cnt-coffee">0</span>
+      </button>
+    </div>
+  </div>
+
   <script>
     // ================= 설정 영역 =================
     const START_TIME = new Date('2026-09-28T13:52:00+09:00').getTime();
     const DEFAULT_X_HANDLE = '@VRC_Ch0iKatz';
+
+    // ★ Firebase Realtime Database 주소 한 줄만 넣으면 글로벌 실시간 공유 활성화!
+    // 비워두면 테스트용 로컬 미리보기 모드로 작동합니다.
+    // 예: 'https://my-project-default-rtdb.asia-southeast1.firebasedatabase.app'
+    const FIREBASE_DB_URL = 'https://miss-you-choi-default-rtdb.firebaseio.com';
 
     const YOUTUBE_URL = 'https://youtu.be/CukdH9oMvFM?si=YIH9a4W7SQ_2JRcu';
     const TARGET_VOLUME = 35; // BGM 최대 음량 (0 ~ 100)
@@ -662,7 +1389,83 @@
     const LETDOWN_HOLD_MS = 3400;   // '…거짓말. 올 리가 없지.' 유지 시간 (3.4초)
     // ============================================
 
-    // 1. 경과 시간 타이머 + 디코 대비 일수 연동
+    const DB_URL = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+    const HAS_FIREBASE = /^https:\/\/.+/i.test(DB_URL) && !DB_URL.includes('여기에_');
+
+    // 공통 유틸 (KST 날짜 & 안전한 localStorage)
+    function getKstDateKey(offsetDays = 0) {
+      const kstMs = Date.now() + 9 * 3600000 + offsetDays * 86400000;
+      return new Date(kstMs).toISOString().slice(0, 10);
+    }
+
+    function getMsUntilNextKstMidnight() {
+      const nowKst = Date.now() + 9 * 3600000;
+      const nextMidnight = (Math.floor(nowKst / 86400000) + 1) * 86400000;
+      return Math.max(0, nextMidnight - nowKst);
+    }
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // 사생활 보호 모드 등 저장 불가 환경 무시
+      }
+    }
+
+    function setNested(obj, parts, val) {
+      let cur = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const p = parts[i];
+        if (!cur[p] || typeof cur[p] !== 'object') cur[p] = {};
+        cur = cur[p];
+      }
+      const last = parts[parts.length - 1];
+      if (val === null) delete cur[last];
+      else cur[last] = val;
+    }
+
+    function applyFirebaseEvent(target, path, data, isPatch) {
+      const parts = (path || '/').split('/').filter(Boolean);
+      if (parts.length === 0) {
+        if (isPatch) {
+          const next = target && typeof target === 'object' ? { ...target } : {};
+          if (data && typeof data === 'object') {
+            for (const [k, v] of Object.entries(data)) {
+              setNested(next, k.split('/').filter(Boolean), v);
+            }
+          }
+          return next;
+        }
+        return data && typeof data === 'object' ? { ...data } : {};
+      }
+      const next = target && typeof target === 'object' ? { ...target } : {};
+      if (isPatch && data && typeof data === 'object') {
+        for (const [k, v] of Object.entries(data)) {
+          setNested(next, [...parts, ...k.split('/').filter(Boolean)], v);
+        }
+      } else {
+        setNested(next, parts, data);
+      }
+      return next;
+    }
+
+    function setModeBadge(el, isLive) {
+      if (!el) return;
+      el.textContent = isLive ? '실시간 공유 중' : '로컬 미리보기';
+      el.classList.toggle('live', isLive);
+      el.classList.toggle('local', !isLive);
+    }
+
+    // 1. 경과 시간 타이머 + 디코 대비 일수 + 가챠 자정 카운트다운
     const elDays = document.getElementById('days');
     const elHours = document.getElementById('hours');
     const elMinutes = document.getElementById('minutes');
@@ -677,9 +1480,8 @@
       elHours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
       elMinutes.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
       elSeconds.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      if (typeof updateGachaClock === 'function') updateGachaClock();
     }
-    updateTimer();
-    setInterval(updateTimer, 1000);
 
     // 2. 랜덤 순서 감성 드래프트 슬라이드쇼
     const bgContainer = document.getElementById('bgContainer');
@@ -770,7 +1572,7 @@
 
     initSlideshow();
 
-    // 3. 글리치 속마음 돌변 (6~10초마다 붉은 지지직 + 증오 문구 번쩍)
+    // 3. 글리치 속마음 돌변 (잠깐 끄려면 아래 scheduleNextGlitch(); 앞에 // 붙이기)
     const moodLineEl = document.getElementById('moodLine');
     let softIdx = 0;
     let lastGlitchIdx = -1;
@@ -812,7 +1614,7 @@
 
     scheduleNextGlitch();
 
-    // 4. 가짜 디스코드 'Choikatz님이 입력 중...' 낚시 (30~60초마다 랜덤)
+    // 4. 가짜 디스코드 'Choikatz님이 입력 중...' 낚시
     const typingBar = document.getElementById('discordTypingBar');
     const typingText = document.getElementById('discordTypingText');
 
@@ -968,17 +1770,13 @@
         updateBgmUI(false, '링크 확인');
         return;
       }
-
       wantPlaying = true;
       if (!ytReady || !ytPlayer) {
         updateBgmUI(false, 'LOADING...');
         return;
       }
-
       ytPlayer.unMute();
-      if (restartFromZero) {
-        ytPlayer.seekTo(0, true);
-      }
+      if (restartFromZero) ytPlayer.seekTo(0, true);
       ytPlayer.setVolume(0);
       ytPlayer.playVideo();
 
@@ -1024,9 +1822,7 @@
           events: {
             onReady: () => {
               ytReady = true;
-              if (wantPlaying) {
-                startYoutubeBgm(true);
-              }
+              if (wantPlaying) startYoutubeBgm(true);
             },
             onStateChange: (e) => {
               if (e.data === YT.PlayerState.PLAYING && wantPlaying) {
@@ -1048,21 +1844,765 @@
       updateBgmUI(false, '링크 없음');
     }
 
-    // 입장 화면 클릭 시 오버레이를 닫으며 0초부터 BGM 시작
     enterOverlay.addEventListener('click', () => {
       enterOverlay.classList.add('hidden');
       startYoutubeBgm(true);
     }, { once: true });
 
-    // 우측 상단 버튼으로 ON/OFF 제어
     bgmBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (wantPlaying) {
-        stopYoutubeBgm();
+      if (wantPlaying) stopYoutubeBgm();
+      else startYoutubeBgm(false);
+    });
+
+    // 7. 오늘의 답장 확률 & 운세 가챠 (KST 기준 하루 1회)
+    const GACHA_KEY = 'missyou_gacha_v1';
+    const GACHA_TIERS = [
+      {
+        tier: 'C',
+        label: 'C · 현실 직시',
+        weight: 38,
+        min: 0.01,
+        max: 0.99,
+        lines: [
+          '오늘은 기대를 접고 일찍 자는 편이 정신건강에 훨씬 이롭습니다.',
+          '알림창을 백 번 확인해도 뜨는 건 카드 결제 문자뿐일 운세.',
+          '답장보다 내일 아침 날씨가 더 예측 가능한 하루입니다.',
+          '기다리다 목 빠지는 날. 스트레칭이나 하고 쉬어가세요.',
+        ],
+      },
+      {
+        tier: 'B',
+        label: 'B · 미세한 떨림',
+        weight: 30,
+        min: 1.0,
+        max: 7.9,
+        lines: [
+          '아주 잠깐 네 생각을 스쳤을지도. 하지만 전송 버튼은 못 눌렀을 운세.',
+          '꿈속에서 답장이 올 확률은 높지만, 깨어나면 허무함 주의.',
+          '디코 알림이 한 번 울리는데 결국 다른 친구일 가능성이 큽니다.',
+          '미련은 살짝 접고 맛있는 거 하나 챙겨 먹으면 운이 트입니다.',
+        ],
+      },
+      {
+        tier: 'A',
+        label: 'A · 희망고문 주의보',
+        weight: 18,
+        min: 8.0,
+        max: 24.9,
+        lines: [
+          '묘하게 마음이 흔들리는 날. 하단 "입력 중..."에 속지 마세요.',
+          'X 타임라인에 의미심장한 글이 올라올 기운이 살짝 감지됩니다.',
+          '생각보다 괜찮은 하루지만 밤 11시 이후 감성 폭주 주의.',
+          '혹시나 하는 마음과 역시나 하는 마음이 사이좋게 공존하는 운세.',
+        ],
+      },
+      {
+        tier: 'SR',
+        label: 'SR · 묘한 기류',
+        weight: 9,
+        min: 25.0,
+        max: 54.9,
+        lines: [
+          '오늘따라 우연이 겹칠 수도 있는 희귀 운세. 그렇다고 먼저 톡하진 마세요.',
+          '남들은 다 놀랄 만큼 높은 수치지만, 현실은 언제나 변수투성이.',
+          '오늘의 기운이 꽤 강합니다. 씁쓸함을 유머로 넘기면 하루가 편해집니다.',
+        ],
+      },
+      {
+        tier: 'SSR',
+        label: 'SSR · 기적 임박?',
+        weight: 4,
+        min: 55.0,
+        max: 88.8,
+        lines: [
+          '전설의 고확률 당첨! 진짜로 연락이 온다면 캡처해서 박제하세요.',
+          '하늘이 잠시 장난을 치는 날. 설마… 진짜 오늘 올지도?',
+        ],
+      },
+      {
+        tier: 'HIDDEN',
+        label: 'HIDDEN · 해방 각성',
+        weight: 1,
+        fixedProb: '0.00%',
+        lines: [
+          '오히려 안 오는 게 이득일 확률 99.9%. 오늘부터 미련 졸업 각입니다.',
+        ],
+      },
+    ];
+
+    const LUCKY_TIMES = ['오전 09:00', '오후 01:52', '오후 06:30', '밤 11:11', '새벽 01:40', '새벽 03:15'];
+    const LUCKY_ACTIONS = ['따뜻한 음료 마시기', '산책하며 바람 쐬기', '게임 한 판 이기기', '노래 크게 틀고 눕기', '디코 상태 오프라인', '맛있는 야식 주문'];
+    const TABOO_ACTIONS = ['먼저 안부 묻기', '옛날 채팅 정주행', 'X 새로고침 연타', '새벽 장문 초안 쓰기', '프사 의미 해석하기', '추억 팔이 사진 보기'];
+
+    const gachaDateEl = document.getElementById('gachaDate');
+    const gachaDrawArea = document.getElementById('gachaDrawArea');
+    const gachaDrawBtn = document.getElementById('gachaDrawBtn');
+    const gachaResultEl = document.getElementById('gachaResult');
+    const gachaGradeEl = document.getElementById('gachaGrade');
+    const gachaProbEl = document.getElementById('gachaProb');
+    const gachaFortuneEl = document.getElementById('gachaFortune');
+    const gachaLuckyTimeEl = document.getElementById('gachaLuckyTime');
+    const gachaActionEl = document.getElementById('gachaAction');
+    const gachaTabooEl = document.getElementById('gachaTaboo');
+    const gachaCopyBtn = document.getElementById('gachaCopyBtn');
+    const gachaCountdownEl = document.getElementById('gachaResetCountdown');
+
+    let currentGachaDate = getKstDateKey(0);
+    let currentGachaResult = null;
+
+    function pickRandom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function rollGacha() {
+      const totalWeight = GACHA_TIERS.reduce((sum, t) => sum + t.weight, 0);
+      let r = Math.random() * totalWeight;
+      let picked = GACHA_TIERS[0];
+      for (const t of GACHA_TIERS) {
+        r -= t.weight;
+        if (r <= 0) {
+          picked = t;
+          break;
+        }
+      }
+
+      const probText = picked.fixedProb
+        ? picked.fixedProb
+        : `${(picked.min + Math.random() * (picked.max - picked.min)).toFixed(picked.max < 1 ? 2 : 1)}%`;
+
+      return {
+        dateKey: getKstDateKey(0),
+        tier: picked.tier,
+        label: picked.label,
+        prob: probText,
+        fortune: pickRandom(picked.lines),
+        luckyTime: pickRandom(LUCKY_TIMES),
+        action: pickRandom(LUCKY_ACTIONS),
+        taboo: pickRandom(TABOO_ACTIONS),
+      };
+    }
+
+    function renderGacha(result) {
+      gachaDateEl.textContent = getKstDateKey(0);
+      currentGachaResult = result;
+      if (!result) {
+        gachaDrawArea.style.display = 'flex';
+        gachaResultEl.classList.remove('visible');
+        return;
+      }
+
+      gachaDrawArea.style.display = 'none';
+      gachaGradeEl.textContent = result.label;
+      gachaGradeEl.className = `gacha-grade tier-${result.tier}`;
+      gachaProbEl.textContent = result.prob;
+      gachaFortuneEl.textContent = result.fortune;
+      gachaLuckyTimeEl.textContent = result.luckyTime;
+      gachaActionEl.textContent = result.action;
+      gachaTabooEl.textContent = result.taboo;
+      gachaResultEl.classList.add('visible');
+    }
+
+    function loadGachaState() {
+      const todayKey = getKstDateKey(0);
+      currentGachaDate = todayKey;
+      const saved = readStorage(GACHA_KEY, null);
+      if (saved && saved.dateKey === todayKey) renderGacha(saved);
+      else renderGacha(null);
+    }
+
+    function updateGachaClock() {
+      const todayKey = getKstDateKey(0);
+      if (todayKey !== currentGachaDate) {
+        loadGachaState();
+      }
+      const ms = getMsUntilNextKstMidnight();
+      const h = String(Math.floor(ms / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((ms / 60000) % 60)).padStart(2, '0');
+      const s = String(Math.floor((ms / 1000) % 60)).padStart(2, '0');
+      gachaCountdownEl.textContent = `다음 뽑기까지 ${h}:${m}:${s}`;
+    }
+
+    gachaDrawBtn.addEventListener('click', () => {
+      const todayKey = getKstDateKey(0);
+      const saved = readStorage(GACHA_KEY, null);
+      if (saved && saved.dateKey === todayKey) {
+        renderGacha(saved);
+        return;
+      }
+      const res = rollGacha();
+      writeStorage(GACHA_KEY, res);
+      renderGacha(res);
+    });
+
+    gachaCopyBtn.addEventListener('click', async () => {
+      if (!currentGachaResult) return;
+      const text = [
+        `[오늘의 답장 확률 · ${currentGachaResult.dateKey}]`,
+        `Choikatz 답장 확률: ${currentGachaResult.prob} (${currentGachaResult.label})`,
+        `운세: ${currentGachaResult.fortune}`,
+        `행운 시간: ${currentGachaResult.luckyTime} / 추천: ${currentGachaResult.action} / 금기: ${currentGachaResult.taboo}`,
+      ].join('\n');
+
+      try {
+        await navigator.clipboard.writeText(text);
+        gachaCopyBtn.textContent = '복사됨 ✓';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        gachaCopyBtn.textContent = '복사됨 ✓';
+      }
+      setTimeout(() => {
+        gachaCopyBtn.textContent = '📋 결과 복사';
+      }, 1800);
+    });
+
+    loadGachaState();
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // 8. 글로벌 리액션 연타 버튼 (클리커)
+    const REACTION_KEYS = ['pray', 'sigh', 'coffee'];
+    const LOCAL_REACTIONS_KEY = 'missyou_reactions_local_v1';
+    const reactionTickerEl = document.getElementById('reactionTicker');
+    const reactionModeDotEl = document.getElementById('reactionModeDot');
+
+    let rxTodayKey = getKstDateKey(0);
+    let rxYesterdayKey = getKstDateKey(-1);
+    let rxServerTotal = { pray: 0, sigh: 0, coffee: 0 };
+    let rxServerToday = { pray: 0, sigh: 0, coffee: 0 };
+    let rxYesterday = { pray: 0, sigh: 0, coffee: 0 };
+    let rxFloorTotal = { pray: 0, sigh: 0, coffee: 0 };
+    let rxFloorToday = { pray: 0, sigh: 0, coffee: 0 };
+    let rxPending = { pray: 0, sigh: 0, coffee: 0 };
+    let rxFlushTimer = null;
+    let rxLiveOk = false;
+
+    function getDisplayReactionTotal(key) {
+      return Math.max(rxFloorTotal[key] || 0, (rxServerTotal[key] || 0) + (rxPending[key] || 0));
+    }
+
+    function getDisplayReactionToday(key) {
+      return Math.max(rxFloorToday[key] || 0, (rxServerToday[key] || 0) + (rxPending[key] || 0));
+    }
+
+    function renderReactions() {
+      for (const k of REACTION_KEYS) {
+        const el = document.getElementById(`cnt-${k}`);
+        if (el) el.textContent = getDisplayReactionTotal(k).toLocaleString('ko-KR');
+      }
+
+      const tPray = getDisplayReactionToday('pray');
+      const tSigh = getDisplayReactionToday('sigh');
+      const tCoffee = getDisplayReactionToday('coffee');
+      const ySigh = rxYesterday.sigh || 0;
+
+      reactionModeDotEl.classList.toggle('live', rxLiveOk);
+      const prefix = rxLiveOk ? '' : '[로컬] ';
+
+      if (tSigh > ySigh && ySigh > 0) {
+        reactionTickerEl.textContent = `${prefix}어제보다 한숨이 ${(tSigh - ySigh).toLocaleString('ko-KR')}번 더 늘었네`;
+      } else if (tPray + tSigh + tCoffee > 0) {
+        reactionTickerEl.textContent = `${prefix}오늘 기원 +${tPray.toLocaleString('ko-KR')} · 한숨 +${tSigh.toLocaleString('ko-KR')} · 힘내라 +${tCoffee.toLocaleString('ko-KR')}`;
       } else {
-        startYoutubeBgm(false);
+        reactionTickerEl.textContent = `${prefix}오늘 첫 리액션을 눌러보세요`;
+      }
+    }
+
+    function spawnFloatingEmoji(btn, emoji) {
+      const rect = btn.getBoundingClientRect();
+      const burstCount = Math.random() < 0.35 ? 2 : 1;
+      for (let i = 0; i < burstCount; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-emoji';
+        el.textContent = emoji;
+        const x = rect.left + rect.width * (0.28 + Math.random() * 0.44);
+        const y = rect.top + 4;
+        const dx = (Math.random() - 0.5) * 90;
+        const rot = (Math.random() - 0.5) * 44;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+        el.style.setProperty('--rot', `${rot.toFixed(1)}deg`);
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove(), { once: true });
+      }
+    }
+
+    function saveLocalReactions() {
+      const saved = readStorage(LOCAL_REACTIONS_KEY, { total: {}, daily: {} });
+      saved.total = { ...rxServerTotal };
+      saved.daily = saved.daily || {};
+      saved.daily[rxTodayKey] = { ...rxServerToday };
+      writeStorage(LOCAL_REACTIONS_KEY, saved);
+    }
+
+    async function flushReactions() {
+      rxFlushTimer = null;
+      const batch = {};
+      let hasAny = false;
+      for (const k of REACTION_KEYS) {
+        const delta = Math.min(40, rxPending[k] || 0);
+        if (delta > 0) {
+          batch[k] = delta;
+          rxPending[k] -= delta;
+          hasAny = true;
+        }
+      }
+      if (!hasAny) return;
+
+      // 아직 남은 물량이 있으면 다음 턴 예약
+      if (REACTION_KEYS.some((k) => rxPending[k] > 0)) {
+        rxFlushTimer = setTimeout(flushReactions, 400);
+      }
+
+      if (!HAS_FIREBASE) {
+        for (const [k, delta] of Object.entries(batch)) {
+          rxServerTotal[k] = (rxServerTotal[k] || 0) + delta;
+          rxServerToday[k] = (rxServerToday[k] || 0) + delta;
+        }
+        saveLocalReactions();
+        renderReactions();
+        return;
+      }
+
+      const dayKey = getKstDateKey(0);
+      const patchBody = {};
+      for (const [k, delta] of Object.entries(batch)) {
+        patchBody[`total/${k}`] = { '.sv': { increment: delta } };
+        patchBody[`daily/${dayKey}/${k}`] = { '.sv': { increment: delta } };
+      }
+
+      try {
+        const res = await fetch(`${DB_URL}/reactions.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patchBody),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        rxLiveOk = true;
+      } catch (err) {
+        console.warn('리액션 저장 실패:', err);
+        rxLiveOk = false;
+        // 실패 시 화면 숫자를 서버 기준으로 정직하게 복원
+        for (const k of REACTION_KEYS) {
+          rxFloorTotal[k] = (rxServerTotal[k] || 0) + (rxPending[k] || 0);
+          rxFloorToday[k] = (rxServerToday[k] || 0) + (rxPending[k] || 0);
+        }
+      }
+      renderReactions();
+    }
+
+    document.querySelectorAll('.reaction-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-reaction');
+        const emoji = btn.getAttribute('data-emoji');
+        if (!key) return;
+
+        // 자정 넘어갔으면 오늘/어제 키 갱신
+        const nowKey = getKstDateKey(0);
+        if (nowKey !== rxTodayKey) {
+          rxYesterday = { ...rxServerToday };
+          rxYesterdayKey = rxTodayKey;
+          rxTodayKey = nowKey;
+          rxServerToday = { pray: 0, sigh: 0, coffee: 0 };
+          rxFloorToday = { pray: 0, sigh: 0, coffee: 0 };
+        }
+
+        rxPending[key] = (rxPending[key] || 0) + 1;
+        rxFloorTotal[key] = Math.max(rxFloorTotal[key] || 0, (rxServerTotal[key] || 0) + rxPending[key]);
+        rxFloorToday[key] = Math.max(rxFloorToday[key] || 0, (rxServerToday[key] || 0) + rxPending[key]);
+        renderReactions();
+        spawnFloatingEmoji(btn, emoji);
+
+        btn.classList.remove('bump');
+        void btn.offsetWidth;
+        btn.classList.add('bump');
+        setTimeout(() => btn.classList.remove('bump'), 110);
+
+        if (!rxFlushTimer) {
+          rxFlushTimer = setTimeout(flushReactions, 380);
+        }
+      });
+    });
+
+    function initReactions() {
+      if (!HAS_FIREBASE) {
+        const saved = readStorage(LOCAL_REACTIONS_KEY, { total: {}, daily: {} });
+        rxServerTotal = { pray: 0, sigh: 0, coffee: 0, ...(saved.total || {}) };
+        rxServerToday = { pray: 0, sigh: 0, coffee: 0, ...((saved.daily && saved.daily[rxTodayKey]) || {}) };
+        rxYesterday = { pray: 0, sigh: 0, coffee: 0, ...((saved.daily && saved.daily[rxYesterdayKey]) || {}) };
+        rxFloorTotal = { ...rxServerTotal };
+        rxFloorToday = { ...rxServerToday };
+        renderReactions();
+        return;
+      }
+
+      // 어제 기록은 한 번만 조회
+      fetch(`${DB_URL}/reactions/daily/${rxYesterdayKey}.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && typeof d === 'object') {
+            rxYesterday = { pray: d.pray || 0, sigh: d.sigh || 0, coffee: d.coffee || 0 };
+            renderReactions();
+          }
+        })
+        .catch(() => {});
+
+      function subscribeCounter(path, onUpdate) {
+        const es = new EventSource(`${DB_URL}/${path}.json`);
+        let mirror = {};
+        const handle = (isPatch) => (ev) => {
+          try {
+            const payload = JSON.parse(ev.data);
+            mirror = applyFirebaseEvent(mirror, payload.path, payload.data, isPatch);
+            rxLiveOk = true;
+            onUpdate(mirror);
+            renderReactions();
+          } catch {}
+        };
+        es.addEventListener('put', handle(false));
+        es.addEventListener('patch', handle(true));
+        es.addEventListener('cancel', () => {
+          rxLiveOk = false;
+          renderReactions();
+        });
+        es.onerror = () => {
+          rxLiveOk = false;
+          renderReactions();
+        };
+      }
+
+      subscribeCounter('reactions/total', (mirror) => {
+        for (const k of REACTION_KEYS) {
+          const val = Number(mirror[k] || 0);
+          rxServerTotal[k] = val;
+          if (val >= rxFloorTotal[k]) rxFloorTotal[k] = val;
+        }
+      });
+
+      subscribeCounter(`reactions/daily/${rxTodayKey}`, (mirror) => {
+        for (const k of REACTION_KEYS) {
+          const val = Number(mirror[k] || 0);
+          rxServerToday[k] = val;
+          if (val >= rxFloorToday[k]) rxFloorToday[k] = val;
+        }
+      });
+
+      renderReactions();
+    }
+
+    initReactions();
+
+    // 9. 답장 여부 실시간 투표 (예측 배팅)
+    const POLL_VOTE_KEY = 'missyou_poll_vote_v1';
+    const LOCAL_POLL_KEY = 'missyou_poll_local_v1';
+    const POLL_OPTIONS = [
+      { key: 'thisYear', label: '올해 안에 옴' },
+      { key: 'nextYear', label: '내년엔 옴' },
+      { key: 'never', label: '평생 안 옴' },
+      { key: 'blocked', label: '이미 차단함' },
+    ];
+
+    const pollListEl = document.getElementById('pollList');
+    const pollHintEl = document.getElementById('pollHint');
+    const pollModeBadgeEl = document.getElementById('pollModeBadge');
+
+    let pollCounts = { thisYear: 0, nextYear: 0, never: 0, blocked: 0 };
+    let myVote = readStorage(POLL_VOTE_KEY, null);
+    let pollBusy = false;
+
+    function renderPoll() {
+      const total = POLL_OPTIONS.reduce((s, o) => s + Number(pollCounts[o.key] || 0), 0);
+      pollListEl.innerHTML = '';
+
+      for (const opt of POLL_OPTIONS) {
+        const count = Number(pollCounts[opt.key] || 0);
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        const isSelected = myVote === opt.key;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `poll-option${isSelected ? ' selected' : ''}`;
+        btn.disabled = Boolean(myVote) || pollBusy;
+
+        const bar = document.createElement('span');
+        bar.className = 'poll-bar';
+        bar.style.width = myVote ? `${pct}%` : '0%';
+
+        const labelWrap = document.createElement('span');
+        labelWrap.className = 'poll-label-wrap';
+        const labelText = document.createElement('span');
+        labelText.textContent = opt.label;
+        labelWrap.appendChild(labelText);
+
+        if (isSelected) {
+          const tag = document.createElement('span');
+          tag.className = 'poll-my-tag';
+          tag.textContent = '내 선택';
+          labelWrap.appendChild(tag);
+        }
+
+        const stat = document.createElement('span');
+        stat.className = 'poll-stat';
+        if (myVote) {
+          const strong = document.createElement('strong');
+          strong.textContent = `${pct}%`;
+          stat.appendChild(strong);
+          stat.appendChild(document.createTextNode(` (${count.toLocaleString('ko-KR')}표)`));
+        } else {
+          stat.textContent = '선택';
+        }
+
+        btn.appendChild(bar);
+        btn.appendChild(labelWrap);
+        btn.appendChild(stat);
+        btn.addEventListener('click', () => submitVote(opt.key));
+        pollListEl.appendChild(btn);
+      }
+
+      pollHintEl.textContent = myVote
+        ? `총 ${total.toLocaleString('ko-KR')}명 참여 · 투표 완료 (민심 실시간 반영)`
+        : '투표하면 현재 민심(%)이 공개됩니다.';
+    }
+
+    async function submitVote(optionKey) {
+      if (myVote || pollBusy) return;
+      pollBusy = true;
+      renderPoll();
+
+      if (!HAS_FIREBASE) {
+        pollCounts[optionKey] = Number(pollCounts[optionKey] || 0) + 1;
+        myVote = optionKey;
+        writeStorage(LOCAL_POLL_KEY, pollCounts);
+        writeStorage(POLL_VOTE_KEY, myVote);
+        pollBusy = false;
+        renderPoll();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${DB_URL}/poll.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ [optionKey]: { '.sv': { increment: 1 } } }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        pollCounts[optionKey] = Number(pollCounts[optionKey] || 0) + 1;
+        myVote = optionKey;
+        writeStorage(POLL_VOTE_KEY, myVote);
+        setModeBadge(pollModeBadgeEl, true);
+      } catch (err) {
+        console.warn('투표 실패:', err);
+        pollHintEl.textContent = '투표 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+      } finally {
+        pollBusy = false;
+        renderPoll();
+      }
+    }
+
+    function initPoll() {
+      setModeBadge(pollModeBadgeEl, HAS_FIREBASE);
+      if (!HAS_FIREBASE) {
+        const saved = readStorage(LOCAL_POLL_KEY, null);
+        if (saved && typeof saved === 'object') {
+          pollCounts = { thisYear: 0, nextYear: 0, never: 0, blocked: 0, ...saved };
+        }
+        renderPoll();
+        return;
+      }
+
+      const es = new EventSource(`${DB_URL}/poll.json`);
+      let mirror = {};
+      const handle = (isPatch) => (ev) => {
+        try {
+          const payload = JSON.parse(ev.data);
+          mirror = applyFirebaseEvent(mirror, payload.path, payload.data, isPatch);
+          for (const opt of POLL_OPTIONS) {
+            pollCounts[opt.key] = Number(mirror[opt.key] || 0);
+          }
+          setModeBadge(pollModeBadgeEl, true);
+          renderPoll();
+        } catch {}
+      };
+      es.addEventListener('put', handle(false));
+      es.addEventListener('patch', handle(true));
+      es.addEventListener('cancel', () => setModeBadge(pollModeBadgeEl, false));
+      renderPoll();
+    }
+
+    initPoll();
+
+    // 10. 한 줄 성지순례 방명록 (20자 이내 · 최신 5개)
+    const LOCAL_GB_KEY = 'missyou_guestbook_local_v1';
+    const gbForm = document.getElementById('gbForm');
+    const gbNickInput = document.getElementById('gbNick');
+    const gbTextInput = document.getElementById('gbText');
+    const gbCountEl = document.getElementById('gbCount');
+    const gbSubmitBtn = document.getElementById('gbSubmitBtn');
+    const gbStatusEl = document.getElementById('gbStatus');
+    const gbListEl = document.getElementById('gbList');
+    const gbModeBadgeEl = document.getElementById('gbModeBadge');
+
+    let gbMap = {};
+    let gbLastSubmitAt = 0;
+
+    function formatRelativeTime(ts) {
+      const num = Number(ts);
+      if (!num || Number.isNaN(num)) return '';
+      const diffSec = Math.max(0, Math.floor((Date.now() - num) / 1000));
+      if (diffSec < 60) return '방금 전';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}분 전`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}시간 전`;
+      const d = new Date(num);
+      return `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function setGbDefaultStatus() {
+      gbStatusEl.innerHTML = '최근 5개 표시 · <span id="gbCount">' + gbTextInput.value.length + '</span>/20자';
+    }
+
+    function renderGuestbook() {
+      const items = Object.entries(gbMap)
+        .filter(([, v]) => v && typeof v === 'object' && v.text)
+        .sort(([ka, a], [kb, b]) => {
+          const diff = Number(b.createdAt || 0) - Number(a.createdAt || 0);
+          return diff !== 0 ? diff : kb.localeCompare(ka);
+        })
+        .slice(0, 5);
+
+      gbListEl.innerHTML = '';
+      if (items.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'gb-empty';
+        empty.textContent = '아직 남겨진 흔적이 없습니다. 첫 한 줄을 남겨보세요.';
+        gbListEl.appendChild(empty);
+        return;
+      }
+
+      for (const [, entry] of items) {
+        const row = document.createElement('div');
+        row.className = 'gb-item';
+
+        const main = document.createElement('div');
+        main.className = 'gb-item-main';
+        const nickSpan = document.createElement('span');
+        nickSpan.className = 'gb-item-nick';
+        nickSpan.textContent = entry.nick || '익명';
+        main.appendChild(nickSpan);
+        main.appendChild(document.createTextNode(entry.text));
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'gb-item-time';
+        timeSpan.textContent = formatRelativeTime(entry.createdAt);
+
+        row.appendChild(main);
+        row.appendChild(timeSpan);
+        gbListEl.appendChild(row);
+      }
+    }
+
+    gbTextInput.addEventListener('input', () => {
+      if (gbTextInput.value.length > 20) {
+        gbTextInput.value = gbTextInput.value.slice(0, 20);
+      }
+      const counter = document.getElementById('gbCount');
+      if (counter) counter.textContent = gbTextInput.value.length;
+    });
+
+    gbTextInput.addEventListener('keydown', (e) => {
+      if (e.isComposing && e.key === 'Enter') {
+        e.preventDefault();
       }
     });
+
+    gbForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nick = gbNickInput.value.trim().slice(0, 8) || '익명';
+      const text = gbTextInput.value.trim().slice(0, 20);
+      if (!text) {
+        gbStatusEl.textContent = '한 줄 메시지를 입력해 주세요.';
+        return;
+      }
+
+      const now = Date.now();
+      if (now - gbLastSubmitAt < 10000) {
+        const remain = Math.ceil((10000 - (now - gbLastSubmitAt)) / 1000);
+        gbStatusEl.textContent = `${remain}초 뒤에 다시 남길 수 있습니다.`;
+        return;
+      }
+
+      gbSubmitBtn.disabled = true;
+      if (!HAS_FIREBASE) {
+        const id = `local_${now}`;
+        gbMap[id] = { nick, text, createdAt: now };
+        // 로컬 저장은 최근 20개만 유지
+        const pruned = Object.entries(gbMap)
+          .sort(([, a], [, b]) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+          .slice(0, 20);
+        gbMap = Object.fromEntries(pruned);
+        writeStorage(LOCAL_GB_KEY, gbMap);
+        gbLastSubmitAt = now;
+        gbTextInput.value = '';
+        setGbDefaultStatus();
+        renderGuestbook();
+        gbSubmitBtn.disabled = false;
+        return;
+      }
+
+      try {
+        const res = await fetch(`${DB_URL}/guestbook.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nick,
+            text,
+            createdAt: { '.sv': 'timestamp' },
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        gbLastSubmitAt = now;
+        gbTextInput.value = '';
+        setGbDefaultStatus();
+        setModeBadge(gbModeBadgeEl, true);
+      } catch (err) {
+        console.warn('방명록 등록 실패:', err);
+        gbStatusEl.textContent = '등록에 실패했습니다. DB 권한을 확인해 주세요.';
+      } finally {
+        gbSubmitBtn.disabled = false;
+      }
+    });
+
+    function initGuestbook() {
+      setModeBadge(gbModeBadgeEl, HAS_FIREBASE);
+      if (!HAS_FIREBASE) {
+        const saved = readStorage(LOCAL_GB_KEY, {});
+        if (saved && typeof saved === 'object') gbMap = saved;
+        renderGuestbook();
+        return;
+      }
+
+      const es = new EventSource(`${DB_URL}/guestbook.json?orderBy=%22$key%22&limitToLast=5`);
+      const handle = (isPatch) => (ev) => {
+        try {
+          const payload = JSON.parse(ev.data);
+          gbMap = applyFirebaseEvent(gbMap, payload.path, payload.data, isPatch);
+          setModeBadge(gbModeBadgeEl, true);
+          renderGuestbook();
+        } catch {}
+      };
+      es.addEventListener('put', handle(false));
+      es.addEventListener('patch', handle(true));
+      es.addEventListener('cancel', () => setModeBadge(gbModeBadgeEl, false));
+      renderGuestbook();
+    }
+
+    initGuestbook();
+    setInterval(renderGuestbook, 60000);
   </script>
 </body>
 </html>
