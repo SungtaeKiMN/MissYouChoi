@@ -1731,188 +1731,6 @@
       word-break: keep-all;
     }
 
-    /* 캐릭터 이름·사진 커스텀 영역 */
-    .vb-custom-details {
-      margin-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-      padding-top: 12px;
-    }
-
-    .vb-custom-summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.84);
-      padding: 6px 8px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      transition: background 0.16s ease, border-color 0.16s ease;
-    }
-
-    .vb-custom-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .vb-custom-summary:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .vb-custom-chevron {
-      font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.52);
-      transition: transform 0.2s ease;
-    }
-
-    .vb-custom-details[open] .vb-custom-chevron {
-      transform: rotate(180deg);
-    }
-
-    .vb-custom-body {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .vb-slot-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .vb-slot-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 8px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      text-align: center;
-      min-width: 0;
-    }
-
-    .vb-slot-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: rgba(255, 195, 206, 0.82);
-      letter-spacing: 0.04em;
-    }
-
-    .vb-slot-preview {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      color: rgba(255, 255, 255, 0.78);
-      flex-shrink: 0;
-    }
-
-    .vb-slot-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .vb-slot-name-input {
-      width: 100%;
-      min-width: 0;
-      padding: 6px 8px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(0, 0, 0, 0.32);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.78rem;
-      text-align: center;
-      outline: none;
-    }
-
-    .vb-slot-name-input:focus {
-      border-color: rgba(255, 107, 129, 0.58);
-      background: rgba(0, 0, 0, 0.48);
-    }
-
-    .vb-slot-ball-tag {
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.65);
-      padding: 6px 4px;
-      line-height: 1.25;
-    }
-
-    .vb-slot-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      width: 100%;
-    }
-
-    .vb-file-input {
-      display: none;
-    }
-
-    .vb-mini-btn {
-      flex: 1;
-      min-width: 0;
-      padding: 5px 7px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.07);
-      color: rgba(255, 255, 255, 0.88);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .vb-mini-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .vb-mini-btn.vb-upload-btn {
-      border-color: rgba(129, 140, 248, 0.45);
-      background: rgba(99, 102, 241, 0.2);
-      color: #e0e7ff;
-    }
-
-    .vb-mini-btn.vb-upload-btn:hover {
-      background: rgba(99, 102, 241, 0.34);
-    }
-
-    .vb-custom-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .vb-custom-status {
-      font-size: 0.72rem;
-      color: rgba(255, 195, 206, 0.82);
-      min-height: 16px;
-    }
-
     /* 8캐릭 선택 로스터 & 게이지 */
     .vb-roster-box {
       margin-bottom: 10px;
@@ -1920,6 +1738,26 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vb-roster-box.locked {
+      opacity: 0.72;
+      border-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .vb-roster-box.locked .vb-char-card,
+    .vb-roster-box.locked .vb-target-btn {
+      cursor: not-allowed;
+    }
+
+    .vb-roster-box.locked .vb-char-card:hover {
+      transform: none;
+    }
+
+    .vb-roster-sub.locked {
+      color: #fde68a;
+      font-weight: 600;
     }
 
     .vb-roster-head {
@@ -2155,6 +1993,180 @@
       cursor: default;
     }
 
+    /* 온라인 2P 선착순 매칭 대기실 */
+    .vb-online-box {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(16, 18, 30, 0.56);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      gap: 8px;
+      flex-direction: column;
+    }
+
+    .vb-online-box.visible {
+      display: flex;
+    }
+
+    .vb-online-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vb-online-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e0e7ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vb-online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .vb-online-dot.live {
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+    }
+
+    .vb-online-dot.err {
+      background: #ff4d6d;
+    }
+
+    .vb-online-seats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .vb-seat-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      min-width: 0;
+    }
+
+    .vb-seat-card.occupied-p1 {
+      border-style: solid;
+      border-color: rgba(129, 140, 248, 0.65);
+      background: rgba(99, 102, 241, 0.14);
+    }
+
+    .vb-seat-card.occupied-p2 {
+      border-style: solid;
+      border-color: rgba(255, 107, 129, 0.65);
+      background: rgba(244, 63, 94, 0.14);
+    }
+
+    .vb-seat-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .vb-seat-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .vb-seat-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .vb-seat-role {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.52);
+      letter-spacing: 0.04em;
+    }
+
+    .vb-seat-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vb-seat-name.empty {
+      color: rgba(255, 255, 255, 0.38);
+      font-weight: 400;
+    }
+
+    .vb-online-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vb-online-msg {
+      font-size: 0.72rem;
+      color: rgba(255, 215, 224, 0.84);
+      line-height: 1.4;
+      flex: 1;
+      min-width: 140px;
+      word-break: keep-all;
+    }
+
+    .vb-join-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.65);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.44), rgba(244, 63, 94, 0.44));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .vb-join-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .vb-join-btn.leave {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .vb-join-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
     @media (max-width: 560px) {
       body { padding: 60px 14px 176px; }
       .glass-panel { padding: 18px 16px; }
@@ -2181,21 +2193,6 @@
       .vb-char-name { font-size: 0.66rem; }
       .vb-roster-grid { gap: 5px; }
       .vb-gauge-row { max-width: 88px; }
-      .vb-slot-list { grid-template-columns: 1fr; }
-      .vb-slot-card {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        align-items: center;
-        text-align: left;
-        gap: 8px 10px;
-        padding: 9px 10px;
-      }
-      .vb-slot-label { grid-column: 2 / 4; font-size: 0.68rem; }
-      .vb-slot-preview { grid-row: 1 / 3; width: 44px; height: 44px; }
-      .vb-slot-name-input { text-align: left; }
-      .vb-slot-ball-tag { padding: 4px 2px; }
-      .vb-slot-actions { width: auto; flex-shrink: 0; }
-      .vb-mini-btn { flex: 0 0 auto; padding: 6px 9px; }
     }
   </style>
 </head>
@@ -2444,7 +2441,8 @@
         <div class="vb-toolbar">
           <div class="vb-seg" role="group" aria-label="게임 모드 선택">
             <button type="button" class="vb-seg-btn active" id="vbModeAiBtn" data-vb-mode="ai">1P vs AI</button>
-            <button type="button" class="vb-seg-btn" id="vbMode2pBtn" data-vb-mode="2p">2P 대전</button>
+            <button type="button" class="vb-seg-btn" id="vbModeOnlineBtn" data-vb-mode="online">온라인 2P</button>
+            <button type="button" class="vb-seg-btn" id="vbMode2pBtn" data-vb-mode="2p">로컬 2P</button>
           </div>
 
           <div class="vb-diff-wrap" id="vbDiffWrap" role="group" aria-label="AI 난이도 선택">
@@ -2458,6 +2456,36 @@
           <div class="vb-util-wrap">
             <button type="button" class="ghost-btn" id="vbResetMatchBtn" style="padding:5px 10px; font-size:0.73rem;">리셋</button>
             <button type="button" class="ghost-btn" id="vbSfxBtn" style="padding:5px 10px; font-size:0.73rem;">SFX ON</button>
+          </div>
+        </div>
+
+        <div class="vb-online-box" id="vbOnlineBox" aria-label="온라인 2인 선착순 대기실">
+          <div class="vb-online-head">
+            <span class="vb-online-title">
+              <span class="vb-online-dot" id="vbOnlineDot"></span>
+              <span id="vbOnlineTitle">온라인 1:1 오픈 매치</span>
+            </span>
+            <span class="panel-badge" id="vbOnlineBadge" style="font-size:0.66rem; padding:2px 8px;">0/2 대기</span>
+          </div>
+          <div class="vb-online-seats">
+            <div class="vb-seat-card" id="vbSeat1Card">
+              <span class="vb-seat-avatar" id="vbSeat1Avatar">1P</span>
+              <div class="vb-seat-info">
+                <span class="vb-seat-role">1P (왼쪽)</span>
+                <span class="vb-seat-name empty" id="vbSeat1Name">빈자리</span>
+              </div>
+            </div>
+            <div class="vb-seat-card" id="vbSeat2Card">
+              <span class="vb-seat-avatar" id="vbSeat2Avatar">2P</span>
+              <div class="vb-seat-info">
+                <span class="vb-seat-role">2P (오른쪽)</span>
+                <span class="vb-seat-name empty" id="vbSeat2Name">빈자리</span>
+              </div>
+            </div>
+          </div>
+          <div class="vb-online-actions">
+            <span class="vb-online-msg" id="vbOnlineMsg">캐릭터를 고르고 '참가하기'를 누르세요. 선착순 2명이 모이면 자동 시작됩니다!</span>
+            <button type="button" class="vb-join-btn" id="vbOnlineJoinBtn">🙋 참가하기</button>
           </div>
         </div>
 
@@ -2534,57 +2562,6 @@
         <div class="vb-controls-bar">
           <span class="vb-key-hint" id="vbKeyHint">1P: WASD / 방향키 + Space·F·G·Z·Enter(스매시/다이빙) + E·Q·Shift(스킬)</span>
         </div>
-
-        <details class="vb-custom-details" id="vbCustomDetails">
-          <summary class="vb-custom-summary">
-            <span>🎨 캐릭터 이름 · 사진 커스텀</span>
-            <span class="vb-custom-chevron">▼</span>
-          </summary>
-          <div class="vb-custom-body">
-            <div class="vb-slot-list">
-              <!-- P1 슬롯 -->
-              <div class="vb-slot-card">
-                <span class="vb-slot-label">왼쪽 (P1)</span>
-                <div class="vb-slot-preview" id="vbPreviewP1">나</div>
-                <input type="text" class="vb-slot-name-input" id="vbNameP1" maxlength="10" value="나" placeholder="이름 (P1)" autocomplete="off" />
-                <div class="vb-slot-actions">
-                  <label class="vb-mini-btn vb-upload-btn" for="vbFileP1">사진</label>
-                  <input type="file" class="vb-file-input" id="vbFileP1" accept="image/*" />
-                  <button type="button" class="vb-mini-btn" id="vbResetP1">기본</button>
-                </div>
-              </div>
-
-              <!-- P2/AI 슬롯 -->
-              <div class="vb-slot-card">
-                <span class="vb-slot-label">오른쪽 (P2/AI)</span>
-                <div class="vb-slot-preview" id="vbPreviewP2">C</div>
-                <input type="text" class="vb-slot-name-input" id="vbNameP2" maxlength="10" value="Choikatz" placeholder="이름 (P2/AI)" autocomplete="off" />
-                <div class="vb-slot-actions">
-                  <label class="vb-mini-btn vb-upload-btn" for="vbFileP2">사진</label>
-                  <input type="file" class="vb-file-input" id="vbFileP2" accept="image/*" />
-                  <button type="button" class="vb-mini-btn" id="vbResetP2">기본</button>
-                </div>
-              </div>
-
-              <!-- 배구공 슬롯 -->
-              <div class="vb-slot-card">
-                <span class="vb-slot-label">배구공</span>
-                <div class="vb-slot-preview" id="vbPreviewBall">🏐</div>
-                <span class="vb-slot-ball-tag">공 스킨 (128px)</span>
-                <div class="vb-slot-actions">
-                  <label class="vb-mini-btn vb-upload-btn" for="vbFileBall">사진</label>
-                  <input type="file" class="vb-file-input" id="vbFileBall" accept="image/*" />
-                  <button type="button" class="vb-mini-btn" id="vbResetBall">기본</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="vb-custom-footer">
-              <span class="vb-custom-status" id="vbCustomStatus">사진은 중앙 정사각형 크롭 후 브라우저에 저장됩니다.</span>
-              <button type="button" class="ghost-btn" id="vbResetAllBtn" style="padding:5px 11px; font-size:0.72rem;">전체 초기화</button>
-            </div>
-          </div>
-        </details>
       </section>
     </div>
   </main>
@@ -4975,7 +4952,7 @@
       loadRanks();
     })();
 
-    // 12. 커스텀 1:1 배구 (피카츄 배구 물리 복각 · 8캐릭 로스터 + 고유 스킬)
+    // 12. 커스텀 1:1 배구 (피카츄 배구 물리 복각 · 8캐릭 로스터 + 고유 스킬 + 온라인 2P)
     (() => {
       // ★ 전 방문자 기본 스킨 경로 (비워두면 선택된 캐릭터 기본 2D 치비 스프라이트 사용)
       const DEFAULT_P1_IMG = '';
@@ -5078,7 +5055,7 @@
         {
           id: 'jirit',
           name: '찌릿쟝',
-          img: './images/vb/jirit.png',
+          img: './images/vb/jirit.png?v=2',
           accent: '#fde047',
           statTag: '키↓ · 이속↓',
           radiusScale: 0.92,
@@ -5094,7 +5071,7 @@
         {
           id: 'paradox',
           name: '파라독스',
-          img: './images/vb/paradox.png',
+          img: './images/vb/paradox.png?v=2',
           accent: '#93c5fd',
           statTag: '키↓ · 이속 보통',
           radiusScale: 0.92,
@@ -5149,6 +5126,7 @@
       const resetMatchBtn = document.getElementById('vbResetMatchBtn');
       const sfxBtn = document.getElementById('vbSfxBtn');
       const modeAiBtn = document.getElementById('vbModeAiBtn');
+      const modeOnlineBtn = document.getElementById('vbModeOnlineBtn');
       const mode2pBtn = document.getElementById('vbMode2pBtn');
       const diffWrap = document.getElementById('vbDiffWrap');
       const diffBtns = Array.from(document.querySelectorAll('[data-vb-diff]'));
@@ -5165,26 +5143,27 @@
       const gaugeText2El = document.getElementById('vbGaugeText2');
       const keyHintEl = document.getElementById('vbKeyHint');
 
+      // 온라인 대기실 DOM 참조
+      const onlineBoxEl = document.getElementById('vbOnlineBox');
+      const onlineDotEl = document.getElementById('vbOnlineDot');
+      const onlineTitleEl = document.getElementById('vbOnlineTitle');
+      const onlineBadgeEl = document.getElementById('vbOnlineBadge');
+      const onlineMsgEl = document.getElementById('vbOnlineMsg');
+      const onlineJoinBtn = document.getElementById('vbOnlineJoinBtn');
+      const seat1CardEl = document.getElementById('vbSeat1Card');
+      const seat2CardEl = document.getElementById('vbSeat2Card');
+      const seat1AvatarEl = document.getElementById('vbSeat1Avatar');
+      const seat2AvatarEl = document.getElementById('vbSeat2Avatar');
+      const seat1NameEl = document.getElementById('vbSeat1Name');
+      const seat2NameEl = document.getElementById('vbSeat2Name');
+
       // 로스터 DOM 참조
+      const rosterBoxEl = document.getElementById('vbRosterBox');
+      const rosterSubEl = document.getElementById('vbRosterSub');
       const targetP1Btn = document.getElementById('vbTargetP1Btn');
       const targetP2Btn = document.getElementById('vbTargetP2Btn');
       const rosterGridEl = document.getElementById('vbRosterGrid');
       const rosterInfoEl = document.getElementById('vbRosterInfo');
-
-      // 커스텀 DOM 참조
-      const nameP1Input = document.getElementById('vbNameP1');
-      const nameP2Input = document.getElementById('vbNameP2');
-      const fileP1Input = document.getElementById('vbFileP1');
-      const fileP2Input = document.getElementById('vbFileP2');
-      const fileBallInput = document.getElementById('vbFileBall');
-      const resetP1Btn = document.getElementById('vbResetP1');
-      const resetP2Btn = document.getElementById('vbResetP2');
-      const resetBallBtn = document.getElementById('vbResetBall');
-      const resetAllBtn = document.getElementById('vbResetAllBtn');
-      const previewP1El = document.getElementById('vbPreviewP1');
-      const previewP2El = document.getElementById('vbPreviewP2');
-      const previewBallEl = document.getElementById('vbPreviewBall');
-      const customStatusEl = document.getElementById('vbCustomStatus');
 
       const touchBtns = Array.from(document.querySelectorAll('[data-vb-touch]'));
       const touchSkillBtn = document.getElementById('vbTouchSkill');
@@ -5250,74 +5229,92 @@
         src.start();
       }
 
-      function sfxJump() { playTone(230, 480, 0.11, 'triangle', 0.055); }
-      function sfxDive() { playNoise(0.14, 0.06, 950); playTone(240, 130, 0.12, 'sine', 0.045); }
-      function sfxBounce() { playTone(320, 190, 0.08, 'sine', 0.075); playTone(540, 380, 0.05, 'triangle', 0.03); }
-      function sfxSmash() {
-        playNoise(0.11, 0.11, 2200);
-        playTone(520, 120, 0.14, 'sawtooth', 0.07);
-        playTone(820, 440, 0.09, 'triangle', 0.055);
-      }
-      function sfxNet() { playTone(170, 250, 0.09, 'triangle', 0.05); }
-      function sfxGun() {
-        playNoise(0.2, 0.16, 2600);
-        playTone(220, 55, 0.18, 'sawtooth', 0.09);
-      }
-      function sfxMoto() {
-        playTone(95, 190, 0.16, 'sawtooth', 0.055, 0);
-        playTone(130, 240, 0.22, 'sawtooth', 0.06, 0.14);
-      }
-      function sfxCharm() {
-        playTone(587, 880, 0.12, 'sine', 0.055, 0);
-        playTone(740, 1046, 0.16, 'triangle', 0.05, 0.09);
-      }
-      function sfxBuddy() {
-        playTone(440, 660, 0.1, 'triangle', 0.06, 0);
-        playTone(660, 990, 0.16, 'triangle', 0.065, 0.09);
-      }
-      function sfxCute() {
-        playTone(784, 1175, 0.09, 'sine', 0.04, 0);
-        playTone(988, 1397, 0.12, 'sine', 0.04, 0.08);
-      }
-      function sfxZap() {
-        playNoise(0.16, 0.11, 3200);
-        playTone(920, 180, 0.14, 'square', 0.055);
-      }
-      function sfxGlitch() {
-        playNoise(0.14, 0.07, 1600);
-        playTone(280, 110, 0.12, 'square', 0.045);
-      }
-      function sfxSplash() {
-        playNoise(0.09, 0.045, 1400);
-        playTone(460, 620, 0.07, 'sine', 0.035);
-      }
-      function sfxScore(isP1) {
-        if (isP1) {
-          playTone(523, 523, 0.09, 'triangle', 0.07, 0);
-          playTone(659, 659, 0.09, 'triangle', 0.07, 0.08);
-          playTone(784, 880, 0.18, 'triangle', 0.075, 0.16);
-        } else {
-          playTone(370, 310, 0.11, 'sawtooth', 0.05, 0);
-          playTone(260, 195, 0.18, 'sawtooth', 0.05, 0.11);
-        }
-      }
-      function sfxDeuce() {
-        playTone(440, 440, 0.08, 'square', 0.04, 0);
-        playTone(587, 659, 0.16, 'triangle', 0.065, 0.09);
-      }
-      function sfxMatchEnd(isP1Win) {
-        if (isP1Win) {
-          [523, 659, 784, 1046].forEach((f, idx) => {
-            playTone(f, f * 1.02, 0.18, 'triangle', 0.075, idx * 0.095);
-          });
-        } else {
-          [349, 311, 277, 220].forEach((f, idx) => {
-            playTone(f, f * 0.96, 0.2, 'sawtooth', 0.048, idx * 0.11);
-          });
+      function playSfxByName(name) {
+        switch (name) {
+          case 'jump': playTone(230, 480, 0.11, 'triangle', 0.055); break;
+          case 'dive': playNoise(0.14, 0.06, 950); playTone(240, 130, 0.12, 'sine', 0.045); break;
+          case 'bounce': playTone(320, 190, 0.08, 'sine', 0.075); playTone(540, 380, 0.05, 'triangle', 0.03); break;
+          case 'smash':
+            playNoise(0.11, 0.11, 2200);
+            playTone(520, 120, 0.14, 'sawtooth', 0.07);
+            playTone(820, 440, 0.09, 'triangle', 0.055);
+            break;
+          case 'net': playTone(170, 250, 0.09, 'triangle', 0.05); break;
+          case 'gun': playNoise(0.2, 0.16, 2600); playTone(220, 55, 0.18, 'sawtooth', 0.09); break;
+          case 'moto':
+            playTone(95, 190, 0.16, 'sawtooth', 0.055, 0);
+            playTone(130, 240, 0.22, 'sawtooth', 0.06, 0.14);
+            break;
+          case 'charm':
+            playTone(587, 880, 0.12, 'sine', 0.055, 0);
+            playTone(740, 1046, 0.16, 'triangle', 0.05, 0.09);
+            break;
+          case 'buddy':
+            playTone(440, 660, 0.1, 'triangle', 0.06, 0);
+            playTone(660, 990, 0.16, 'triangle', 0.065, 0.09);
+            break;
+          case 'cute':
+            playTone(784, 1175, 0.09, 'sine', 0.04, 0);
+            playTone(988, 1397, 0.12, 'sine', 0.04, 0.08);
+            break;
+          case 'zap': playNoise(0.16, 0.11, 3200); playTone(920, 180, 0.14, 'square', 0.055); break;
+          case 'glitch': playNoise(0.14, 0.07, 1600); playTone(280, 110, 0.12, 'square', 0.045); break;
+          case 'splash': playNoise(0.09, 0.045, 1400); playTone(460, 620, 0.07, 'sine', 0.035); break;
+          case 'score1':
+            playTone(523, 523, 0.09, 'triangle', 0.07, 0);
+            playTone(659, 659, 0.09, 'triangle', 0.07, 0.08);
+            playTone(784, 880, 0.18, 'triangle', 0.075, 0.16);
+            break;
+          case 'score2':
+            playTone(370, 310, 0.11, 'sawtooth', 0.05, 0);
+            playTone(260, 195, 0.18, 'sawtooth', 0.05, 0.11);
+            break;
+          case 'deuce':
+            playTone(440, 440, 0.08, 'square', 0.04, 0);
+            playTone(587, 659, 0.16, 'triangle', 0.065, 0.09);
+            break;
+          case 'win':
+            [523, 659, 784, 1046].forEach((f, idx) => playTone(f, f * 1.02, 0.18, 'triangle', 0.075, idx * 0.095));
+            break;
+          case 'lose':
+            [349, 311, 277, 220].forEach((f, idx) => playTone(f, f * 0.96, 0.2, 'sawtooth', 0.048, idx * 0.11));
+            break;
         }
       }
 
-      // 커스텀 & 로스터 선택 상태
+      // 온라인 이벤트 브로드캐스트 큐 (Host -> Guest SFX/VFX 동기화)
+      let pendingNetEvents = [];
+      function emitNetEvent(ev) {
+        if (mode === 'online' && online.role === 'p1' && state === 'playing') {
+          if (pendingNetEvents.length < 18) pendingNetEvents.push(ev);
+        }
+      }
+
+      function sfxJump() { playSfxByName('jump'); emitNetEvent({ t: 'sfx', s: 'jump' }); }
+      function sfxDive() { playSfxByName('dive'); emitNetEvent({ t: 'sfx', s: 'dive' }); }
+      function sfxBounce() { playSfxByName('bounce'); emitNetEvent({ t: 'sfx', s: 'bounce' }); }
+      function sfxSmash() { playSfxByName('smash'); emitNetEvent({ t: 'sfx', s: 'smash' }); }
+      function sfxNet() { playSfxByName('net'); emitNetEvent({ t: 'sfx', s: 'net' }); }
+      function sfxGun() { playSfxByName('gun'); emitNetEvent({ t: 'sfx', s: 'gun' }); }
+      function sfxMoto() { playSfxByName('moto'); emitNetEvent({ t: 'sfx', s: 'moto' }); }
+      function sfxCharm() { playSfxByName('charm'); emitNetEvent({ t: 'sfx', s: 'charm' }); }
+      function sfxBuddy() { playSfxByName('buddy'); emitNetEvent({ t: 'sfx', s: 'buddy' }); }
+      function sfxCute() { playSfxByName('cute'); emitNetEvent({ t: 'sfx', s: 'cute' }); }
+      function sfxZap() { playSfxByName('zap'); emitNetEvent({ t: 'sfx', s: 'zap' }); }
+      function sfxGlitch() { playSfxByName('glitch'); emitNetEvent({ t: 'sfx', s: 'glitch' }); }
+      function sfxSplash() { playSfxByName('splash'); emitNetEvent({ t: 'sfx', s: 'splash' }); }
+      function sfxScore(isP1) {
+        const s = isP1 ? 'score1' : 'score2';
+        playSfxByName(s);
+        emitNetEvent({ t: 'sfx', s });
+      }
+      function sfxDeuce() { playSfxByName('deuce'); emitNetEvent({ t: 'sfx', s: 'deuce' }); }
+      function sfxMatchEnd(isP1Win) {
+        const mine = mode === 'online' && online.role === 'p2' ? !isP1Win : isP1Win;
+        playSfxByName(mine ? 'win' : 'lose');
+      }
+
+      // 로스터 선택 상태
       const savedCustom = readStorage(STORAGE_KEY, {}) || {};
       const validCharId = (id, fallback) => (id && ROSTER_MAP[id] ? id : fallback);
       const initialP1Char = validCharId(savedCustom.p1Char, DEFAULT_P1_CHAR);
@@ -5326,20 +5323,15 @@
       const custom = {
         p1Char: initialP1Char,
         p2Char: initialP2Char,
-        p1Name: typeof savedCustom.p1Name === 'string' && savedCustom.p1Name.trim()
-          ? savedCustom.p1Name.trim().slice(0, 10)
-          : ROSTER_MAP[initialP1Char].name,
-        p2Name: typeof savedCustom.p2Name === 'string' && savedCustom.p2Name.trim()
-          ? savedCustom.p2Name.trim().slice(0, 10)
-          : ROSTER_MAP[initialP2Char].name,
-        p1Img: typeof savedCustom.p1Img === 'string' ? savedCustom.p1Img : '',
-        p2Img: typeof savedCustom.p2Img === 'string' ? savedCustom.p2Img : '',
-        ballImg: typeof savedCustom.ballImg === 'string' ? savedCustom.ballImg : '',
+        p1Name: ROSTER_MAP[initialP1Char].name,
+        p2Name: ROSTER_MAP[initialP2Char].name,
       };
 
+      // 온라인 모드에서 내 선택 캐릭터 (참가 전/대기 중 자유 선택)
+      let myOnlineChar = custom.p1Char;
       let rosterTarget = 'p1'; // 'p1' | 'p2'
 
-      // 스프라이트 캐시 (8캐릭 + 초록친구 + 커스텀 오버라이드 + 배구공)
+      // 스프라이트 캐시
       const rosterImgs = {};
       const skinImages = { p1: null, p2: null, ball: null };
       let greenBuddyImg = null;
@@ -5367,34 +5359,64 @@
       }
 
       function getEffectiveSrc(slot) {
-        if (slot === 'p1') return custom.p1Img || DEFAULT_P1_IMG || getChar('p1').img;
-        if (slot === 'p2') return custom.p2Img || DEFAULT_P2_IMG || getChar('p2').img;
-        return custom.ballImg || DEFAULT_BALL_IMG;
+        if (slot === 'p1') return DEFAULT_P1_IMG || getChar('p1').img;
+        if (slot === 'p2') return DEFAULT_P2_IMG || getChar('p2').img;
+        return DEFAULT_BALL_IMG;
       }
 
-      function isCustomPhoto(slot) {
-        if (slot === 'p1') return Boolean(custom.p1Img);
-        if (slot === 'p2') return Boolean(custom.p2Img);
-        return Boolean(custom.ballImg);
+      function isCustomPhoto() {
+        return false;
       }
 
       function saveCustomState() {
-        writeStorage(STORAGE_KEY, custom);
+        writeStorage(STORAGE_KEY, { p1Char: custom.p1Char, p2Char: custom.p2Char });
+      }
+
+      function isRosterLocked() {
+        if (mode === '2p' && state === 'playing') return true;
+        if (mode === 'online') {
+          if (state === 'playing') return true;
+          const r = online.room || {};
+          if (online.role && isSeatAlive(r.p1) && isSeatAlive(r.p2) && state !== 'gameover') return true;
+        }
+        return false;
       }
 
       function renderRosterUI() {
-        targetP1Btn.classList.toggle('active-p1', rosterTarget === 'p1');
-        targetP2Btn.classList.toggle('active-p2', rosterTarget === 'p2');
-        targetP1Btn.textContent = `P1: ${getChar('p1').name}`;
-        targetP2Btn.textContent = `${mode === 'ai' ? 'AI' : 'P2'}: ${getChar('p2').name}`;
+        const locked = isRosterLocked();
+        if (rosterBoxEl) rosterBoxEl.classList.toggle('locked', locked);
+        if (rosterSubEl) {
+          rosterSubEl.classList.toggle('locked', locked);
+          rosterSubEl.textContent = locked ? '🔒 경기 중 캐릭터 변경 불가' : '8캐릭 고유 스탯 · 스킬';
+        }
+        targetP1Btn.disabled = locked;
+        targetP2Btn.disabled = locked;
+
+        if (mode === 'online') {
+          const myRole = online.role;
+          targetP1Btn.classList.toggle('active-p1', myRole !== 'p2');
+          targetP2Btn.classList.toggle('active-p2', myRole === 'p2');
+          targetP1Btn.textContent = myRole === 'p1' ? `내 캐릭터(1P): ${ROSTER_MAP[myOnlineChar].name}` : `내 캐릭터: ${ROSTER_MAP[myOnlineChar].name}`;
+          targetP2Btn.textContent = myRole === 'p2' ? `내 캐릭터(2P): ${ROSTER_MAP[myOnlineChar].name}` : `상대: ${getChar(myRole === 'p2' ? 'p1' : 'p2').name}`;
+        } else {
+          targetP1Btn.classList.toggle('active-p1', rosterTarget === 'p1');
+          targetP2Btn.classList.toggle('active-p2', rosterTarget === 'p2');
+          targetP1Btn.textContent = `P1: ${getChar('p1').name}`;
+          targetP2Btn.textContent = `${mode === 'ai' ? 'AI' : 'P2'}: ${getChar('p2').name}`;
+        }
 
         rosterGridEl.innerHTML = '';
         for (const ch of VB_ROSTER) {
-          const isP1 = custom.p1Char === ch.id;
-          const isP2 = custom.p2Char === ch.id;
+          const isP1 = mode === 'online'
+            ? (online.role === 'p2' ? custom.p1Char === ch.id : myOnlineChar === ch.id)
+            : custom.p1Char === ch.id;
+          const isP2 = mode === 'online'
+            ? (online.role === 'p2' ? myOnlineChar === ch.id : custom.p2Char === ch.id)
+            : custom.p2Char === ch.id;
 
           const card = document.createElement('button');
           card.type = 'button';
+          card.disabled = locked;
           card.className = `vb-char-card${isP1 ? ' is-p1' : ''}${isP2 ? ' is-p2' : ''}`;
           card.setAttribute('data-vb-char', ch.id);
 
@@ -5404,13 +5426,13 @@
             if (isP1) {
               const t1 = document.createElement('span');
               t1.className = 'vb-char-tag p1';
-              t1.textContent = '1P';
+              t1.textContent = mode === 'online' && online.role !== 'p2' ? '나' : '1P';
               tags.appendChild(t1);
             }
             if (isP2) {
               const t2 = document.createElement('span');
               t2.className = 'vb-char-tag p2';
-              t2.textContent = mode === 'ai' ? 'AI' : '2P';
+              t2.textContent = mode === 'ai' ? 'AI' : (mode === 'online' && online.role === 'p2' ? '나' : '2P');
               tags.appendChild(t2);
             }
             card.appendChild(tags);
@@ -5428,25 +5450,44 @@
           card.appendChild(nm);
 
           card.addEventListener('click', () => {
+            if (isRosterLocked()) return;
+            if (mode === 'online') {
+              myOnlineChar = ch.id;
+              if (online.role === 'p2') {
+                custom.p2Char = ch.id;
+                custom.p2Name = ch.name;
+                loadSkinImage('p2');
+              } else {
+                custom.p1Char = ch.id;
+                custom.p1Name = ch.name;
+                loadSkinImage('p1');
+              }
+              saveCustomState();
+              renderRosterUI();
+              updateSlotUI();
+              syncMyOnlineCharToRoom();
+              resetRound('p1', false);
+              draw();
+              return;
+            }
+
             if (rosterTarget === 'p1') {
               custom.p1Char = ch.id;
               custom.p1Name = ch.name;
-              custom.p1Img = '';
             } else {
               custom.p2Char = ch.id;
               custom.p2Name = ch.name;
-              custom.p2Img = '';
             }
             saveCustomState();
             loadSkinImage(rosterTarget);
             renderRosterUI();
-            updateSlotUI(true);
+            updateSlotUI();
             if (state === 'playing') {
               applyCharStatsToPlayer(p1);
               applyCharStatsToPlayer(p2);
               updateGaugeUI();
             } else {
-              resetRound('p1');
+              resetRound('p1', false);
               draw();
             }
           });
@@ -5454,8 +5495,10 @@
           rosterGridEl.appendChild(card);
         }
 
-        const activeCh = getChar(rosterTarget);
-        const sideLabel = rosterTarget === 'p1' ? 'P1' : (mode === 'ai' ? 'AI' : 'P2');
+        const activeCh = mode === 'online' ? (ROSTER_MAP[myOnlineChar] || VB_ROSTER[0]) : getChar(rosterTarget);
+        const sideLabel = mode === 'online'
+          ? (online.role ? `내 캐릭터(${online.role.toUpperCase()})` : '내 캐릭터')
+          : (rosterTarget === 'p1' ? 'P1' : (mode === 'ai' ? 'AI' : 'P2'));
         const skillTypeTag = activeCh.skillType === 'gauge'
           ? `게이지 ${activeCh.gaugeMax}초`
           : activeCh.skillType === 'auto'
@@ -5468,15 +5511,13 @@
           `<br /><strong>${activeCh.skillName}:</strong> ${activeCh.skillDesc}`;
       }
 
-      function updateSlotUI(syncInputs = false) {
-        const p1Label = custom.p1Name || getChar('p1').name;
-        const p2Label = custom.p2Name || getChar('p2').name;
+      function updateSlotUI() {
+        const p1Label = getChar('p1').name;
+        const p2Label = getChar('p2').name;
+        custom.p1Name = p1Label;
+        custom.p2Name = p2Label;
         hudP1NameEl.textContent = p1Label;
         hudP2NameEl.textContent = p2Label;
-        if (syncInputs) {
-          nameP1Input.value = p1Label;
-          nameP2Input.value = p2Label;
-        }
 
         const renderThumb = (el, src, fallbackChar) => {
           el.innerHTML = '';
@@ -5495,126 +5536,34 @@
           }
         };
 
-        const p1Src = getEffectiveSrc('p1');
-        const p2Src = getEffectiveSrc('p2');
-        const ballSrc = getEffectiveSrc('ball');
-
-        renderThumb(previewP1El, p1Src, p1Label.slice(0, 1) || '민');
-        renderThumb(previewP2El, p2Src, p2Label.slice(0, 1) || '초');
-        renderThumb(previewBallEl, ballSrc, '🏐');
-        renderThumb(hudP1AvatarEl, p1Src, p1Label.slice(0, 1) || '민');
-        renderThumb(hudP2AvatarEl, p2Src, p2Label.slice(0, 1) || '초');
+        renderThumb(hudP1AvatarEl, getEffectiveSrc('p1'), p1Label.slice(0, 1) || '민');
+        renderThumb(hudP2AvatarEl, getEffectiveSrc('p2'), p2Label.slice(0, 1) || '초');
       }
 
       function loadSkinImage(slot) {
         const src = getEffectiveSrc(slot);
         if (!src) {
           skinImages[slot] = null;
-          updateSlotUI(false);
+          updateSlotUI();
           if (state !== 'playing') draw();
           return;
         }
         const img = new Image();
         img.onload = () => {
           skinImages[slot] = img;
-          updateSlotUI(false);
+          updateSlotUI();
           if (state !== 'playing') draw();
         };
         img.onerror = () => {
           skinImages[slot] = null;
-          updateSlotUI(false);
+          updateSlotUI();
           if (state !== 'playing') draw();
         };
         img.src = src;
       }
 
-      function compressUploadedImage(img, targetSize) {
-        const off = document.createElement('canvas');
-        off.width = targetSize;
-        off.height = targetSize;
-        const octx = off.getContext('2d');
-        const iw = img.naturalWidth || img.width;
-        const ih = img.naturalHeight || img.height;
-        const side = Math.min(iw, ih);
-        const sx = (iw - side) / 2;
-        const sy = (ih - side) / 2;
-        octx.clearRect(0, 0, targetSize, targetSize);
-        octx.imageSmoothingEnabled = true;
-        octx.imageSmoothingQuality = 'high';
-        octx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
-
-        const maxLen = targetSize <= 128 ? 65000 : 95000;
-
-        // 1) PNG
-        try {
-          const png = off.toDataURL('image/png');
-          if (png && png.length <= maxLen) return { dataUrl: png, format: 'PNG' };
-        } catch {}
-
-        // 2) WebP
-        for (const q of [0.85, 0.72, 0.56]) {
-          try {
-            const webp = off.toDataURL('image/webp', q);
-            if (webp && webp.startsWith('data:image/webp') && webp.length <= maxLen) {
-              return { dataUrl: webp, format: 'WebP' };
-            }
-          } catch {}
-        }
-
-        // 3) JPEG
-        const jpgCanvas = document.createElement('canvas');
-        jpgCanvas.width = targetSize;
-        jpgCanvas.height = targetSize;
-        const jctx = jpgCanvas.getContext('2d');
-        jctx.fillStyle = '#181822';
-        jctx.fillRect(0, 0, targetSize, targetSize);
-        jctx.drawImage(off, 0, 0);
-        for (const q of [0.84, 0.7, 0.55, 0.42]) {
-          try {
-            const jpg = jpgCanvas.toDataURL('image/jpeg', q);
-            if (jpg && jpg.length <= maxLen) return { dataUrl: jpg, format: 'JPEG' };
-          } catch {}
-        }
-        return { dataUrl: jpgCanvas.toDataURL('image/jpeg', 0.42), format: 'JPEG' };
-      }
-
-      function handleSlotUpload(slot, fileInput) {
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) return;
-        if (!file.type.startsWith('image/')) {
-          customStatusEl.textContent = '이미지 파일만 업로드할 수 있습니다.';
-          fileInput.value = '';
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const targetSize = slot === 'ball' ? 128 : 160;
-            const { dataUrl, format } = compressUploadedImage(img, targetSize);
-            if (slot === 'p1') custom.p1Img = dataUrl;
-            else if (slot === 'p2') custom.p2Img = dataUrl;
-            else custom.ballImg = dataUrl;
-            saveCustomState();
-            loadSkinImage(slot);
-            const kb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
-            const label = slot === 'p1' ? 'P1' : slot === 'p2' ? 'P2/AI' : '배구공';
-            customStatusEl.textContent = `${label} 스킨 적용 완료 (${targetSize}px · ${format} · 약 ${kb}KB)`;
-          };
-          img.onerror = () => {
-            customStatusEl.textContent = '이미지를 불러오지 못했습니다. 다른 파일을 선택해 주세요.';
-          };
-          img.src = reader.result;
-        };
-        reader.onerror = () => {
-          customStatusEl.textContent = '파일을 읽는 중 오류가 발생했습니다.';
-        };
-        reader.readAsDataURL(file);
-        fileInput.value = '';
-      }
-
-      // 게임 상태 및 물리 객체
-      let mode = 'ai'; // 'ai' | '2p'
+      // ================= 게임 상태 및 물리 객체 =================
+      let mode = 'ai'; // 'ai' | 'online' | '2p'
       let difficulty = 'normal'; // 'easy' | 'normal' | 'hard'
       let state = 'idle'; // 'idle' | 'playing' | 'gameover'
       let rafId = null;
@@ -5634,16 +5583,878 @@
       let bannerColor = '#ffd1d9';
       let elapsed = 0;
 
-      // 캐릭터 고유 스킬 이펙트/필드 객체
-      let tearPuddles = [];      // 민미 눈물장판 { side, x, w, life, maxLife }
-      let bullets = [];          // 벨도란 총알 { side, x, y, vx, vy, life }
-      let charmWaves = [];       // 엡실롱 매혹 파동 { side, x, y, vx, vy, life }
-      let lightnings = [];       // 찌릿쟝 미니 낙뢰 { targetSide, x, t, warnDur, strikeDur, struck, hitDone }
-      let visionVeils = [];      // 파라독스 시야 방해 { targetSide, life, maxLife, seed }
-      let cuteOrbs = [];         // 우제쿤 귀여움 발사(무기능) { x, y, vx, vy, life, maxLife, sym, color, size }
+      let tearPuddles = [];
+      let bullets = [];
+      let charmWaves = [];
+      let lightnings = [];
+      let visionVeils = [];
+      let cuteOrbs = [];
 
-      function applyCharStatsToPlayer(p) {
+      // ================= 온라인 2P (선착순 2명 자동 매칭 + WebRTC/RTDB) =================
+      const ONLINE_SEAT_TTL_MS = 16000;
+      const ONLINE_HB_MS = 3500;
+      const ICE_SERVERS = [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+      ];
+
+      const online = {
+        clientId: `vb_${Math.random().toString(36).slice(2, 9)}_${Date.now().toString(36)}`,
+        role: null,        // null | 'p1' | 'p2'
+        room: {},
+        es: null,
+        pollTimer: null,
+        hbTimer: null,
+        fallbackTimer: null,
+        pc: null,
+        dc: null,
+        transport: null,   // null | 'webrtc' | 'rtdb'
+        matchId: null,
+        offerSentFor: null,
+        answerSentFor: null,
+        answerAppliedFor: null,
+        addedIceKeys: new Set(),
+        serverOffsetMs: 0,
+        busy: false,
+        permissionError: false,
+        remoteInput: { left: false, right: false, up: false, down: false, action: false, skill: false },
+        lastSentInputBits: -1,
+        lastStateSentAt: 0,
+        lastInputSentAt: 0,
+        lastRelayStateSeq: 0,
+        relaySeq: 0,
+        targetSnap: null,
+      };
+
+      function getServerNow() {
+        return Date.now() + online.serverOffsetMs;
+      }
+
+      function isSeatAlive(seat) {
+        if (!seat || !seat.id) return false;
+        const hb = Number(seat.hb || 0);
+        if (!hb) return false;
+        const age = getServerNow() - hb;
+        return age > -60000 && age < ONLINE_SEAT_TTL_MS;
+      }
+
+      function encodeInputBits(inp) {
+        return (inp.left ? 1 : 0)
+          | (inp.right ? 2 : 0)
+          | (inp.up ? 4 : 0)
+          | (inp.down ? 8 : 0)
+          | (inp.action ? 16 : 0)
+          | (inp.skill ? 32 : 0);
+      }
+
+      function decodeInputBits(bits) {
+        const b = Number(bits) || 0;
+        return {
+          left: Boolean(b & 1),
+          right: Boolean(b & 2),
+          up: Boolean(b & 4),
+          down: Boolean(b & 8),
+          action: Boolean(b & 16),
+          skill: Boolean(b & 32),
+        };
+      }
+
+      async function fbRequest(path, method = 'GET', body = null, keepalive = false) {
+        if (!HAS_FIREBASE) throw new Error('NO_FIREBASE');
+        const opts = { method };
+        if (keepalive) opts.keepalive = true;
+        if (body !== null) {
+          opts.headers = { 'Content-Type': 'application/json' };
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(`${DB_URL}/vbOnline/${path}.json`, opts);
+        if (res.status === 401 || res.status === 403) {
+          online.permissionError = true;
+          throw new Error('PERMISSION_DENIED');
+        }
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        online.permissionError = false;
+        const data = await res.json();
+        return data;
+      }
+
+      function closeRtc() {
+        if (online.fallbackTimer) {
+          clearTimeout(online.fallbackTimer);
+          online.fallbackTimer = null;
+        }
+        if (online.dc) {
+          try { online.dc.onopen = online.dc.onmessage = online.dc.onclose = null; online.dc.close(); } catch {}
+          online.dc = null;
+        }
+        if (online.pc) {
+          try { online.pc.onicecandidate = online.pc.ondatachannel = online.pc.onconnectionstatechange = null; online.pc.close(); } catch {}
+          online.pc = null;
+        }
+        online.transport = null;
+        online.offerSentFor = null;
+        online.answerSentFor = null;
+        online.answerAppliedFor = null;
+        online.addedIceKeys.clear();
+      }
+
+      function stopOnlineWatch() {
+        if (online.es) {
+          try { online.es.close(); } catch {}
+          online.es = null;
+        }
+        if (online.pollTimer) {
+          clearInterval(online.pollTimer);
+          online.pollTimer = null;
+        }
+      }
+
+      function stopHeartbeat() {
+        if (online.hbTimer) {
+          clearInterval(online.hbTimer);
+          online.hbTimer = null;
+        }
+      }
+
+      function renderOnlineLobbyUI() {
+        onlineBoxEl.classList.toggle('visible', mode === 'online');
+        if (mode !== 'online') return;
+
+        const r = online.room || {};
+        const p1Ok = isSeatAlive(r.p1);
+        const p2Ok = isSeatAlive(r.p2);
+        const count = (p1Ok ? 1 : 0) + (p2Ok ? 1 : 0);
+
+        const renderSeat = (cardEl, avatarEl, nameEl, seat, alive, idx) => {
+          cardEl.classList.toggle('occupied-p1', idx === 1 && alive);
+          cardEl.classList.toggle('occupied-p2', idx === 2 && alive);
+          avatarEl.innerHTML = '';
+          if (alive) {
+            const ch = ROSTER_MAP[seat.charId] || VB_ROSTER[0];
+            const img = document.createElement('img');
+            img.src = ch.img;
+            img.alt = ch.name;
+            avatarEl.appendChild(img);
+            const isMe = seat.id === online.clientId;
+            nameEl.textContent = `${seat.name || ch.name}${isMe ? ' (나)' : ''}`;
+            nameEl.classList.remove('empty');
+          } else {
+            avatarEl.textContent = idx === 1 ? '1P' : '2P';
+            nameEl.textContent = '빈자리';
+            nameEl.classList.add('empty');
+          }
+        };
+
+        renderSeat(seat1CardEl, seat1AvatarEl, seat1NameEl, r.p1, p1Ok, 1);
+        renderSeat(seat2CardEl, seat2AvatarEl, seat2NameEl, r.p2, p2Ok, 2);
+
+        onlineDotEl.classList.toggle('live', HAS_FIREBASE && !online.permissionError && (online.transport !== null || count > 0));
+        onlineDotEl.classList.toggle('err', !HAS_FIREBASE || online.permissionError);
+
+        if (!HAS_FIREBASE) {
+          onlineBadgeEl.textContent = 'DB 미설정';
+          onlineMsgEl.textContent = 'FIREBASE_DB_URL이 설정되어 있어야 온라인 2P 매칭을 사용할 수 있습니다.';
+          onlineJoinBtn.disabled = true;
+          onlineJoinBtn.textContent = '연결 불가';
+          onlineJoinBtn.classList.remove('leave');
+          return;
+        }
+
+        if (online.permissionError) {
+          onlineBadgeEl.textContent = '규칙 필요';
+          onlineMsgEl.textContent = 'Firebase 보안 규칙에 vbOnline 경로 읽기/쓰기를 허용해 주세요.';
+          onlineJoinBtn.disabled = false;
+          onlineJoinBtn.textContent = '다시 시도';
+          onlineJoinBtn.classList.remove('leave');
+          return;
+        }
+
+        if (online.role) {
+          onlineJoinBtn.disabled = online.busy;
+          onlineJoinBtn.textContent = '나가기';
+          onlineJoinBtn.classList.add('leave');
+
+          if (state === 'playing') {
+            onlineBadgeEl.textContent = online.transport === 'webrtc' ? 'P2P 경기 중' : '릴레이 경기 중';
+            onlineMsgEl.textContent = `${online.role === 'p1' ? '1P(왼쪽)' : '2P(오른쪽)'}로 실시간 대전 중!`;
+          } else if (state === 'gameover') {
+            onlineBadgeEl.textContent = '경기 종료';
+            onlineMsgEl.textContent = '경기가 종료되었습니다. 다시 참가하거나 나갈 수 있습니다.';
+          } else if (p1Ok && p2Ok) {
+            onlineBadgeEl.textContent = '2/2 연결 중';
+            onlineMsgEl.textContent = '2명 참가 완료! 실시간 대전 연결 중...';
+          } else {
+            onlineBadgeEl.textContent = '1/2 대기 중';
+            onlineMsgEl.textContent = '참가 완료! 다른 접속자 1명이 참가하기를 누르면 바로 시작됩니다.';
+          }
+        } else {
+          onlineJoinBtn.classList.remove('leave');
+          if (p1Ok && p2Ok) {
+            onlineBadgeEl.textContent = '2/2 경기 중';
+            onlineJoinBtn.disabled = true;
+            onlineJoinBtn.textContent = '만석 (2/2)';
+            onlineMsgEl.textContent = '현재 2명이 대전 중입니다. 자리가 비면 바로 참가할 수 있습니다.';
+          } else {
+            onlineBadgeEl.textContent = `${count}/2 대기`;
+            onlineJoinBtn.disabled = online.busy;
+            onlineJoinBtn.textContent = count === 1 ? '🙋 참가하기 (1/2 · 바로 시작!)' : '🙋 참가하기 (0/2)';
+            onlineMsgEl.textContent = count === 1
+              ? '1명이 기다리고 있어요! 참가하기를 누르면 즉시 시작됩니다.'
+              : '캐릭터를 고르고 참가하기를 누르세요. 선착순 2명이 모이면 자동 시작됩니다!';
+          }
+        }
+      }
+
+      async function syncMyOnlineCharToRoom() {
+        if (!online.role || !HAS_FIREBASE || online.permissionError) return;
+        const ch = ROSTER_MAP[myOnlineChar] || VB_ROSTER[0];
+        const myName = (online.role === 'p1' ? custom.p1Name : custom.p2Name) || ch.name;
+        try {
+          await fbRequest('room', 'PATCH', {
+            [`${online.role}/charId`]: ch.id,
+            [`${online.role}/name`]: myName,
+            [`${online.role}/hb`]: { '.sv': 'timestamp' },
+          });
+        } catch {}
+      }
+
+      function startOnlineHeartbeat() {
+        stopHeartbeat();
+        online.hbTimer = setInterval(async () => {
+          if (!online.role || mode !== 'online') return;
+          try {
+            const res = await fbRequest('room', 'PATCH', {
+              [`${online.role}/hb`]: { '.sv': 'timestamp' },
+            });
+            const ts = res && res[`${online.role}/hb`];
+            if (typeof ts === 'number') online.serverOffsetMs = ts - Date.now();
+          } catch {}
+        }, ONLINE_HB_MS);
+      }
+
+      async function joinOnlineRoom() {
+        if (!HAS_FIREBASE || online.busy) return;
+        ensureAudio();
+        online.busy = true;
+        online.permissionError = false;
+        renderOnlineLobbyUI();
+
+        try {
+          const fresh = (await fbRequest('room', 'GET')) || {};
+          online.room = fresh;
+          const p1Ok = isSeatAlive(fresh.p1);
+          const p2Ok = isSeatAlive(fresh.p2);
+          const ch = ROSTER_MAP[myOnlineChar] || VB_ROSTER[0];
+          const myName = ch.name;
+
+          let claimed = null;
+
+          if (!p1Ok) {
+            const newMatchId = `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+            const payload = {
+              matchId: newMatchId,
+              status: p2Ok ? 'connecting' : 'waiting',
+              p1: { id: online.clientId, name: myName, charId: ch.id, hb: { '.sv': 'timestamp' } },
+              p2: p2Ok ? fresh.p2 : null,
+              offer: null,
+              answer: null,
+              p1Ice: null,
+              p2Ice: null,
+              relay: null,
+            };
+            const putRes = await fbRequest('room', 'PUT', payload);
+            if (putRes && putRes.p1 && typeof putRes.p1.hb === 'number') {
+              online.serverOffsetMs = putRes.p1.hb - Date.now();
+            }
+            await new Promise((r) => setTimeout(r, 240));
+            const verify = (await fbRequest('room', 'GET')) || {};
+            if (verify.p1 && verify.p1.id === online.clientId) {
+              claimed = 'p1';
+              online.room = verify;
+            } else if (!isSeatAlive(verify.p2)) {
+              // 동시 접속 경합 시 자동으로 2P 시도
+              const pRes = await fbRequest('room', 'PATCH', {
+                p2: { id: online.clientId, name: myName, charId: ch.id, hb: { '.sv': 'timestamp' } },
+                status: 'connecting',
+              });
+              if (pRes && pRes.p2 && typeof pRes.p2.hb === 'number') {
+                online.serverOffsetMs = pRes.p2.hb - Date.now();
+              }
+              await new Promise((r) => setTimeout(r, 240));
+              const verify2 = (await fbRequest('room', 'GET')) || {};
+              if (verify2.p2 && verify2.p2.id === online.clientId) {
+                claimed = 'p2';
+                online.room = verify2;
+              }
+            }
+          } else if (!p2Ok) {
+            const pRes = await fbRequest('room', 'PATCH', {
+              p2: { id: online.clientId, name: myName, charId: ch.id, hb: { '.sv': 'timestamp' } },
+              status: 'connecting',
+              answer: null,
+              p2Ice: null,
+              'relay/i': null,
+            });
+            if (pRes && pRes.p2 && typeof pRes.p2.hb === 'number') {
+              online.serverOffsetMs = pRes.p2.hb - Date.now();
+            }
+            await new Promise((r) => setTimeout(r, 240));
+            const verify = (await fbRequest('room', 'GET')) || {};
+            if (verify.p2 && verify.p2.id === online.clientId) {
+              claimed = 'p2';
+              online.room = verify;
+            }
+          }
+
+          if (claimed) {
+            online.role = claimed;
+            startOnlineHeartbeat();
+            renderRosterUI();
+            handleOnlineRoomUpdate(online.room);
+          } else {
+            onlineMsgEl.textContent = '다른 참가자가 먼저 입장해 만석이 되었습니다. 잠시 후 다시 시도해 주세요.';
+          }
+        } catch (err) {
+          console.warn('온라인 배구 참가 오류:', err);
+        } finally {
+          online.busy = false;
+          renderOnlineLobbyUI();
+          if (state !== 'playing') showIdleOverlay();
+        }
+      }
+
+      async function leaveOnlineRoom(useKeepalive = false) {
+        const prevRole = online.role;
+        online.role = null;
+        online.matchId = null;
+        online.targetSnap = null;
+        stopHeartbeat();
+        closeRtc();
+
+        if (prevRole && HAS_FIREBASE && !online.permissionError) {
+          const patch = { [prevRole]: null };
+          if (prevRole === 'p1') {
+            patch.offer = null;
+            patch.p1Ice = null;
+            patch.relay = null;
+          } else {
+            patch.answer = null;
+            patch.p2Ice = null;
+          }
+          try {
+            await fbRequest('room', 'PATCH', patch, useKeepalive);
+          } catch {}
+        }
+
+        if (state !== 'idle' && mode === 'online') {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          state = 'idle';
+          resetRound('p1', false);
+          updateScoreUI();
+          showIdleOverlay();
+          draw();
+        }
+        renderRosterUI();
+        renderOnlineLobbyUI();
+      }
+
+      function startOnlineWatch() {
+        stopOnlineWatch();
+        if (!HAS_FIREBASE) {
+          renderOnlineLobbyUI();
+          return;
+        }
+
+        // 초기 조회 + SSE 구독 + 3초 보조 폴링(오래된 좌석 자동 정리 감지)
+        fbRequest('room', 'GET')
+          .then((d) => {
+            online.room = d && typeof d === 'object' ? d : {};
+            handleOnlineRoomUpdate(online.room);
+          })
+          .catch(() => renderOnlineLobbyUI());
+
+        try {
+          const es = new EventSource(`${DB_URL}/vbOnline/room.json`);
+          online.es = es;
+          const handle = (isPatch) => (ev) => {
+            try {
+              const payload = JSON.parse(ev.data);
+              online.room = applyFirebaseEvent(online.room, payload.path, payload.data, isPatch);
+              online.permissionError = false;
+              handleOnlineRoomUpdate(online.room);
+            } catch {}
+          };
+          es.addEventListener('put', handle(false));
+          es.addEventListener('patch', handle(true));
+          es.addEventListener('cancel', () => {
+            online.permissionError = true;
+            renderOnlineLobbyUI();
+          });
+        } catch {}
+
+        online.pollTimer = setInterval(() => {
+          if (mode !== 'online') return;
+          handleOnlineRoomUpdate(online.room);
+        }, 2500);
+      }
+
+      function setupRtcDataChannel(dc) {
+        online.dc = dc;
+        dc.onopen = () => {
+          if (online.fallbackTimer) {
+            clearTimeout(online.fallbackTimer);
+            online.fallbackTimer = null;
+          }
+          online.transport = 'webrtc';
+          renderOnlineLobbyUI();
+          if (online.role === 'p1' && state !== 'playing') {
+            startMatch();
+          } else if (online.role === 'p2' && state !== 'playing') {
+            enterGuestPlayingState();
+          }
+        };
+        dc.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (online.role === 'p1' && msg.t === 'in') {
+              online.remoteInput = decodeInputBits(msg.b);
+            } else if (online.role === 'p2' && msg.t === 'st') {
+              applyGuestSnapshot(msg);
+            }
+          } catch {}
+        };
+        dc.onclose = () => {
+          if (mode === 'online' && online.role && state === 'playing' && online.transport === 'webrtc') {
+            // WebRTC 끊기면 즉시 RTDB 릴레이로 자동 폴백
+            online.transport = 'rtdb';
+            renderOnlineLobbyUI();
+          }
+        };
+      }
+
+      async function beginOnlineHandshake(room) {
+        closeRtc();
+        online.matchId = room.matchId || `m_${Date.now()}`;
+
+        // 3.8초 내 WebRTC P2P 미연결 시 자동으로 Firebase RTDB 릴레이 모드로 전환
+        online.fallbackTimer = setTimeout(() => {
+          if (mode !== 'online' || !online.role || online.transport === 'webrtc') return;
+          online.transport = 'rtdb';
+          renderOnlineLobbyUI();
+          if (online.role === 'p1' && state !== 'playing') {
+            startMatch();
+          } else if (online.role === 'p2' && state !== 'playing') {
+            enterGuestPlayingState();
+          }
+        }, 3800);
+
+        if (typeof RTCPeerConnection === 'undefined') return;
+
+        try {
+          const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+          online.pc = pc;
+
+          pc.onicecandidate = (e) => {
+            if (!e.candidate || !online.role) return;
+            const node = online.role === 'p1' ? 'room/p1Ice' : 'room/p2Ice';
+            fbRequest(node, 'POST', e.candidate.toJSON()).catch(() => {});
+          };
+
+          if (online.role === 'p1') {
+            const dc = pc.createDataChannel('vb', { ordered: false, maxRetransmits: 0 });
+            setupRtcDataChannel(dc);
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            online.offerSentFor = online.matchId;
+            await fbRequest('room/offer', 'PUT', {
+              matchId: online.matchId,
+              sdp: offer.sdp,
+              type: offer.type,
+            });
+          } else {
+            pc.ondatachannel = (ev) => setupRtcDataChannel(ev.channel);
+          }
+        } catch (err) {
+          console.warn('WebRTC 초기화 폴백:', err);
+        }
+      }
+
+      async function handleOnlineSignaling(room) {
+        if (!online.pc || !online.role) return;
+
+        // Guest: Host offer 수신 -> answer 응답
+        if (
+          online.role === 'p2' &&
+          room.offer &&
+          room.offer.sdp &&
+          room.offer.matchId === online.matchId &&
+          online.answerSentFor !== online.matchId
+        ) {
+          online.answerSentFor = online.matchId;
+          try {
+            await online.pc.setRemoteDescription({ type: room.offer.type || 'offer', sdp: room.offer.sdp });
+            const answer = await online.pc.createAnswer();
+            await online.pc.setLocalDescription(answer);
+            await fbRequest('room/answer', 'PUT', {
+              matchId: online.matchId,
+              sdp: answer.sdp,
+              type: answer.type,
+            });
+          } catch {}
+        }
+
+        // Host: Guest answer 수신
+        if (
+          online.role === 'p1' &&
+          room.answer &&
+          room.answer.sdp &&
+          room.answer.matchId === online.matchId &&
+          online.answerAppliedFor !== online.matchId
+        ) {
+          online.answerAppliedFor = online.matchId;
+          try {
+            await online.pc.setRemoteDescription({ type: room.answer.type || 'answer', sdp: room.answer.sdp });
+          } catch {}
+        }
+
+        // 상대 ICE 후보 적용
+        const peerIce = online.role === 'p1' ? room.p2Ice : room.p1Ice;
+        if (peerIce && typeof peerIce === 'object' && online.pc.remoteDescription) {
+          for (const [k, cand] of Object.entries(peerIce)) {
+            if (online.addedIceKeys.has(k) || !cand || !cand.candidate) continue;
+            online.addedIceKeys.add(k);
+            online.pc.addIceCandidate(cand).catch(() => {});
+          }
+        }
+      }
+
+      function handleOnlineRoomUpdate(room) {
+        if (mode !== 'online') return;
+        const r = room && typeof room === 'object' ? room : {};
+        const p1Ok = isSeatAlive(r.p1);
+        const p2Ok = isSeatAlive(r.p2);
+
+        // 내가 앉아 있었는데 자리가 사라진 경우 정리
+        if (online.role === 'p1' && (!r.p1 || r.p1.id !== online.clientId)) {
+          online.role = null;
+          stopHeartbeat();
+          closeRtc();
+        } else if (online.role === 'p2' && (!r.p2 || r.p2.id !== online.clientId)) {
+          online.role = null;
+          stopHeartbeat();
+          closeRtc();
+        }
+
+        // 좌석 캐릭터/닉네임 실시간 반영
+        if (p1Ok && r.p1.charId && ROSTER_MAP[r.p1.charId]) {
+          custom.p1Char = r.p1.charId;
+          custom.p1Name = r.p1.name || ROSTER_MAP[r.p1.charId].name;
+          custom.p1Img = '';
+        }
+        if (p2Ok && r.p2.charId && ROSTER_MAP[r.p2.charId]) {
+          custom.p2Char = r.p2.charId;
+          custom.p2Name = r.p2.name || ROSTER_MAP[r.p2.charId].name;
+          custom.p2Img = '';
+        }
+        if (p1Ok || p2Ok) {
+          updateSlotUI(false);
+          renderRosterUI();
+          if (state !== 'playing') {
+            applyCharStatsToPlayer(p1);
+            applyCharStatsToPlayer(p2);
+            draw();
+          }
+        }
+
+        // RTDB 릴레이 데이터 수신
+        if (online.transport === 'rtdb' && r.relay) {
+          if (online.role === 'p1' && r.relay.i && typeof r.relay.i.b === 'number') {
+            online.remoteInput = decodeInputBits(r.relay.i.b);
+          } else if (online.role === 'p2' && r.relay.s && r.relay.s.seq !== online.lastRelayStateSeq) {
+            online.lastRelayStateSeq = r.relay.s.seq;
+            applyGuestSnapshot(r.relay.s);
+          }
+        }
+
+        // 경기 도중 상대방 퇴장/타임아웃 감지
+        if (online.role && state === 'playing') {
+          const peerAlive = online.role === 'p1' ? p2Ok : p1Ok;
+          if (!peerAlive) {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = null;
+            state = 'idle';
+            closeRtc();
+            resetRound('p1', false);
+            updateScoreUI();
+            showIdleOverlay();
+            ovTitleEl.textContent = '상대방이 퇴장했습니다';
+            ovDescEl.textContent = '새로운 접속자가 참가하면 다시 경기가 시작됩니다!';
+            draw();
+          }
+        }
+
+        // 2명 모두 모였을 때 자동 핸드셰이크 및 시작!
+        if (online.role && p1Ok && p2Ok && state === 'idle') {
+          const mId = r.matchId || 'm_default';
+          if (online.matchId !== mId || (!online.pc && !online.transport)) {
+            beginOnlineHandshake(r);
+          }
+          handleOnlineSignaling(r);
+        } else if (online.role && online.pc && p1Ok && p2Ok) {
+          handleOnlineSignaling(r);
+        }
+
+        renderOnlineLobbyUI();
+      }
+
+      function packPlayerSnap(p) {
+        return {
+          x: Math.round(p.x * 10) / 10,
+          y: Math.round(p.y * 10) / 10,
+          vx: Math.round(p.vx),
+          vy: Math.round(p.vy),
+          r: p.r,
+          og: p.onGround ? 1 : 0,
+          dt: Math.round(p.diveTimer * 100) / 100,
+          dd: p.diveDir,
+          sa: Math.round(p.smashAnim * 100) / 100,
+          sx: Math.round(p.squashX * 100) / 100,
+          sy: Math.round(p.squashY * 100) / 100,
+          g: Math.round(p.gauge * 10) / 10,
+          at: Math.round(p.autoTimer * 10) / 10,
+          mt: Math.round(p.motoTimer * 10) / 10,
+          bt: Math.round(p.buddyTimer * 10) / 10,
+          am: Math.round(p.aimTimer * 100) / 100,
+          ddt: Math.round(p.deadTimer * 10) / 10,
+          ct: Math.round(p.charmTimer * 10) / 10,
+          st: Math.round(p.stunTimer * 10) / 10,
+          ot: p.onTear ? 1 : 0,
+          wr: Math.round(p.wheelRot * 10) / 10,
+        };
+      }
+
+      function buildHostSnapshot() {
+        const evs = pendingNetEvents;
+        pendingNetEvents = [];
+        return {
+          t: 'st',
+          seq: ++online.relaySeq,
+          s1: score1,
+          s2: score2,
+          st: state,
+          p1: packPlayerSnap(p1),
+          p2: packPlayerSnap(p2),
+          b: {
+            x: Math.round(ball.x * 10) / 10,
+            y: Math.round(ball.y * 10) / 10,
+            vx: Math.round(ball.vx),
+            vy: Math.round(ball.vy),
+            rot: Math.round(ball.rot * 100) / 100,
+            sm: ball.isSmashed ? 1 : 0,
+            sc: ball.smashColor,
+            sh: Math.round(ball.serveHold * 100) / 100,
+          },
+          nw: Math.round(netWobble * 10) / 10,
+          sk: Math.round(shake * 10) / 10,
+          bn: bannerTimer > 0 ? { tx: bannerText, sb: bannerSub, cl: bannerColor, tm: Math.round(bannerTimer * 100) / 100 } : null,
+          tp: tearPuddles.map((x) => ({ s: x.side, x: Math.round(x.x), w: Math.round(x.w), l: Math.round(x.life * 10) / 10 })),
+          bl: bullets.map((x) => ({ x: Math.round(x.x), y: Math.round(x.y), vx: Math.round(x.vx), vy: Math.round(x.vy) })),
+          cw: charmWaves.map((x) => ({ x: Math.round(x.x), y: Math.round(x.y) })),
+          lt: lightnings.map((x) => ({ x: Math.round(x.x), t: Math.round(x.t * 100) / 100, w: x.warnDur, s: x.strikeDur })),
+          vv: visionVeils.map((x) => ({ s: x.targetSide, l: Math.round(x.life * 10) / 10, m: x.maxLife, d: Math.round(x.seed) })),
+          co: cuteOrbs.slice(0, 14).map((x) => ({ x: Math.round(x.x), y: Math.round(x.y), l: Math.round(x.life * 10) / 10, m: x.maxLife, y2: x.sym, c: x.color, z: Math.round(x.size) })),
+          ev: evs,
+        };
+      }
+
+      function sendHostSnapshot(force = false) {
+        if (mode !== 'online' || online.role !== 'p1') return;
+        const now = performance.now();
+        if (online.transport === 'webrtc' && online.dc && online.dc.readyState === 'open') {
+          if (!force && now - online.lastStateSentAt < 30) return;
+          online.lastStateSentAt = now;
+          try {
+            online.dc.send(JSON.stringify(buildHostSnapshot()));
+          } catch {}
+        } else if (online.transport === 'rtdb') {
+          if (!force && now - online.lastStateSentAt < 95) return;
+          online.lastStateSentAt = now;
+          fbRequest('room/relay/s', 'PUT', buildHostSnapshot()).catch(() => {});
+        }
+      }
+
+      function sendGuestInput(inp) {
+        if (mode !== 'online' || online.role !== 'p2') return;
+        const bits = encodeInputBits(inp);
+        const now = performance.now();
+        const changed = bits !== online.lastSentInputBits;
+
+        if (online.transport === 'webrtc' && online.dc && online.dc.readyState === 'open') {
+          if (!changed && now - online.lastInputSentAt < 55) return;
+          online.lastSentInputBits = bits;
+          online.lastInputSentAt = now;
+          try {
+            online.dc.send(JSON.stringify({ t: 'in', b: bits }));
+          } catch {}
+        } else if (online.transport === 'rtdb') {
+          if (!changed && now - online.lastInputSentAt < 180) return;
+          if (changed && now - online.lastInputSentAt < 55) return;
+          online.lastSentInputBits = bits;
+          online.lastInputSentAt = now;
+          fbRequest('room/relay/i', 'PUT', { b: bits, ts: Date.now() }).catch(() => {});
+        }
+      }
+
+      function applyGuestSnapshot(snap) {
+        if (!snap) return;
+        if (state !== 'playing' && snap.st === 'playing') {
+          enterGuestPlayingState();
+        }
+        online.targetSnap = snap;
+
+        score1 = Number(snap.s1 || 0);
+        score2 = Number(snap.s2 || 0);
+        netWobble = Number(snap.nw || 0);
+        shake = Math.max(shake, Number(snap.sk || 0));
+
+        if (snap.bn) {
+          bannerText = snap.bn.tx || '';
+          bannerSub = snap.bn.sb || '';
+          bannerColor = snap.bn.cl || '#ffd1d9';
+          bannerTimer = Number(snap.bn.tm || 0);
+        } else {
+          bannerTimer = 0;
+        }
+
+        const copyMeta = (p, sp) => {
+          if (!sp) return;
+          p.vx = sp.vx; p.vy = sp.vy; p.r = sp.r || p.r;
+          p.onGround = Boolean(sp.og);
+          p.diveTimer = sp.dt || 0; p.diveDir = sp.dd || 1;
+          p.smashAnim = sp.sa || 0;
+          p.squashX = sp.sx || 1; p.squashY = sp.sy || 1;
+          p.gauge = sp.g || 0; p.autoTimer = sp.at || 0;
+          p.motoTimer = sp.mt || 0; p.buddyTimer = sp.bt || 0;
+          p.aimTimer = sp.am || 0; p.deadTimer = sp.ddt || 0;
+          p.charmTimer = sp.ct || 0; p.stunTimer = sp.st || 0;
+          p.onTear = Boolean(sp.ot); p.wheelRot = sp.wr || 0;
+        };
+        copyMeta(p1, snap.p1);
+        copyMeta(p2, snap.p2);
+
+        if (snap.b) {
+          ball.vx = snap.b.vx; ball.vy = snap.b.vy;
+          ball.rot = snap.b.rot;
+          ball.isSmashed = Boolean(snap.b.sm);
+          ball.smashColor = snap.b.sc || '#ff4d6d';
+          ball.serveHold = snap.b.sh || 0;
+          if (Math.hypot(snap.b.x - ball.x, snap.b.y - ball.y) > 130) {
+            ball.x = snap.b.x;
+            ball.y = snap.b.y;
+          }
+        }
+
+        tearPuddles = (snap.tp || []).map((x) => ({ side: x.s, x: x.x, w: x.w, life: x.l, maxLife: 13 }));
+        bullets = (snap.bl || []).map((x) => ({ x: x.x, y: x.y, vx: x.vx, vy: x.vy }));
+        charmWaves = (snap.cw || []).map((x) => ({ x: x.x, y: x.y }));
+        lightnings = (snap.lt || []).map((x) => ({ x: x.x, t: x.t, warnDur: x.w, strikeDur: x.s }));
+        visionVeils = (snap.vv || []).map((x) => ({ targetSide: x.s, life: x.l, maxLife: x.m, seed: x.d }));
+        cuteOrbs = (snap.co || []).map((x) => ({ x: x.x, y: x.y, life: x.l, maxLife: x.m, sym: x.y2, color: x.c, size: x.z }));
+
+        if (Array.isArray(snap.ev)) {
+          for (const ev of snap.ev) {
+            if (ev.t === 'sfx') playSfxByName(ev.s);
+            else if (ev.t === 'call') spawnCallout(ev.x, ev.y, ev.tx, ev.c);
+            else if (ev.t === 'ring') spawnRing(ev.x, ev.y, ev.c, ev.r || 46);
+            else if (ev.t === 'pt') spawnParticles(ev.x, ev.y, ev.c, ev.n || 10, 45, 190, 40);
+          }
+        }
+
+        updateScoreUI();
+
+        if (snap.st === 'gameover' && state === 'playing') {
+          finishMatch(score1 > score2);
+        }
+      }
+
+      function enterGuestPlayingState() {
+        ensureAudio();
+        if (rafId) cancelAnimationFrame(rafId);
+        state = 'playing';
+        score1 = 0;
+        score2 = 0;
+        elapsed = 0;
+        particles = [];
+        rings = [];
+        callouts = [];
+        ballTrails = [];
+        resetRound('p1', false);
+        updateScoreUI();
+        overlayEl.classList.add('hidden');
+        renderOnlineLobbyUI();
+        renderRosterUI();
+        lastTs = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function updateGuest(dt) {
+        elapsed += dt;
+        if (shake > 0) shake = Math.max(0, shake - dt * 28);
+        if (bannerTimer > 0) bannerTimer = Math.max(0, bannerTimer - dt);
+
+        const myIn = readHumanInput('p2');
+        sendGuestInput(myIn);
+
+        const snap = online.targetSnap;
+        if (snap) {
+          const k = Math.min(1, dt * (online.transport === 'webrtc' ? 24 : 14));
+          if (snap.p1) {
+            p1.x += (snap.p1.x - p1.x) * k;
+            p1.y += (snap.p1.y - p1.y) * k;
+          }
+          if (snap.p2) {
+            p2.x += (snap.p2.x - p2.x) * k;
+            p2.y += (snap.p2.y - p2.y) * k;
+          }
+          if (snap.b) {
+            ball.x += (snap.b.x - ball.x) * k;
+            ball.y += (snap.b.y - ball.y) * k;
+          }
+        }
+
+        particles = particles.filter((pt) => {
+          pt.vy += pt.gravity * dt;
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          if (pt.y > GROUND_Y) { pt.y = GROUND_Y; pt.vy *= -0.35; }
+          pt.life -= dt;
+          return pt.life > 0;
+        });
+        rings = rings.filter((rg) => {
+          rg.life -= dt;
+          rg.r = rg.maxR * (1 - rg.life / rg.maxLife);
+          return rg.life > 0;
+        });
+        callouts = callouts.filter((co) => {
+          co.y -= 28 * dt;
+          co.life -= dt;
+          return co.life > 0;
+        });
+        ballTrails = ballTrails.filter((tr) => {
+          tr.life -= dt;
+          return tr.life > 0;
+        });
+        if (ball.isSmashed) {
+          ballTrails.push({ x: ball.x, y: ball.y, color: ball.smashColor, life: 0.22, maxLife: 0.22 });
+        }
+        updateGaugeUI();
+      }
+
+      // ================= 플레이어 & 물리 로직 =================
+      function applyCharStatsToPlayer(p, resetSkill = false) {
         const ch = getChar(p.side);
+        const changed = p.charId !== ch.id;
         p.charId = ch.id;
         p.r = Math.round(BASE_P_R * ch.radiusScale * 10) / 10;
         p.speedMul = ch.speedMul;
@@ -5651,11 +6462,29 @@
         p.gravityMul = ch.gravityMul;
         p.gaugeMax = ch.gaugeMax || 0;
         if (p.onGround) p.y = GROUND_Y - p.r;
+        if (changed || resetSkill) {
+          p.gauge = 0;
+          p.autoTimer = ch.skillType === 'auto' ? (ch.autoInit || ch.autoInterval) : 0;
+          p.motoTimer = 0;
+          p.buddyTimer = 0;
+          p.aimTimer = 0;
+          p.hitCd = 0;
+          p.buddyHitCd = 0;
+        } else {
+          p.autoTimer = ch.skillType === 'auto' ? clamp(p.autoTimer, 0, ch.autoInterval || 10) : 0;
+          p.gauge = ch.skillType === 'gauge' ? clamp(p.gauge, 0, ch.gaugeMax || 0) : 0;
+        }
       }
 
       function createPlayer(side, preserveGauge = 0, preserveAuto = null) {
         const ch = getChar(side);
         const r = Math.round(BASE_P_R * ch.radiusScale * 10) / 10;
+        const safeGauge = ch.skillType === 'gauge' ? clamp(preserveGauge, 0, ch.gaugeMax || 0) : 0;
+        const safeAuto = ch.skillType === 'auto'
+          ? (preserveAuto !== null && preserveAuto > 0
+              ? clamp(preserveAuto, 1.5, ch.autoInterval)
+              : (ch.autoInit || ch.autoInterval))
+          : 0;
         return {
           side,
           charId: ch.id,
@@ -5680,10 +6509,9 @@
           prevAction: false,
           prevJump: false,
           prevSkill: false,
-          // 스킬 게이지 & 상태이상
-          gauge: Math.min(ch.gaugeMax || 0, preserveGauge),
+          gauge: safeGauge,
           gaugeMax: ch.gaugeMax || 0,
-          autoTimer: preserveAuto !== null ? preserveAuto : (ch.autoInit || ch.autoInterval || 99),
+          autoTimer: safeAuto,
           motoTimer: 0,
           buddyTimer: 0,
           aimTimer: 0,
@@ -5717,7 +6545,6 @@
       let rings = [];
       let callouts = [];
 
-      // 입력 상태
       const keys = new Set();
       const touchState = { left: false, right: false, jump: false, smash: false, skill: false };
       const touchPointers = new Map();
@@ -5742,9 +6569,7 @@
         const offset = p.r * 1.92;
         const preferDir = p.side === 'p1' ? 1 : -1;
         let bx = p.x + preferDir * offset;
-        if (bx > maxX || bx < minX) {
-          bx = p.x - preferDir * offset;
-        }
+        if (bx > maxX || bx < minX) bx = p.x - preferDir * offset;
         bx = clamp(bx, minX, maxX);
         const bob = Math.sin(elapsed * 9) * (p.onGround ? 2.5 : 0);
         return { x: bx, y: p.y + bob };
@@ -5771,10 +6596,14 @@
 
       function spawnRing(x, y, color, maxR = 46) {
         rings.push({ x, y, r: 8, maxR, life: 0.28, maxLife: 0.28, color });
+        emitNetEvent({ t: 'ring', x: Math.round(x), y: Math.round(y), c: color, r: maxR });
       }
 
       function spawnCallout(x, y, text, color) {
-        callouts.push({ x: clamp(x, 48, W - 48), y: clamp(y, 26, GROUND_Y - 12), text, color, life: 0.85, maxLife: 0.85 });
+        const cx = clamp(x, 48, W - 48);
+        const cy = clamp(y, 26, GROUND_Y - 12);
+        callouts.push({ x: cx, y: cy, text, color, life: 0.85, maxLife: 0.85 });
+        emitNetEvent({ t: 'call', x: Math.round(cx), y: Math.round(cy), tx: text, c: color });
       }
 
       function updateGaugeUI() {
@@ -5787,18 +6616,20 @@
             fillEl.style.width = `${active ? 100 : pct.toFixed(0)}%`;
             fillEl.classList.toggle('ready', ready || active);
             textEl.classList.toggle('ready', ready || active);
+            const isMySide = mode === 'online' ? p.side === online.role : p.side === 'p1';
             if (p.motoTimer > 0) textEl.textContent = `🏍️ ${p.motoTimer.toFixed(1)}s`;
             else if (p.buddyTimer > 0) textEl.textContent = `💚 ${p.buddyTimer.toFixed(1)}s`;
             else if (p.aimTimer > 0) textEl.textContent = '조준중!';
-            else if (ready) textEl.textContent = p.side === 'p1' ? 'READY[E]' : 'READY!';
+            else if (ready) textEl.textContent = isMySide ? 'READY[E]' : 'READY!';
             else textEl.textContent = `${Math.floor(pct)}%`;
           } else if (ch.skillType === 'auto') {
             const interval = ch.autoInterval || 10;
-            const pct = clamp(((interval - p.autoTimer) / interval) * 100, 0, 100);
+            const remain = clamp(p.autoTimer, 0, interval);
+            const pct = clamp(((interval - remain) / interval) * 100, 0, 100);
             fillEl.style.width = `${pct.toFixed(0)}%`;
             fillEl.classList.remove('ready');
             textEl.classList.remove('ready');
-            textEl.textContent = `AUTO ${Math.max(0, Math.ceil(p.autoTimer))}s`;
+            textEl.textContent = `AUTO ${Math.max(0, Math.ceil(remain))}s`;
           } else {
             fillEl.style.width = '100%';
             fillEl.classList.remove('ready');
@@ -5811,11 +6642,12 @@
         syncOne(p2, gaugeFill2El, gaugeText2El);
 
         if (touchSkillBtn) {
-          const ch1 = getChar('p1');
-          const canCast = ch1.skillType === 'gauge' && p1.gauge >= (ch1.gaugeMax || 999) && state === 'playing' && p1.deadTimer <= 0 && p1.stunTimer <= 0;
-          touchSkillBtn.disabled = ch1.skillType !== 'gauge';
+          const myP = mode === 'online' && online.role === 'p2' ? p2 : p1;
+          const myCh = getChar(myP.side);
+          const canCast = myCh.skillType === 'gauge' && myP.gauge >= (myCh.gaugeMax || 999) && state === 'playing' && myP.deadTimer <= 0 && myP.stunTimer <= 0;
+          touchSkillBtn.disabled = myCh.skillType !== 'gauge';
           touchSkillBtn.classList.toggle('ready', canCast);
-          touchSkillBtn.textContent = ch1.skillType === 'gauge' ? (canCast ? '스킬!' : '스킬') : '자동';
+          touchSkillBtn.textContent = myCh.skillType === 'gauge' ? (canCast ? '스킬!' : '스킬') : '자동';
         }
       }
 
@@ -5829,6 +6661,7 @@
 
       function updateModeUI() {
         modeAiBtn.classList.toggle('active', mode === 'ai');
+        modeOnlineBtn.classList.toggle('active', mode === 'online');
         mode2pBtn.classList.toggle('active', mode === '2p');
         diffWrap.classList.toggle('hidden', mode !== 'ai');
         diffBtns.forEach((btn) => {
@@ -5836,18 +6669,23 @@
         });
         if (mode === 'ai') {
           keyHintEl.textContent = '1P: WASD / 방향키 + Space·F·G·Z·Enter(스매시/다이빙) + E·Q·Shift(스킬)';
+        } else if (mode === 'online') {
+          keyHintEl.textContent = '온라인 1:1 (1P·2P 공통): WASD / 방향키 + Space·Enter(스매시/다이빙) + E·Q·Shift(스킬)';
         } else {
           keyHintEl.textContent = 'P1: WASD + Space/F/G/Z + E(스킬)  |  P2: 방향키 + Enter / / / RShift + .(스킬)';
         }
+        renderOnlineLobbyUI();
         renderRosterUI();
       }
 
       function resetRound(server, keepProgress = false) {
         serveSide = server;
-        const g1 = keepProgress ? p1.gauge : 0;
-        const g2 = keepProgress ? p2.gauge : 0;
-        const a1 = keepProgress ? Math.max(2.0, p1.autoTimer) : null;
-        const a2 = keepProgress ? Math.max(2.0, p2.autoTimer) : null;
+        const ch1 = getChar('p1');
+        const ch2 = getChar('p2');
+        const g1 = keepProgress && ch1.skillType === 'gauge' ? p1.gauge : 0;
+        const g2 = keepProgress && ch2.skillType === 'gauge' ? p2.gauge : 0;
+        const a1 = keepProgress && ch1.skillType === 'auto' ? clamp(p1.autoTimer, 2.0, ch1.autoInterval) : null;
+        const a2 = keepProgress && ch2.skillType === 'auto' ? clamp(p2.autoTimer, 2.0, ch2.autoInterval) : null;
 
         p1 = createPlayer('p1', g1, a1);
         p2 = createPlayer('p2', g2, a2);
@@ -5876,7 +6714,23 @@
       }
 
       function showIdleOverlay() {
-        ovBadgeEl.textContent = mode === 'ai' ? '1P vs AI · 8 CHARS' : '2P VERSUS · 8 CHARS';
+        if (mode === 'online') {
+          ovBadgeEl.textContent = 'ONLINE 1:1 OPEN MATCH';
+          ovScoreEl.style.display = 'none';
+          if (online.role) {
+            ovTitleEl.textContent = '상대방 기다리는 중... (1/2)';
+            ovDescEl.innerHTML = '다른 접속자가 <strong>참가하기</strong>를 누르면<br />자동으로 1:1 배구 경기가 시작됩니다!';
+            startBtn.textContent = '나가기';
+          } else {
+            ovTitleEl.textContent = '온라인 1:1 선착순 매칭';
+            ovDescEl.innerHTML = '웹에 접속한 아무나 선착순 2명이 참가하면 자동 시작!<br />위에서 캐릭터를 고르고 참가하기를 눌러주세요.';
+            startBtn.textContent = '🙋 참가하기';
+          }
+          overlayEl.classList.remove('hidden');
+          return;
+        }
+
+        ovBadgeEl.textContent = mode === 'ai' ? '1P vs AI · 8 CHARS' : 'LOCAL 2P · 8 CHARS';
         ovTitleEl.textContent = '답장 쟁탈 1:1 배구';
         ovScoreEl.style.display = 'none';
         ovDescEl.innerHTML =
@@ -5901,19 +6755,27 @@
         particles = [];
         rings = [];
         callouts = [];
+        pendingNetEvents = [];
         bannerText = 'MATCH START!';
         bannerSub = `${custom.p1Name || getChar('p1').name} vs ${custom.p2Name || getChar('p2').name}`;
         bannerColor = '#a5b4fc';
         bannerTimer = 1.1;
         resetRound('p1', false);
         updateScoreUI();
+        renderOnlineLobbyUI();
+        renderRosterUI();
         overlayEl.classList.add('hidden');
         playTone(440, 660, 0.14, 'triangle', 0.065);
+        if (mode === 'online' && online.role === 'p1') sendHostSnapshot(true);
         lastTs = performance.now();
         rafId = requestAnimationFrame(loop);
       }
 
       function resetToIdle() {
+        if (mode === 'online' && online.role) {
+          leaveOnlineRoom(false);
+          return;
+        }
         if (rafId) cancelAnimationFrame(rafId);
         rafId = null;
         state = 'idle';
@@ -5925,22 +6787,29 @@
         callouts = [];
         resetRound('p1', false);
         updateScoreUI();
+        renderRosterUI();
         showIdleOverlay();
         draw();
       }
 
       function finishMatch(p1Won) {
         state = 'gameover';
+        if (mode === 'online' && online.role === 'p1') {
+          sendHostSnapshot(true);
+        }
         if (rafId) cancelAnimationFrame(rafId);
         rafId = null;
         updateScoreUI();
+        renderOnlineLobbyUI();
+        renderRosterUI();
 
         const p1Label = custom.p1Name || getChar('p1').name;
         const p2Label = custom.p2Name || getChar('p2').name;
         const winnerName = p1Won ? p1Label : p2Label;
+        const didIWin = mode === 'online' && online.role === 'p2' ? !p1Won : p1Won;
 
-        ovBadgeEl.textContent = mode === 'ai' ? (p1Won ? 'VICTORY' : 'DEFEAT') : `${winnerName} WIN`;
-        ovTitleEl.textContent = p1Won ? '드디어 답장을 받아냈다!' : '오늘도 읽씹 엔딩…';
+        ovBadgeEl.textContent = mode === '2p' ? `${winnerName} WIN` : (didIWin ? 'VICTORY' : 'DEFEAT');
+        ovTitleEl.textContent = didIWin ? '드디어 답장을 받아냈다!' : '오늘도 읽씹 엔딩…';
         ovScoreEl.style.display = 'block';
         ovScoreEl.textContent = `${score1} : ${score2}`;
         ovDescEl.textContent =
@@ -5949,7 +6818,7 @@
                 ? `${p2Label} 상대로 짜릿한 승리를 거뒀습니다!`
                 : `${p2Label}의 철벽 수비에 막혔습니다. 다시 도전해 볼까요?`)
             : `${winnerName} 승리! (${p1Label} ${score1} - ${score2} ${p2Label})`;
-        startBtn.textContent = '다시 한 판';
+        startBtn.textContent = mode === 'online' ? '로비로 돌아가기' : '다시 한 판';
         overlayEl.classList.remove('hidden');
 
         spawnParticles(p1Won ? p1.x : p2.x, (p1Won ? p1.y : p2.y) - 20, p1Won ? '#fde68a' : '#ff6b81', 36, 60, 260, 90);
@@ -5963,7 +6832,6 @@
         const maxX = targetSide === 'p1' ? NET_X - 46 : W - 46;
         const existing = tearPuddles.filter((tp) => tp.side === targetSide);
 
-        // 기존 장판이 있으면 살짝 키우거나 최대 3개까지 추가
         if (existing.length < 3) {
           const opp = targetSide === 'p1' ? p1 : p2;
           const px = clamp(opp.x + (Math.random() - 0.5) * 110, minX, maxX);
@@ -6072,26 +6940,26 @@
         }
       }
 
-      // 1P / 2P 입력 읽기
+      // 1P / 2P 입력 읽기 (온라인 2P는 각자 기기에서 편한 1P 공통 조작키 사용!)
       function readHumanInput(side) {
-        if (side === 'p1') {
-          const allowArrows = mode === 'ai';
-          const left = keys.has('KeyA') || (allowArrows && keys.has('ArrowLeft')) || touchState.left;
-          const right = keys.has('KeyD') || (allowArrows && keys.has('ArrowRight')) || touchState.right;
-          const up = keys.has('KeyW') || (allowArrows && keys.has('ArrowUp')) || touchState.jump;
-          const down = keys.has('KeyS') || (allowArrows && keys.has('ArrowDown'));
+        const useUnifiedKeys = mode === 'ai' || mode === 'online';
+        if (side === 'p1' || useUnifiedKeys) {
+          const left = keys.has('KeyA') || (useUnifiedKeys && keys.has('ArrowLeft')) || touchState.left;
+          const right = keys.has('KeyD') || (useUnifiedKeys && keys.has('ArrowRight')) || touchState.right;
+          const up = keys.has('KeyW') || (useUnifiedKeys && keys.has('ArrowUp')) || touchState.jump;
+          const down = keys.has('KeyS') || (useUnifiedKeys && keys.has('ArrowDown'));
           const action =
             keys.has('Space') ||
             keys.has('KeyF') ||
             keys.has('KeyG') ||
             keys.has('KeyZ') ||
-            (allowArrows && keys.has('Enter')) ||
+            (useUnifiedKeys && keys.has('Enter')) ||
             touchState.smash;
           const skill =
             keys.has('KeyE') ||
             keys.has('KeyQ') ||
             keys.has('ShiftLeft') ||
-            (allowArrows && keys.has('ShiftRight')) ||
+            (useUnifiedKeys && keys.has('ShiftRight')) ||
             touchState.skill;
           return { left, right, up, down, action, skill };
         }
@@ -6104,7 +6972,7 @@
         return { left, right, up, down, action, skill };
       }
 
-      // AI 착지 지점 예측 (벽 반사 포함)
+      // AI 착지 지점 예측
       function predictBallLandingX(targetY, maxTime = 1.6) {
         let bx = ball.x;
         let by = ball.y;
@@ -6116,30 +6984,16 @@
           bvy += BALL_GRAVITY * step;
           bx += bvx * step;
           by += bvy * step;
-          if (bx < BALL_R) {
-            bx = BALL_R;
-            bvx = Math.abs(bvx) * 0.86;
-          } else if (bx > W - BALL_R) {
-            bx = W - BALL_R;
-            bvx = -Math.abs(bvx) * 0.86;
-          }
-          if (by < BALL_R) {
-            by = BALL_R;
-            bvy = Math.abs(bvy) * 0.85;
-          }
-          if (bvy > 0 && by >= targetY) {
-            return { x: bx, time: t };
-          }
+          if (bx < BALL_R) { bx = BALL_R; bvx = Math.abs(bvx) * 0.86; }
+          else if (bx > W - BALL_R) { bx = W - BALL_R; bvx = -Math.abs(bvx) * 0.86; }
+          if (by < BALL_R) { by = BALL_R; bvy = Math.abs(bvy) * 0.85; }
+          if (bvy > 0 && by >= targetY) return { x: bx, time: t };
           t += step;
         }
         return { x: bx, time: t };
       }
 
-      const aiState = {
-        decisionTimer: 0,
-        aimOffset: 0,
-        wantSmashStyle: 'down',
-      };
+      const aiState = { decisionTimer: 0, aimOffset: 0, wantSmashStyle: 'down' };
 
       function readAiInput(dt) {
         const cfg =
@@ -6169,7 +7023,6 @@
           }
         }
 
-        // 찌릿쟝 낙뢰 예고 시 살짝 회피 시도 (난이도 보통/철벽)
         if (difficulty !== 'easy') {
           for (const lt of lightnings) {
             if (lt.targetSide === 'p2' && lt.t < lt.warnDur && Math.abs(targetX - lt.x) < p2.r + 22) {
@@ -6178,7 +7031,7 @@
           }
         }
 
-        let dx = targetX - p2.x;
+        const dx = targetX - p2.x;
         const deadzone = difficulty === 'hard' ? 6 : 12;
         let left = dx < -deadzone;
         let right = dx > deadzone;
@@ -6187,7 +7040,6 @@
         let action = false;
         let skill = false;
 
-        // AI 게이지 스킬 자동 발동
         const ch2 = getChar('p2');
         if (ch2.skillType === 'gauge' && p2.gauge >= ch2.gaugeMax && ball.serveHold <= 0 && pointPauseTimer <= 0) {
           if (ch2.id === 'beldoran' && p1.deadTimer <= 0) skill = true;
@@ -6197,14 +7049,10 @@
         const distToBall = Math.hypot(ball.x - p2.x, ball.y - p2.y);
 
         if (
-          p2.onGround &&
-          p2.diveTimer <= 0 &&
-          ball.x > NET_X - 10 &&
-          Math.abs(ball.x - p2.x) < 62 &&
-          ball.y < GROUND_Y - 75 &&
-          ball.y > 75 &&
-          (ball.vy > -180 || ball.y < 220) &&
-          pred.time < 0.42
+          p2.onGround && p2.diveTimer <= 0 &&
+          ball.x > NET_X - 10 && Math.abs(ball.x - p2.x) < 62 &&
+          ball.y < GROUND_Y - 75 && ball.y > 75 &&
+          (ball.vy > -180 || ball.y < 220) && pred.time < 0.42
         ) {
           if (Math.random() < cfg.jumpChance) up = true;
         }
@@ -6213,29 +7061,19 @@
           if (Math.random() < cfg.smashChance) {
             action = true;
             if (aiState.wantSmashStyle === 'down' && p2.y < NET_TOP_Y + 38) {
-              down = true;
-              left = true;
-              right = false;
+              down = true; left = true; right = false;
             } else if (aiState.wantSmashStyle === 'lob') {
-              right = true;
-              left = false;
-              up = true;
+              right = true; left = false; up = true;
             } else {
-              left = true;
-              right = false;
+              left = true; right = false;
             }
           }
         }
 
         if (
-          p2.onGround &&
-          p2.diveCd <= 0 &&
-          ball.x > NET_X + 18 &&
-          ball.vy > 130 &&
-          ball.y > 225 &&
-          Math.abs(pred.x - p2.x) > 58 &&
-          Math.abs(pred.x - p2.x) < 165 &&
-          pred.time < 0.34
+          p2.onGround && p2.diveCd <= 0 &&
+          ball.x > NET_X + 18 && ball.vy > 130 && ball.y > 225 &&
+          Math.abs(pred.x - p2.x) > 58 && Math.abs(pred.x - p2.x) < 165 && pred.time < 0.34
         ) {
           if (Math.random() < cfg.diveChance) {
             left = pred.x < p2.x;
@@ -6263,7 +7101,6 @@
         if (p.stunTimer > 0) p.stunTimer = Math.max(0, p.stunTimer - dt);
         if (p.deadTimer > 0) p.deadTimer = Math.max(0, p.deadTimer - dt);
 
-        // 게이지 자동 충전 & 자동 주기 스킬
         if (ball.serveHold <= 0 && pointPauseTimer <= 0 && p.deadTimer <= 0) {
           if (ch.skillType === 'gauge' && p.motoTimer <= 0 && p.buddyTimer <= 0 && p.aimTimer <= 0) {
             p.gauge = Math.min(ch.gaugeMax, p.gauge + dt);
@@ -6276,7 +7113,6 @@
           }
         }
 
-        // 벨도란 조준 후 발사
         if (p.aimTimer > 0) {
           p.aimTimer = Math.max(0, p.aimTimer - dt);
           if (p.aimTimer === 0) {
@@ -6300,21 +7136,14 @@
           }
         }
 
-        // 스쿼시/스트레치 복원
         p.squashX += (1 - p.squashX) * Math.min(1, dt * 14);
         p.squashY += (1 - p.squashY) * Math.min(1, dt * 14);
 
-        // 매혹 상태: 좌우 조작 반전
         let input = rawInput;
         if (p.charmTimer > 0) {
-          input = {
-            ...rawInput,
-            left: rawInput.right,
-            right: rawInput.left,
-          };
+          input = { ...rawInput, left: rawInput.right, right: rawInput.left };
         }
 
-        // 눈물장판 위 판정 (지상)
         p.onTear = false;
         if (p.onGround) {
           for (const tp of tearPuddles) {
@@ -6325,7 +7154,6 @@
           }
         }
 
-        // KO(사망) 또는 감전(스턴) 상태: 행동 불가, 중력만 적용
         if (p.deadTimer > 0 || p.stunTimer > 0) {
           p.vx *= Math.pow(0.06, dt);
           p.vy += P_GRAVITY * p.gravityMul * dt;
@@ -6384,7 +7212,6 @@
             if (input.right) move += 1;
             const targetVx = move * effSpeed;
 
-            // 눈물장판 위에서는 과속 + 미끄러운 관성
             if (p.onTear) {
               p.vx += (targetVx - p.vx) * Math.min(1, dt * 4.4);
               if (Math.abs(p.vx) > 60 && Math.random() < 0.32) {
@@ -6410,7 +7237,6 @@
           }
         }
 
-        // 오토바이 배기 연기 & 바퀴 회전
         if (p.motoTimer > 0) {
           p.wheelRot += p.vx * dt * 0.12;
           if (Math.random() < 0.35) {
@@ -6419,18 +7245,12 @@
           }
         }
 
-        // 중력 및 위치 갱신
         p.vy += P_GRAVITY * p.gravityMul * dt;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
 
-        if (p.x < minX) {
-          p.x = minX;
-          if (p.vx < 0) p.vx = 0;
-        } else if (p.x > maxX) {
-          p.x = maxX;
-          if (p.vx > 0) p.vx = 0;
-        }
+        if (p.x < minX) { p.x = minX; if (p.vx < 0) p.vx = 0; }
+        else if (p.x > maxX) { p.x = maxX; if (p.vx > 0) p.vx = 0; }
 
         if (p.y >= GROUND_Y - p.r) {
           if (!p.onGround && p.vy > 180) {
@@ -6456,15 +7276,8 @@
         let color = '#ff4d6d';
 
         if (forward < 0) {
-          if (vertical > 0) {
-            ball.vx = sideSign * 265;
-            ball.vy = -445;
-            label = 'DROP LOB!';
-          } else {
-            ball.vx = sideSign * 340;
-            ball.vy = -575;
-            label = 'BACK LOB!';
-          }
+          if (vertical > 0) { ball.vx = sideSign * 265; ball.vy = -445; label = 'DROP LOB!'; }
+          else { ball.vx = sideSign * 340; ball.vy = -575; label = 'BACK LOB!'; }
           color = '#fde68a';
         } else if (vertical > 0) {
           ball.vx = sideSign * (forward > 0 ? 645 : 550);
@@ -6503,13 +7316,13 @@
         const iy = (p.y + ball.y) / 2;
         spawnParticles(ix, iy, color, 18, 90, 300, 40);
         spawnParticles(ix, iy, '#ffffff', 8, 60, 210, 20);
+        emitNetEvent({ t: 'pt', x: Math.round(ix), y: Math.round(iy), c: color, n: 14 });
         spawnRing(ix, iy, color, 54);
         spawnCallout(ix, iy - 22, label, color);
         sfxSmash();
       }
 
       function resolvePlayerBallCollision(p, input) {
-        // 로루의 초록친구(2인 폭 리시브) 충돌 체크
         if (p.buddyTimer > 0 && p.buddyHitCd <= 0 && p.deadTimer <= 0) {
           const bp = getBuddyPos(p);
           const bdx = ball.x - bp.x;
@@ -6609,7 +7422,6 @@
           ball.y += ball.vy * subDt;
           ball.rot += ball.vrot * subDt;
 
-          // 민미 패시브: 공을 쳐서 네트 너머 상대 코트로 넘길 때마다 눈물장판 추가
           if (ball.lastHitSide && !ball.puddleTriggered) {
             const hitter = ball.lastHitSide === 'p1' ? p1 : p2;
             if (hitter.charId === 'minmi') {
@@ -6623,7 +7435,6 @@
             }
           }
 
-          // 좌/우 벽 반사
           if (ball.x < BALL_R) {
             ball.x = BALL_R;
             ball.vx = Math.abs(ball.vx) * 0.86;
@@ -6638,14 +7449,12 @@
             sfxBounce();
           }
 
-          // 천장 반사
           if (ball.y < BALL_R) {
             ball.y = BALL_R;
             ball.vy = Math.abs(ball.vy) * 0.84;
             sfxBounce();
           }
 
-          // 네트 반사
           const closestY = clamp(ball.y, NET_TOP_Y, GROUND_Y);
           const ndx = ball.x - NET_X;
           const ndy = ball.y - closestY;
@@ -6678,7 +7487,6 @@
             sfxNet();
           }
 
-          // 바닥 착지 -> 득점
           if (ball.y + BALL_R >= GROUND_Y) {
             ball.y = GROUND_Y - BALL_R;
             ball.vy = -Math.abs(ball.vy) * 0.56;
@@ -6693,13 +7501,11 @@
       }
 
       function updateSkillHazards(dt) {
-        // 눈물장판 수명
         tearPuddles = tearPuddles.filter((tp) => {
           tp.life -= dt;
           return tp.life > 0;
         });
 
-        // 벨도란 총알 이동 & 즉사 판정
         const nextBullets = [];
         for (const bl of bullets) {
           bl.x += bl.vx * dt;
@@ -6716,6 +7522,7 @@
             hitstopTimer = 0.075;
             shake = 11;
             spawnParticles(target.x, target.y, '#ef4444', 24, 70, 260, 60);
+            emitNetEvent({ t: 'pt', x: Math.round(target.x), y: Math.round(target.y), c: '#ef4444', n: 18 });
             spawnRing(target.x, target.y, '#ef4444', 60);
             spawnCallout(target.x, target.y - target.r - 18, 'K.O. 💀', '#ef4444');
             playTone(150, 52, 0.28, 'sawtooth', 0.085);
@@ -6725,7 +7532,6 @@
         }
         bullets = nextBullets;
 
-        // 엡실롱 매혹 파동
         const nextWaves = [];
         for (const cw of charmWaves) {
           cw.x += cw.vx * dt;
@@ -6748,7 +7554,6 @@
         }
         charmWaves = nextWaves;
 
-        // 찌릿쟝 미니 낙뢰
         const nextLightnings = [];
         for (const lt of lightnings) {
           lt.t += dt;
@@ -6769,19 +7574,12 @@
               spawnCallout(target.x, target.y - target.r - 20, '감전! ⚡', '#fde047');
             }
           }
-          if (lt.t < lt.warnDur + lt.strikeDur) {
-            nextLightnings.push(lt);
-          }
+          if (lt.t < lt.warnDur + lt.strikeDur) nextLightnings.push(lt);
         }
         lightnings = nextLightnings;
 
-        // 파라독스 시야 방해
-        visionVeils = visionVeils.filter((vv) => {
-          vv.life -= dt;
-          return vv.life > 0;
-        });
+        visionVeils = visionVeils.filter((vv) => { vv.life -= dt; return vv.life > 0; });
 
-        // 우제쿤 귀여움 발사 (순수 이펙트, 무기능)
         cuteOrbs = cuteOrbs.filter((co) => {
           co.x += co.vx * dt;
           co.y += co.vy * dt;
@@ -6843,10 +7641,7 @@
           pt.vy += pt.gravity * dt;
           pt.x += pt.vx * dt;
           pt.y += pt.vy * dt;
-          if (pt.y > GROUND_Y) {
-            pt.y = GROUND_Y;
-            pt.vy *= -0.35;
-          }
+          if (pt.y > GROUND_Y) { pt.y = GROUND_Y; pt.vy *= -0.35; }
           pt.life -= dt;
           return pt.life > 0;
         });
@@ -6870,6 +7665,7 @@
 
         if (hitstopTimer > 0) {
           hitstopTimer = Math.max(0, hitstopTimer - dt);
+          if (mode === 'online' && online.role === 'p1') sendHostSnapshot();
           return;
         }
 
@@ -6888,11 +7684,14 @@
           if (pointPauseTimer <= 0) {
             resetRound(serveSide, true);
           }
+          if (mode === 'online' && online.role === 'p1') sendHostSnapshot();
           return;
         }
 
         const in1 = readHumanInput('p1');
-        const in2 = mode === 'ai' ? readAiInput(dt) : readHumanInput('p2');
+        const in2 = mode === 'ai'
+          ? readAiInput(dt)
+          : (mode === 'online' ? online.remoteInput : readHumanInput('p2'));
 
         updatePlayer(p1, in1, dt);
         updatePlayer(p2, in2, dt);
@@ -6904,13 +7703,11 @@
         updateGaugeUI();
 
         if (ball.isSmashed) {
-          ballTrails.push({
-            x: ball.x,
-            y: ball.y,
-            color: ball.smashColor,
-            life: 0.22,
-            maxLife: 0.22,
-          });
+          ballTrails.push({ x: ball.x, y: ball.y, color: ball.smashColor, life: 0.22, maxLife: 0.22 });
+        }
+
+        if (mode === 'online' && online.role === 'p1') {
+          sendHostSnapshot();
         }
       }
 
@@ -6932,7 +7729,6 @@
         ctx.translate(p.x, p.y + p.r * 0.52);
         ctx.scale(dir, 1);
 
-        // 헤드라이트 빛 원뿔
         const beam = ctx.createLinearGradient(24, -6, 85, 4);
         beam.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
         beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
@@ -6944,7 +7740,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // 뒷바퀴 & 앞바퀴 (단순 깔끔 디자인)
         for (const wx of [-22, 22]) {
           ctx.save();
           ctx.translate(wx, 10);
@@ -6969,7 +7764,6 @@
           ctx.restore();
         }
 
-        // 단순 레드·화이트 바디 프레임
         ctx.fillStyle = '#e11d48';
         ctx.strokeStyle = '#1f1622';
         ctx.lineWidth = 2.4;
@@ -6983,11 +7777,9 @@
         ctx.fill();
         ctx.stroke();
 
-        // 화이트 포인트 스트라이프
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(-10, -5, 24, 4);
 
-        // 핸들바 & 헤드라이트
         ctx.strokeStyle = '#e2e8f0';
         ctx.lineWidth = 3;
         ctx.lineCap = 'round';
@@ -7015,14 +7807,12 @@
           ctx.clip();
           ctx.drawImage(img, -r, -r, r * 2, r * 2);
           ctx.restore();
-
           ctx.strokeStyle = p.side === 'p1' ? '#818cf8' : '#ff6b81';
           ctx.lineWidth = 2.8;
           ctx.beginPath();
           ctx.arc(0, 0, r, 0, Math.PI * 2);
           ctx.stroke();
         } else {
-          // 투명 2D 치비 스프라이트: 귀/뿔/베레모/트윈테일이 자연스럽게 살도록 원형 클립 없이 렌더링
           const drawSize = r * 2.52;
           ctx.drawImage(img, -drawSize / 2, -drawSize * 0.56, drawSize, drawSize);
         }
@@ -7035,12 +7825,10 @@
         const customUpload = isCustomPhoto(p.side);
         const sprite = customUpload ? skinImages[p.side] : (rosterImgs[p.charId] || skinImages[p.side]);
 
-        // 로루의 초록친구 먼저 그리기 (같이 나란히!)
         if (p.buddyTimer > 0) {
           const bp = getBuddyPos(p);
           ctx.save();
           ctx.translate(bp.x, bp.y);
-          // 민트 합류 오라
           ctx.fillStyle = 'rgba(52, 211, 153, 0.16)';
           ctx.beginPath();
           ctx.arc(0, 0, p.r + 6, 0, Math.PI * 2);
@@ -7057,7 +7845,6 @@
           ctx.restore();
         }
 
-        // 초이카츠 오토바이 탑승 시 본체 아래에 오토바이 렌더
         if (p.motoTimer > 0 && p.deadTimer <= 0) {
           drawMotorcycle(p);
         }
@@ -7093,7 +7880,6 @@
           ctx.fill();
         }
 
-        // 즉사 KO 오버레이 (X 눈 + 어두운 틴트)
         if (p.deadTimer > 0) {
           ctx.fillStyle = 'rgba(15, 10, 18, 0.45)';
           ctx.beginPath();
@@ -7114,7 +7900,6 @@
 
         ctx.restore();
 
-        // KO 천사링
         if (p.deadTimer > 0) {
           ctx.save();
           ctx.strokeStyle = '#fde047';
@@ -7125,7 +7910,6 @@
           ctx.restore();
         }
 
-        // 감전(찌릿쟝) 전기 아크
         if (p.stunTimer > 0) {
           ctx.save();
           ctx.strokeStyle = '#fde047';
@@ -7141,7 +7925,6 @@
           ctx.restore();
         }
 
-        // 매혹(엡실롱) 회전 하트
         if (p.charmTimer > 0) {
           ctx.save();
           ctx.font = '700 13px Pretendard, sans-serif';
@@ -7154,7 +7937,6 @@
           ctx.restore();
         }
 
-        // 벨도란 조준 레이저
         if (p.aimTimer > 0) {
           const opp = getOpponent(p);
           ctx.save();
@@ -7174,13 +7956,13 @@
           ctx.restore();
         }
 
-        // 이름 태그
         const label = isP1 ? (custom.p1Name || ch.name) : (custom.p2Name || ch.name);
         ctx.save();
         ctx.font = '600 10px Pretendard, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = isP1 ? 'rgba(199, 210, 254, 0.9)' : 'rgba(254, 205, 211, 0.9)';
-        ctx.fillText(label, p.x, p.y + motoLift - p.r - 22);
+        const mineTag = mode === 'online' && online.role === p.side ? ' ★' : '';
+        ctx.fillText(label + mineTag, p.x, p.y + motoLift - p.r - 22);
         ctx.restore();
       }
 
@@ -7243,7 +8025,6 @@
       }
 
       function drawSkillEffects() {
-        // 1) 민미 눈물장판 (바닥)
         for (const tp of tearPuddles) {
           const alpha = clamp(tp.life / 2, 0.25, 0.88);
           ctx.save();
@@ -7264,7 +8045,6 @@
           ctx.restore();
         }
 
-        // 2) 벨도란 총알
         for (const bl of bullets) {
           ctx.save();
           const ang = Math.atan2(bl.vy, bl.vx);
@@ -7279,7 +8059,6 @@
           ctx.restore();
         }
 
-        // 3) 엡실롱 매혹 파동
         for (const cw of charmWaves) {
           ctx.save();
           ctx.fillStyle = 'rgba(236, 72, 153, 0.25)';
@@ -7294,7 +8073,6 @@
           ctx.restore();
         }
 
-        // 4) 찌릿쟝 미니 낙뢰 (예고선 -> 세로 긴 번개)
         for (const lt of lightnings) {
           ctx.save();
           if (lt.t < lt.warnDur) {
@@ -7316,7 +8094,6 @@
             ctx.ellipse(lt.x, GROUND_Y + 2, 14, 4.5, 0, 0, Math.PI * 2);
             ctx.stroke();
           } else {
-            // 세로로 긴 조그만한 번개
             ctx.strokeStyle = 'rgba(253, 224, 71, 0.35)';
             ctx.lineWidth = 14;
             ctx.lineCap = 'round';
@@ -7327,11 +8104,9 @@
               ctx.lineTo(lt.x + ox, y);
             }
             ctx.stroke();
-
             ctx.strokeStyle = '#fef08a';
             ctx.lineWidth = 4.5;
             ctx.stroke();
-
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 2;
             ctx.stroke();
@@ -7339,7 +8114,6 @@
           ctx.restore();
         }
 
-        // 5) 우제쿤 귀여움 발사 (무기능 반짝이)
         for (const co of cuteOrbs) {
           ctx.save();
           ctx.globalAlpha = clamp(co.life / co.maxLife, 0, 1);
@@ -7353,7 +8127,6 @@
       }
 
       function drawVisionVeils() {
-        // 파라독스 시야 방해 (플레이어/공 위에 반투명 글리치 구름·팝업 렌더)
         for (const vv of visionVeils) {
           const fade = Math.min(1, vv.life * 1.4, (vv.maxLife - vv.life) * 4 + 0.2);
           const x0 = vv.targetSide === 'p1' ? 0 : NET_X + 4;
@@ -7363,11 +8136,9 @@
           ctx.rect(x0, 0, vw, GROUND_Y - 14);
           ctx.clip();
 
-          // 다크 바이올렛 반투명 안개
           ctx.fillStyle = `rgba(18, 12, 34, ${(0.68 * fade).toFixed(2)})`;
           ctx.fillRect(x0, 24, vw, GROUND_Y - 56);
 
-          // 떠다니는 글리치 블록 & 스캔라인
           for (let i = 0; i < 6; i++) {
             const by = 48 + i * 44 + Math.sin(elapsed * 4 + i + vv.seed) * 10;
             const bx = x0 + 18 + ((i * 53 + Math.floor(elapsed * 45)) % Math.max(40, vw - 110));
@@ -7377,7 +8148,6 @@
             ctx.fillRect(bx, by, 76 + (i % 3) * 26, 14);
           }
 
-          // 가짜 방해 팝업 카드
           const px = x0 + vw * 0.5 + Math.sin(elapsed * 3.2 + vv.seed) * 28;
           const py = 148 + Math.cos(elapsed * 2.6 + vv.seed) * 22;
           ctx.fillStyle = `rgba(24, 24, 36, ${(0.88 * fade).toFixed(2)})`;
@@ -7404,7 +8174,6 @@
           ctx.translate((Math.random() - 0.5) * shake * 1.4, (Math.random() - 0.5) * shake * 1.4);
         }
 
-        // 밤하늘/다크 아레나 배경
         const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
         sky.addColorStop(0, '#131122');
         sky.addColorStop(0.55, '#191529');
@@ -7424,23 +8193,15 @@
         ctx.fillStyle = glowR;
         ctx.fillRect(0, 0, W, GROUND_Y);
 
-        // 미세 코트 그리드
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
         ctx.lineWidth = 1;
         for (let gx = 64; gx < W; gx += 64) {
-          ctx.beginPath();
-          ctx.moveTo(gx, 0);
-          ctx.lineTo(gx, GROUND_Y);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, GROUND_Y); ctx.stroke();
         }
         for (let gy = 64; gy < GROUND_Y; gy += 64) {
-          ctx.beginPath();
-          ctx.moveTo(0, gy);
-          ctx.lineTo(W, gy);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
         }
 
-        // 코트 바닥
         const floorGrad = ctx.createLinearGradient(0, GROUND_Y, 0, H);
         floorGrad.addColorStop(0, '#2a1d32');
         floorGrad.addColorStop(1, '#120f1a');
@@ -7449,41 +8210,27 @@
 
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
         ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, GROUND_Y);
-        ctx.lineTo(W, GROUND_Y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(W, GROUND_Y); ctx.stroke();
 
         ctx.fillStyle = 'rgba(129, 140, 248, 0.22)';
         ctx.fillRect(24, GROUND_Y + 2, NET_X - 42, 3);
         ctx.fillStyle = 'rgba(255, 107, 129, 0.22)';
         ctx.fillRect(NET_X + 18, GROUND_Y + 2, NET_X - 42, 3);
 
-        // 바닥 그림자
         drawShadow(p1.x, p1.y + p1.r, p1.r * 0.96);
         drawShadow(p2.x, p2.y + p2.r, p2.r * 0.96);
-        if (p1.buddyTimer > 0) {
-          const bp1 = getBuddyPos(p1);
-          drawShadow(bp1.x, bp1.y + p1.r, p1.r * 0.85);
-        }
-        if (p2.buddyTimer > 0) {
-          const bp2 = getBuddyPos(p2);
-          drawShadow(bp2.x, bp2.y + p2.r, p2.r * 0.85);
-        }
+        if (p1.buddyTimer > 0) { const bp1 = getBuddyPos(p1); drawShadow(bp1.x, bp1.y + p1.r, p1.r * 0.85); }
+        if (p2.buddyTimer > 0) { const bp2 = getBuddyPos(p2); drawShadow(bp2.x, bp2.y + p2.r, p2.r * 0.85); }
         drawShadow(ball.x, ball.y + BALL_R, BALL_R * 0.88);
 
-        // 눈물장판/총알/낙뢰/매혹/귀여움 이펙트
         drawSkillEffects();
 
-        // 네트 기둥 + 그물
         ctx.save();
         const wobbleX = clamp(netWobble, -6, 6);
         const netH = GROUND_Y - NET_TOP_Y;
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-        ctx.beginPath();
-        ctx.ellipse(NET_X, GROUND_Y + 5, 14, 5, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(NET_X, GROUND_Y + 5, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
 
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
         ctx.fillStyle = 'rgba(30, 32, 48, 0.92)';
@@ -7509,29 +8256,21 @@
         }
 
         ctx.fillStyle = '#ff6b81';
-        ctx.beginPath();
-        ctx.arc(NET_X + wobbleX * 0.6, NET_TOP_Y, NET_HALF, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(NET_X + wobbleX * 0.6, NET_TOP_Y, NET_HALF, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
 
-        // 충격파 링
         for (const rg of rings) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, rg.life / rg.maxLife);
           ctx.strokeStyle = rg.color;
           ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
           ctx.restore();
         }
 
-        // 플레이어 & 공
         drawPlayer(p1);
         drawPlayer(p2);
         drawBall();
-
-        // 파라독스 시야 방해 (최상단 오버레이)
         drawVisionVeils();
 
         if (state === 'playing' && ball.serveHold > 0 && pointPauseTimer <= 0) {
@@ -7543,18 +8282,14 @@
           ctx.restore();
         }
 
-        // 파티클
         for (const pt of particles) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
           ctx.fillStyle = pt.color;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
 
-        // 콜아웃 텍스트
         for (const co of callouts) {
           ctx.save();
           ctx.globalAlpha = Math.min(1, (co.life / co.maxLife) * 1.4);
@@ -7567,7 +8302,6 @@
           ctx.restore();
         }
 
-        // 득점 / 듀스 배너
         if (bannerTimer > 0 && bannerText) {
           ctx.save();
           const alpha = Math.min(1, bannerTimer * 2.2);
@@ -7577,10 +8311,8 @@
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.moveTo(0, 74);
-          ctx.lineTo(W, 74);
-          ctx.moveTo(0, bannerSub ? 130 : 116);
-          ctx.lineTo(W, bannerSub ? 130 : 116);
+          ctx.moveTo(0, 74); ctx.lineTo(W, 74);
+          ctx.moveTo(0, bannerSub ? 130 : 116); ctx.lineTo(W, bannerSub ? 130 : 116);
           ctx.stroke();
 
           ctx.fillStyle = bannerColor;
@@ -7604,14 +8336,18 @@
         if (state !== 'playing') return;
         const dt = Math.min(0.033, Math.max(0.001, (ts - lastTs) / 1000));
         lastTs = ts;
-        update(dt);
+        if (mode === 'online' && online.role === 'p2') {
+          updateGuest(dt);
+        } else {
+          update(dt);
+        }
         draw();
         if (state === 'playing') {
           rafId = requestAnimationFrame(loop);
         }
       }
 
-      // 키보드 이벤트 (playing 중 + 입력창 포커스 아닐 때만 preventDefault)
+      // 키보드 이벤트
       const PREVENT_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']);
       const GAME_KEYS = new Set([
         'KeyW', 'KeyA', 'KeyS', 'KeyD',
@@ -7623,12 +8359,8 @@
       window.addEventListener('keydown', (e) => {
         if (state !== 'playing') return;
         if (isEditableElement(e.target) || isEditableElement(document.activeElement)) return;
-        if (PREVENT_KEYS.has(e.code)) {
-          e.preventDefault();
-        }
-        if (GAME_KEYS.has(e.code)) {
-          keys.add(e.code);
-        }
+        if (PREVENT_KEYS.has(e.code)) e.preventDefault();
+        if (GAME_KEYS.has(e.code)) keys.add(e.code);
       });
 
       window.addEventListener('keyup', (e) => {
@@ -7644,6 +8376,10 @@
         touchState.smash = false;
         touchState.skill = false;
         touchBtns.forEach((b) => b.classList.remove('active'));
+      });
+
+      window.addEventListener('pagehide', () => {
+        if (online.role) leaveOnlineRoom(true);
       });
 
       // 모바일 하단 포인터 연속 입력
@@ -7691,27 +8427,47 @@
 
       // 로스터 대상 전환
       targetP1Btn.addEventListener('click', () => {
+        if (mode === 'online' || isRosterLocked()) return;
         rosterTarget = 'p1';
         renderRosterUI();
       });
       targetP2Btn.addEventListener('click', () => {
+        if (mode === 'online' || isRosterLocked()) return;
         rosterTarget = 'p2';
         renderRosterUI();
       });
 
-      // 모드 / 난이도 / SFX / 시작 / 리셋 버튼
-      modeAiBtn.addEventListener('click', () => {
-        if (mode === 'ai') return;
-        mode = 'ai';
+      // 모드 전환
+      async function switchMode(nextMode) {
+        if (mode === nextMode) return;
+        if (mode === 'online') {
+          await leaveOnlineRoom(false);
+          stopOnlineWatch();
+        }
+        mode = nextMode;
+        if (mode === 'online') {
+          myOnlineChar = custom.p1Char;
+          startOnlineWatch();
+        }
         updateModeUI();
-        resetToIdle();
-      });
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        state = 'idle';
+        score1 = 0;
+        score2 = 0;
+        resetRound('p1', false);
+        updateScoreUI();
+        showIdleOverlay();
+        draw();
+      }
 
-      mode2pBtn.addEventListener('click', () => {
-        if (mode === '2p') return;
-        mode = '2p';
-        updateModeUI();
-        resetToIdle();
+      modeAiBtn.addEventListener('click', () => switchMode('ai'));
+      modeOnlineBtn.addEventListener('click', () => switchMode('online'));
+      mode2pBtn.addEventListener('click', () => switchMode('2p'));
+
+      onlineJoinBtn.addEventListener('click', () => {
+        if (online.role) leaveOnlineRoom(false);
+        else joinOnlineRoom();
       });
 
       diffBtns.forEach((btn) => {
@@ -7729,87 +8485,25 @@
         if (sfxEnabled) playTone(520, 740, 0.08, 'triangle', 0.06);
       });
 
-      startBtn.addEventListener('click', startMatch);
-      resetMatchBtn.addEventListener('click', resetToIdle);
-
-      // 커스텀 이름 & 사진 이벤트
-      nameP1Input.addEventListener('input', () => {
-        custom.p1Name = nameP1Input.value.trim().slice(0, 10) || getChar('p1').name;
-        saveCustomState();
-        updateSlotUI(false);
-        if (state !== 'playing') draw();
-      });
-
-      nameP1Input.addEventListener('blur', () => {
-        nameP1Input.value = custom.p1Name || getChar('p1').name;
-      });
-
-      nameP2Input.addEventListener('input', () => {
-        custom.p2Name = nameP2Input.value.trim().slice(0, 10) || getChar('p2').name;
-        saveCustomState();
-        updateSlotUI(false);
-        if (state !== 'playing') draw();
-      });
-
-      nameP2Input.addEventListener('blur', () => {
-        nameP2Input.value = custom.p2Name || getChar('p2').name;
-      });
-
-      fileP1Input.addEventListener('change', () => handleSlotUpload('p1', fileP1Input));
-      fileP2Input.addEventListener('change', () => handleSlotUpload('p2', fileP2Input));
-      fileBallInput.addEventListener('change', () => handleSlotUpload('ball', fileBallInput));
-
-      resetP1Btn.addEventListener('click', () => {
-        custom.p1Img = '';
-        custom.p1Name = getChar('p1').name;
-        nameP1Input.value = custom.p1Name;
-        saveCustomState();
-        loadSkinImage('p1');
-        updateSlotUI(true);
-        customStatusEl.textContent = `P1을 기본 캐릭터(${custom.p1Name}) 스킨으로 되돌렸습니다.`;
-      });
-
-      resetP2Btn.addEventListener('click', () => {
-        custom.p2Img = '';
-        custom.p2Name = getChar('p2').name;
-        nameP2Input.value = custom.p2Name;
-        saveCustomState();
-        loadSkinImage('p2');
-        updateSlotUI(true);
-        customStatusEl.textContent = `P2/AI를 기본 캐릭터(${custom.p2Name}) 스킨으로 되돌렸습니다.`;
-      });
-
-      resetBallBtn.addEventListener('click', () => {
-        custom.ballImg = '';
-        saveCustomState();
-        loadSkinImage('ball');
-        customStatusEl.textContent = '배구공 스킨을 기본 배구공으로 되돌렸습니다.';
-      });
-
-      resetAllBtn.addEventListener('click', () => {
-        custom.p1Char = DEFAULT_P1_CHAR;
-        custom.p2Char = DEFAULT_P2_CHAR;
-        custom.p1Name = ROSTER_MAP[DEFAULT_P1_CHAR].name;
-        custom.p2Name = ROSTER_MAP[DEFAULT_P2_CHAR].name;
-        custom.p1Img = '';
-        custom.p2Img = '';
-        custom.ballImg = '';
-        saveCustomState();
-        renderRosterUI();
-        loadSkinImage('p1');
-        loadSkinImage('p2');
-        loadSkinImage('ball');
-        updateSlotUI(true);
-        if (state !== 'playing') {
-          resetRound('p1', false);
-          draw();
+      startBtn.addEventListener('click', () => {
+        if (mode === 'online') {
+          if (state === 'gameover') {
+            leaveOnlineRoom(false);
+          } else if (online.role) {
+            leaveOnlineRoom(false);
+          } else {
+            joinOnlineRoom();
+          }
+          return;
         }
-        customStatusEl.textContent = '모든 캐릭터·이름·사진을 기본값으로 초기화했습니다.';
+        startMatch();
       });
+
+      resetMatchBtn.addEventListener('click', resetToIdle);
 
       // 초기화
       updateModeUI();
-      updateSlotUI(true);
+      updateSlotUI();
       loadSkinImage('p1');
       loadSkinImage('p2');
       loadSkinImage('ball');
