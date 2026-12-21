@@ -3616,7 +3616,7 @@
           skillType: 'gauge',
           gaugeMax: 15,
           skillName: '초록친구 소환',
-          skillDesc: '15초 게이지 충전 → 초록친구 합류! 7.5초간 2인 폭으로 공 리시브',
+          skillDesc: '15초 게이지 충전 → 초록친구 합류! 7.5초간 2인 폭 리시브 + 초록친구 고속 스매시',
         },
         {
           id: 'ujekun',
@@ -3660,11 +3660,10 @@
           speedMul: 1.0,
           jumpMul: 1.0,
           gravityMul: 1.0,
-          skillType: 'auto',
-          autoInterval: 10,
-          autoInit: 4.2,
-          skillName: '시야 방해',
-          skillDesc: '10초마다 상대 코트에 글리치 안개·팝업 생성으로 시야 방해',
+          skillType: 'gauge',
+          gaugeMax: 12,
+          skillName: '에구이눔아',
+          skillDesc: '12초 게이지 충전 → "에구이눔아 너도 늙어봐" 상대 2초간 점프 불가',
         },
       ];
 
@@ -3686,7 +3685,7 @@
       const P_JUMP_VY = -650;
       const P_SPEED = 295;
       const BALL_GRAVITY = 850;
-      const MAX_BALL_SPEED = 960;
+      const MAX_BALL_SPEED = 1060;
 
       const STORAGE_KEY = 'missyou_vb_custom_v1';
 
@@ -4811,6 +4810,7 @@
           ddt: Math.round(p.deadTimer * 10) / 10,
           ct: Math.round(p.charmTimer * 10) / 10,
           st: Math.round(p.stunTimer * 10) / 10,
+          nj: Math.round(p.noJumpTimer * 10) / 10,
           ot: p.onTear ? 1 : 0,
           wr: Math.round(p.wheelRot * 10) / 10,
         };
@@ -4920,6 +4920,7 @@
           p.motoTimer = sp.mt || 0; p.buddyTimer = sp.bt || 0;
           p.aimTimer = sp.am || 0; p.deadTimer = sp.ddt || 0;
           p.charmTimer = sp.ct || 0; p.stunTimer = sp.st || 0;
+          p.noJumpTimer = sp.nj || 0;
           p.onTear = Boolean(sp.ot); p.wheelRot = sp.wr || 0;
         };
         copyMeta(p1, snap.p1);
@@ -4947,7 +4948,7 @@
         if (Array.isArray(snap.ev)) {
           for (const ev of snap.ev) {
             if (ev.t === 'sfx') playSfxByName(ev.s);
-            else if (ev.t === 'call') spawnCallout(ev.x, ev.y, ev.tx, ev.c);
+            else if (ev.t === 'call') spawnCallout(ev.x, ev.y, ev.tx, ev.c, ev.sz);
             else if (ev.t === 'ring') spawnRing(ev.x, ev.y, ev.c, ev.r || 46);
             else if (ev.t === 'pt') spawnParticles(ev.x, ev.y, ev.c, ev.n || 10, 45, 190, 40);
           }
@@ -5100,6 +5101,7 @@
           deadTimer: 0,
           charmTimer: 0,
           stunTimer: 0,
+          noJumpTimer: 0,
           onTear: false,
           wheelRot: 0,
         };
@@ -5181,11 +5183,12 @@
         emitNetEvent({ t: 'ring', x: Math.round(x), y: Math.round(y), c: color, r: maxR });
       }
 
-      function spawnCallout(x, y, text, color) {
-        const cx = clamp(x, 48, W - 48);
+      function spawnCallout(x, y, text, color, size = 13) {
+        const cx = clamp(x, 62, W - 62);
         const cy = clamp(y, 26, GROUND_Y - 12);
-        callouts.push({ x: cx, y: cy, text, color, life: 0.85, maxLife: 0.85 });
-        emitNetEvent({ t: 'call', x: Math.round(cx), y: Math.round(cy), tx: text, c: color });
+        const life = size < 12 ? 1.35 : 0.85;
+        callouts.push({ x: cx, y: cy, text, color, size, life, maxLife: life });
+        emitNetEvent({ t: 'call', x: Math.round(cx), y: Math.round(cy), tx: text, c: color, sz: size });
       }
 
       function updateGaugeUI() {
@@ -5453,6 +5456,13 @@
           spawnRing(bp.x, bp.y, '#34d399', 46);
           spawnCallout(bp.x, bp.y - p.r - 20, '초록친구 합류! 💚', '#6ee7b7');
           sfxBuddy();
+        } else if (ch.id === 'paradox') {
+          const opp = getOpponent(p);
+          opp.noJumpTimer = 2.0;
+          spawnParticles(opp.x, opp.y + opp.r * 0.4, '#93c5fd', 12, 35, 130, 35);
+          spawnRing(opp.x, opp.y, '#93c5fd', 44);
+          spawnCallout(opp.x, opp.y - opp.r - 22, '에구이눔아 너도 늙어봐', '#bfdbfe', 10.5);
+          sfxGlitch();
         }
         updateGaugeUI();
       }
@@ -5510,15 +5520,6 @@
           });
           spawnCallout(p.x, p.y - p.r - 22, '찌릿 낙뢰! ⚡', '#fde047');
           playTone(680, 940, 0.08, 'triangle', 0.04);
-        } else if (ch.id === 'paradox') {
-          visionVeils.push({
-            targetSide: opp.side,
-            life: 3.5,
-            maxLife: 3.5,
-            seed: Math.random() * 100,
-          });
-          spawnCallout(p.x, p.y - p.r - 22, '시야 방해! 🌀', '#c4b5fd');
-          sfxGlitch();
         }
       }
 
@@ -5625,6 +5626,7 @@
         const ch2 = getChar('p2');
         if (ch2.skillType === 'gauge' && p2.gauge >= ch2.gaugeMax && ball.serveHold <= 0 && pointPauseTimer <= 0) {
           if (ch2.id === 'beldoran' && p1.deadTimer <= 0) skill = true;
+          else if (ch2.id === 'paradox' && p1.noJumpTimer <= 0) skill = true;
           else if (ch2.id === 'choikatz' || ch2.id === 'roru') skill = true;
         }
 
@@ -5681,6 +5683,7 @@
         if (p.buddyTimer > 0) p.buddyTimer = Math.max(0, p.buddyTimer - dt);
         if (p.charmTimer > 0) p.charmTimer = Math.max(0, p.charmTimer - dt);
         if (p.stunTimer > 0) p.stunTimer = Math.max(0, p.stunTimer - dt);
+        if (p.noJumpTimer > 0) p.noJumpTimer = Math.max(0, p.noJumpTimer - dt);
         if (p.deadTimer > 0) p.deadTimer = Math.max(0, p.deadTimer - dt);
 
         if (ball.serveHold <= 0 && pointPauseTimer <= 0 && p.deadTimer <= 0) {
@@ -5693,6 +5696,22 @@
               triggerAutoSkill(p);
             }
           }
+        }
+
+        if (p.noJumpTimer > 0) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(147, 197, 253, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.ellipse(p.x, GROUND_Y + 2, p.r * 0.95, 6, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = '700 9.5px Pretendard, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#bfdbfe';
+          ctx.fillText('점프불가', p.x, p.y - p.r - 10);
+          ctx.restore();
         }
 
         if (p.aimTimer > 0) {
@@ -5804,12 +5823,16 @@
             }
 
             if ((jumpJustPressed || (input.up && p.onGround)) && p.onGround) {
-              p.vy = P_JUMP_VY * p.jumpMul * motoJumpMul;
-              p.onGround = false;
-              p.squashX = 0.84;
-              p.squashY = 1.22;
-              spawnParticles(p.x, GROUND_Y - 2, 'rgba(255,255,255,0.65)', 5, 30, 95, 25);
-              sfxJump();
+              if (p.noJumpTimer > 0) {
+                if (jumpJustPressed) playTone(140, 95, 0.06, 'sine', 0.035);
+              } else {
+                p.vy = P_JUMP_VY * p.jumpMul * motoJumpMul;
+                p.onGround = false;
+                p.squashX = 0.84;
+                p.squashY = 1.22;
+                spawnParticles(p.x, GROUND_Y - 2, 'rgba(255,255,255,0.65)', 5, 30, 95, 25);
+                sfxJump();
+              }
             }
 
             if (actionJustPressed && !p.onGround) {
@@ -5846,60 +5869,64 @@
         }
       }
 
-      function executeSmash(p, rawInput) {
+      function executeSmash(p, rawInput, isBuddy = false, hitOrigin = null) {
         const input = p.charmTimer > 0 ? { ...rawInput, left: rawInput.right, right: rawInput.left } : rawInput;
         const sideSign = p.side === 'p1' ? 1 : -1;
         const forward = p.side === 'p1'
           ? (input.right ? 1 : 0) - (input.left ? 1 : 0)
           : (input.left ? 1 : 0) - (input.right ? 1 : 0);
         const vertical = (input.down ? 1 : 0) - (input.up ? 1 : 0);
+        const boost = isBuddy ? 1.2 : 1.0;
 
-        let label = 'SMASH!';
-        let color = '#ff4d6d';
+        let label = isBuddy ? '초록 고속 스매시!' : 'SMASH!';
+        let color = isBuddy ? '#34d399' : '#ff4d6d';
 
         if (forward < 0) {
-          if (vertical > 0) { ball.vx = sideSign * 265; ball.vy = -445; label = 'DROP LOB!'; }
-          else { ball.vx = sideSign * 340; ball.vy = -575; label = 'BACK LOB!'; }
-          color = '#fde68a';
+          if (vertical > 0) { ball.vx = sideSign * 265 * boost; ball.vy = -445; label = isBuddy ? '초록 고속 로브!' : 'DROP LOB!'; }
+          else { ball.vx = sideSign * 340 * boost; ball.vy = -575; label = isBuddy ? '초록 고속 로브!' : 'BACK LOB!'; }
+          color = isBuddy ? '#6ee7b7' : '#fde68a';
         } else if (vertical > 0) {
-          ball.vx = sideSign * (forward > 0 ? 645 : 550);
-          ball.vy = 375;
-          label = 'SPIKE!';
-          color = '#ff3b5c';
+          ball.vx = sideSign * (forward > 0 ? 645 : 550) * boost;
+          ball.vy = 375 * boost;
+          label = isBuddy ? '초록 고속 스파이크!' : 'SPIKE!';
+          color = isBuddy ? '#34d399' : '#ff3b5c';
         } else if (vertical < 0) {
-          ball.vx = sideSign * (forward > 0 ? 625 : 495);
-          ball.vy = -335;
-          label = 'UPPER SMASH!';
-          color = '#a5b4fc';
+          ball.vx = sideSign * (forward > 0 ? 625 : 495) * boost;
+          ball.vy = -335 * boost;
+          label = isBuddy ? '초록 고속 어퍼!' : 'UPPER SMASH!';
+          color = isBuddy ? '#6ee7b7' : '#a5b4fc';
         } else {
-          ball.vx = sideSign * 735;
+          ball.vx = sideSign * 735 * boost;
           ball.vy = -65;
-          label = 'STRAIGHT!';
-          color = '#ff6b81';
+          label = isBuddy ? '초록 고속 스매시!' : 'STRAIGHT!';
+          color = isBuddy ? '#34d399' : '#ff6b81';
         }
 
         ball.isSmashed = true;
         ball.smashColor = color;
-        ball.vrot = sideSign * 26;
+        ball.vrot = sideSign * (isBuddy ? 32 : 26);
         ball.serveHold = 0;
         ball.lastHitSide = p.side;
         ball.puddleTriggered = false;
 
-        p.hitCd = 0.14;
+        if (isBuddy) p.buddyHitCd = 0.14;
+        else p.hitCd = 0.14;
         p.smashBuffer = 0;
-        p.smashAnim = 0.2;
+        p.smashAnim = 0.22;
         p.squashX = 1.24;
         p.squashY = 0.82;
 
-        hitstopTimer = 0.065;
-        shake = 9.5;
+        hitstopTimer = isBuddy ? 0.072 : 0.065;
+        shake = isBuddy ? 10.5 : 9.5;
 
-        const ix = (p.x + ball.x) / 2;
-        const iy = (p.y + ball.y) / 2;
-        spawnParticles(ix, iy, color, 18, 90, 300, 40);
+        const ox = hitOrigin ? hitOrigin.x : p.x;
+        const oy = hitOrigin ? hitOrigin.y : p.y;
+        const ix = (ox + ball.x) / 2;
+        const iy = (oy + ball.y) / 2;
+        spawnParticles(ix, iy, color, isBuddy ? 22 : 18, 90, 320, 40);
         spawnParticles(ix, iy, '#ffffff', 8, 60, 210, 20);
-        emitNetEvent({ t: 'pt', x: Math.round(ix), y: Math.round(iy), c: color, n: 14 });
-        spawnRing(ix, iy, color, 54);
+        emitNetEvent({ t: 'pt', x: Math.round(ix), y: Math.round(iy), c: color, n: 16 });
+        spawnRing(ix, iy, color, isBuddy ? 60 : 54);
         spawnCallout(ix, iy - 22, label, color);
         sfxSmash();
       }
@@ -5910,6 +5937,10 @@
           const bdx = ball.x - bp.x;
           const bdy = ball.y - bp.y;
           const bdist = Math.hypot(bdx, bdy);
+          if (!p.onGround && p.diveTimer <= 0 && p.stunTimer <= 0 && p.smashBuffer > 0 && bdist < p.r + BALL_R + 20) {
+            executeSmash(p, input, true, bp);
+            return;
+          }
           const bHitDist = p.r + BALL_R + 2;
           if (bdist < bHitDist) {
             const nx = bdist > 0.001 ? bdx / bdist : 0;
@@ -6519,6 +6550,22 @@
           ctx.restore();
         }
 
+        if (p.noJumpTimer > 0) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(147, 197, 253, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.ellipse(p.x, GROUND_Y + 2, p.r * 0.95, 6, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = '700 9.5px Pretendard, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#bfdbfe';
+          ctx.fillText('점프불가', p.x, p.y - p.r - 10);
+          ctx.restore();
+        }
+
         if (p.aimTimer > 0) {
           const opp = getOpponent(p);
           ctx.save();
@@ -6875,7 +6922,7 @@
         for (const co of callouts) {
           ctx.save();
           ctx.globalAlpha = Math.min(1, (co.life / co.maxLife) * 1.4);
-          ctx.font = '800 13px Pretendard, sans-serif';
+          ctx.font = `800 ${co.size || 13}px Pretendard, sans-serif`;
           ctx.textAlign = 'center';
           ctx.fillStyle = '#09090b';
           ctx.fillText(co.text, co.x + 1, co.y + 1);
