@@ -56,10 +56,34 @@ EXTRACT_JS = r"""
       if (langEls.length > 0) text = langEls[0].innerText.trim();
     }
 
+    // 1) 일반 첨부 이미지
+    let image = null;
     const imgEls = Array.from(
       article.querySelectorAll('[data-testid="tweetPhoto"] img, img[src*="pbs.twimg.com/media/"]')
     ).filter((img) => !img.closest('div[role="link"]'));
-    const image = imgEls.length > 0 ? imgEls[0].getAttribute('src') : null;
+    if (imgEls.length > 0) {
+      image = imgEls[0].getAttribute('src');
+    }
+
+    // 2) background-image 스타일로 들어간 사진 백업 추출
+    if (!image) {
+      const bgEls = Array.from(
+        article.querySelectorAll('[data-testid="tweetPhoto"] div[style*="pbs.twimg.com"], div[style*="pbs.twimg.com/media/"]')
+      ).filter((el) => !el.closest('div[role="link"]'));
+      if (bgEls.length > 0) {
+        const bgMatch = (bgEls[0].getAttribute('style') || '').match(/url\(["']?(https:\/\/pbs\.twimg\.com\/[^"')]+)["']?\)/);
+        if (bgMatch) image = bgMatch[1];
+      }
+    }
+
+    // 3) 영상/GIF 게시물인 경우 썸네일 추출
+    if (!image) {
+      const videoEl = Array.from(article.querySelectorAll('video[poster]'))
+        .find((el) => !el.closest('div[role="link"]'));
+      if (videoEl) {
+        image = videoEl.getAttribute('poster');
+      }
+    }
 
     results.push({
       id: tweetId,
@@ -146,9 +170,9 @@ async def scrape_tweets():
             locale="ko-KR",
         )
 
-        # 이미지·영상·폰트 네트워크 다운로드 차단 (DOM의 이미지 URL 추출은 그대로 동작)
+        # 영상·폰트만 차단 (이미지는 정상 렌더링되도록 허용)
         async def block_heavy_resources(route):
-            if route.request.resource_type in ("image", "media", "font"):
+            if route.request.resource_type in ("media", "font"):
                 await route.abort()
             else:
                 await route.continue_()
@@ -186,7 +210,8 @@ async def scrape_tweets():
             await browser.close()
             sys.exit(1)
 
-        await page.wait_for_timeout(400)
+        # 트윗 이미지가 DOM에 붙을 수 있게 짧게 대기
+        await page.wait_for_timeout(1000)
 
         stagnant_rounds = 0
         reached_stop_point = False
@@ -208,6 +233,8 @@ async def scrape_tweets():
                 tid = item["id"]
                 if tid not in collected:
                     collected[tid] = item
+                elif not collected[tid].get("image") and item.get("image"):
+                    collected[tid]["image"] = item["image"]
 
                 if not item["isPinned"]:
                     if dt < START_TIME:
@@ -215,12 +242,10 @@ async def scrape_tweets():
                     if use_incremental and tid in known_ids:
                         known_non_pinned_hits += 1
 
-            # 증분 모드: 이미 저장된 일반 트윗 2개 이상 만나면 즉시 종료
             if use_incremental and known_non_pinned_hits >= 2:
                 reached_stop_point = True
                 break
 
-            # 전체 모드: 기준 시각 이전 일반 트윗 2개 이상 만나면 종료
             if older_non_pinned >= 2:
                 reached_stop_point = True
                 break
@@ -277,8 +302,9 @@ async def scrape_tweets():
     )
 
     mode_label = "빠른 증분" if use_incremental else "전체 캐시 생성"
+    img_label = "이미지 있음" if latest["image"] else "이미지 없음"
     note = "" if reached_stop_point else " (기준점 미도달)"
-    print(f"업데이트 완료 [{mode_label}] - 확인 {len(all_posts)}건 / 누적 카운트 {len(merged_ids)}개{note}")
+    print(f"업데이트 완료 [{mode_label} / {img_label}] - 확인 {len(all_posts)}건 / 누적 카운트 {len(merged_ids)}개{note}")
 
 
 if __name__ == "__main__":
