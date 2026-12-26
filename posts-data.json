@@ -1,8 +1,9 @@
 {
   "handle": "@VRC_Ch0iKatz",
-  "updatedAt": "2026-12-24T23:23:43.306030+09:00",
-  "totalCount": 49,
+  "updatedAt": "2026-12-26T16:46:43.039068+09:00",
+  "totalCount": 50,
   "postIds": [
+    "2136339846713266275",
     "2136101204417732794",
     "2135932785454182740",
     "2135202942399750256",
@@ -54,10 +55,10 @@
     "2105127281807221025"
   ],
   "latestPost": {
-    "id": "2136101204417732794",
-    "text": "크리스마스",
-    "date": "2026-12-24T14:06:28+00:00",
-    "url": "https://x.com/VRC_Ch0iKatz/status/2136101204417732794",
-    "image": "https://pbs.twimg.com/media/HaT0uOnaYAAp7Yn?format=jpg&name=small"
+    "id": "2136339846713266275",
+    "text": "크리스마스의 수영복",
+    "date": "2026-12-25T05:54:45+00:00",
+    "url": "https://x.com/VRC_Ch0iKatz/status/2136339846713266275",
+    "image": "https://pbs.twimg.com/media/HaXNpEyaIAArXJg?format=jpg&name=small"
   }
 }
